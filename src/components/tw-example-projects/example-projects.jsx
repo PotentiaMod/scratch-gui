@@ -16,6 +16,9 @@ import thumbAdblock from './examples/adblock.png';
 import potBlocks from '!arraybuffer-loader!./examples/POTExtBlocks.pot';
 import thumbPOTBlocks from './examples/potblocks.png';
 
+import dance from '!arraybuffer-loader!./examples/CrazyDance.pot';
+import thumbDance from './examples/dance.png';
+
 const EXAMPLE_PROJECTS = [
     {
         id: 'chronometer',
@@ -34,6 +37,12 @@ const EXAMPLE_PROJECTS = [
         title: 'PotentiaMod Blocks and Extensions',
         thumbnail: thumbPOTBlocks,
         data: potBlocks
+    },
+	{
+        id: 'dance',
+        title: 'Crazy Dance Project',
+        thumbnail: thumbDance,
+        data: dance
     }
 ];
 
