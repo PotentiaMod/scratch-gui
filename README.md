@@ -1,14 +1,19 @@
-scratch-gui modified for use in [TurboWarp](https://turbowarp.org/)
+#PotentiaMod gui
+[![GitHub License](https://img.shields.io/github/license/cattymod/scratch-gui?logo=coursera&style=for-the-badge)](LICENSE)
+
+scratch-gui modified for use in [TurboWarp](https://turbowarp.org/), then modified for used in [PotentiaMod](https://potentiamod.github.io/).
+
+*What's the greatest Scratch mod of all? PotentiaMod! What sets up things a-bright? PotentiaMod!*
 
 ## Setup
 
-See https://docs.turbowarp.org/development/getting-started to setup the complete TurboWarp environment.
+See https://potentiamod.github.io/docs/development/getting-started to setup the complete PotentiaMod environment.
 
 If you just want to play with the GUI then it's the same process as upstream scratch-gui.
 
 ## License
 
-TurboWarp's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.
+PotentiaMod's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.
 
 The following is the original license for scratch-gui, which we are required to retain. This is NOT the license of this project.
 
@@ -39,11 +44,11 @@ This requires you to have Git and Node.js installed.
 
 In your own node environment/application:
 ```bash
-npm install https://github.com/LLK/scratch-gui.git
+npm install https://github.com/LLK/scratch-gui.git --legacy-peer-deps
 ```
 If you want to edit/play yourself:
 ```bash
-git clone https://github.com/LLK/scratch-gui.git
+git clone https://github.com/LLK/scratch-gui.git --legacy-peer-deps
 cd scratch-gui
 npm install
 ```

@@ -19,6 +19,7 @@ const hardRefresh = () => {
     location.replace(`${location.pathname + search + (search ? '&' : '?')}nocache=${Math.floor(Math.random() * 100000)}`);
 };
 
+/*
 const eraseData = async () => {
     if (confirm('Please be aware that this will reset all your local data, including the menu positions, custom default projects, Restore Points and backpack. Are you sure you want to continue?')) {
         
@@ -34,11 +35,15 @@ const eraseData = async () => {
         location.reload();
     }
 };
+*/
 
 const Footer = () => (
     <footer className={styles.footer}>
         <div className={styles.footerContent}>
 		<center>
+                         <h3 className={styles.info}>
+			{(LiveTests || Local) ? 'Development' : `v${APP_VERSION}`}
+            </h3>
           <img
                     width="120px"
                     src={logo}
@@ -52,44 +57,43 @@ const Footer = () => (
 
             <div className={styles.footerColumns}>
                 <div className={styles.footerSection}>
-				<h2>Websites</h2>
+				<h3>Websites</h3>
 				
                    <a href="editor.html">Editor</a>
                     <a href="?livetest">Live Test</a>
                     <a href="https://potentiamod.github.io/home">Homepage</a>
-                    <a href="desktop.html">PotentiaMod Desktop</a>
+                    <a href="https://potentiamod.github.io//docs">Documents</a>
+                    <a href="https://github.com/PotentiaMod">Source Code</a>
+                    <a href="https://potentiamod.github.io/desktop.html">PotentiaMod Desktop</a>
                     <a href="https://potentiamod.github.io/packager">PotentiaMod Packager</a>
-                    <a href="https://potentiamod.github.io/pot-extensions">PotentiaMod Extension Gallery</a>
+                    <a href="https://potentiamod.github.io/pot-extensions">PotentiaMod Extension Gallery</a>				
+                </div>
+				<div className={styles.footerSection}>
+				<h3>Gaia</h3>
+				
                     <a href="https://gaiamod-main.github.io/GaiaMod-Packager">GaiaMod Packager</a>
-					 <a
-                        href="https://github.com/PotentiaMod"
-                        target="_blank"
-                        rel="noreferrer"
-                        className={styles.iconRow}
-                    >
-                        GitHub Source Code
-                    </a>
 					<a href="https://gaiawindwave90.github.io/GaiaMod">GaiaMod</a>
 					<a href="https://gaiamod-main.github.io/">GaiaMod (Legacy)</a>
 					<a href="https://gaiawindwave90.github.io/">Gaia Zone</a>
 					
                 </div>
                 <div className={styles.footerSection}>
-				<h2>Comunity</h2>
+				<h3>Comunity & Donate</h3>
 				
                     <a href="credits.html">Credits</a>
 					<a href="privacy.html">Privacy Policy</a>
+					<a href="readme.html">Open Readme</a>
+					<a
+                        href="https://www.facebook.com/profile.php?id=61596744569245"
+                        target="_blank"
+                        rel="noreferrer"
+                    >FaceBook Page</a>
                     <a
                         href="https://www.facebook.com/CrystalMae1990/"
                         target="_blank"
                         rel="noreferrer"
-                    >Report a bug</a>
-					
-                </div>
-                <div className={styles.footerSection}>
-				<h2>Donate</h2>
-				
-                    <a
+                    >Report an issue</a>
+					<a
                         href="https://penguinmod.com/donate"
                         target="_blank"
                         rel="noreferrer"
@@ -168,13 +172,7 @@ const Footer = () => (
                             />
 							</em>
 							</b>
-							</p>		
-            <p className={styles.info}>
-			{(LiveTests || Local) ? 'Dev.' : `v${APP_VERSION}`} | <a
-                    onClick={eraseData}
-                    style={{color: 'red'}}
-                >Erase data</a>
-            </p>
+							</p>						
         </div>
 			
         </div>

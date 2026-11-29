@@ -624,13 +624,6 @@ const BLOCKS_MAP = {
         customExtensionColors: blocksDark.customExtensionColors,
         useForStage: false
     },
-	[BLOCKS_COLORFUL]: {
-        blocksMediaFolder: 'blocks-media/default',
-        colors: defaultsDeep({}, blocksColorful.blockColors, defaultBlockColors),
-        extensions: blocksColorful.extensions,
-        customExtensionColors: blocksColorful.customExtensionColors,
-        useForStage: false
-    },
     [BLOCKS_CUSTOM]: {
         // to be filled by editor-theme3 addon
         blocksMediaFolder: 'blocks-media/default',
