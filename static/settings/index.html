@@ -499,6 +499,31 @@
         width: 17px;
         height: 17px;
       }
+	  
+	   .primary-button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .primary-button:disabled:hover {
+        background: var(--accent);
+        filter: none;
+      }
+
+      .spinner {
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
 
       /* About / Labs */
       .about-card {
