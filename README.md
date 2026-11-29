@@ -1,4 +1,4 @@
-#PotentiaMod gui
+# PotentiaMod gui
 [![GitHub License](https://img.shields.io/github/license/cattymod/scratch-gui?logo=coursera&style=for-the-badge)](LICENSE)
 
 scratch-gui modified for use in [TurboWarp](https://turbowarp.org/), then modified for used in [PotentiaMod](https://potentiamod.github.io/).
