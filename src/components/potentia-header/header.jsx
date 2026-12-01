@@ -45,6 +45,18 @@ const Header = () => (
             >
                 Credits
             </a>
+            <a
+                href="settings/index.html"
+                className={classNames(styles.headerItem, styles.hoverable)}
+            >
+                Settings
+            </a>
+			<a
+                href="https://potentiamod.github.io/home/"
+                className={classNames(styles.headerItem, styles.hoverable)}
+            >
+                Home
+            </a>
             <div className={styles.headerItem}>
                 <a
                     className={styles.feedbackLink}
