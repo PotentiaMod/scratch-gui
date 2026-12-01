@@ -74,13 +74,38 @@ const Credits = () => (
                     {APP_NAME} is based on <a href="https://turbowarp.org/">TurboWarp</a>, which in turn is based on <a href="https://scratch.mit.edu/">Scratch</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s paint editor is forked from <a href="https://penguinmod.com/">PenguinMod</a>.
+                    {APP_NAME}'s paint editor is forked from <a href="https://studio.penguinmod.com/">PenguinMod</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s extension manager comes from <a href="https://nitrobolt.org/">NitroBolt</a>.
+                    {APP_NAME}'s addons such as backgrounds, editor animations, etc. are imported from the following Scratch mods:
+					<ul>
+					<li><a href="https://studio.penguinmod.com/">PenguinMod</a></li>
+					<li><a href="https://remixwarp.pages.dev/">RemixWarp</a></li>
+					<li><a href="https://mistwarp.org">MistWarp</a></li>
+					<li><a href="https://ampmod.codeberg.page/">AmpMod</a></li>
+					<li><a href="https://dinosaurmod.github.io/">DinosaurMod</a></li>
+					<li><a href="https://editors.astras.top/online/">Astra Editor</a></li>
+					<li><a href="https://editor.02engine.org/">02Engine</a></li>
+					<li><a href="https://omniblocks.github.io/">OmniBlocks</a></li>
+					</ul>
+                </p>
+				<p>
+                    {APP_NAME}'s extension manager, exporting bitmaps, custom accents and exension pack features comes from <a href="https://nitrobolt.org/">NitroBolt</a>.
                 </p>
 				<p>
                     {APP_NAME}'s text to SVG paint feature comes from <a href="https://dashblocks.org">DashBlocks</a>.
+                </p>
+				<p>
+                    {APP_NAME}'s lucide icons and the "Scratch Supercharged" title comes from <a href="https://mistwarp.org">MistWarp</a>.
+                </p>
+				<p>
+                    Most of the features in {APP_NAME} (such as tabs, custom projects, settings, etc.) comes from <a href="https://studio.cattymod.app">CattyMod</a>.
+                </p>
+				<p>
+                    The colored links in the project description comes from <a href="https://dinosaurmod.github.io/">DinosaurMod</a>.
+                </p>
+				<p>
+                    The example projects that appear below the description (as well as one part of the description) comes from <a href="https://capivaramod.github.io/">CapybaraMod</a>.
                 </p>
 				<p>
 			We've also included some codes taken from other open-source Scratch mods inside of {APP_NAME} as well.
