@@ -1,0 +1,7 @@
+allowBuilds:
+  chromedriver: true
+  core-js: true
+  fsevents: true
+  protobufjs: true
+  scratch-blocks@https://codeload.github.com/TurboWarp/scratch-blocks/tar.gz/a07fa8f7e65ff4c54a15034c4cea1e53935898a1: true
+blockExoticSubdeps: false

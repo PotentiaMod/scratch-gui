@@ -1246,14 +1246,14 @@ const menuItems = [
 		customInsetColor: '#00c3ff',
         description:'Blocks for modifying project data and settings from PenguinMod itself.',
         collaborator: 'PenguinMod',
-        tags: ['other', 'preload'],
+        tags: ['pm', 'preload'],
 		featured: true,
         incompatibleWithScratch: true
     },
 	 {
         name: 'Prism',
         extensionId: 'jgPrism',
-        tags: ['other', 'preload'],
+        tags: ['pm', 'preload'],
         iconURL: require('../extensions/penguinmod/extensions/prism.png'),
 		insetIconURL: require('../extensions/icons/penguinmod.svg'),
 		customInsetColor: '#00c3ff',
@@ -1269,7 +1269,7 @@ const menuItems = [
 		insetIconURL: require('../extensions/icons/penguinmod.svg'),
 		customInsetColor: '#00c3ff',
         description: 'More small motion blocks for movement or collision.',
-        tags: ['other', 'preload'],
+        tags: ['pm', 'preload'],
 		collaborator: 'PenguinMod',
 		featured: true,
         incompatibleWithScratch: true
@@ -1281,7 +1281,7 @@ const menuItems = [
 		insetIconURL: require('../extensions/icons/penguinmod.svg'),
 		customInsetColor: '#00c3ff',
 		collaborator: 'PenguinMod',
-		tags: ['other', 'preload'],
+		tags: ['pm', 'preload'],
         description: "Interact with Scratch Authentication to prove the player is a real scratch user.",
         featured: true,
         incompatibleWithScratch: true
@@ -1314,7 +1314,7 @@ const menuItems = [
         iconURL: require('../extensions/extension-builders/extforge.svg'),
         description: 'Create extensions with a block-based UI.',
         collaborator: 'jwklong',
-        tags: ['other', 'builders'],
+        tags: ['pm', 'builders'],
         featured: true
     },
     {
@@ -1432,6 +1432,24 @@ export const galleryStatusItems = {
     }
 };
 
+
+if (IsSecret) {
+const uliblockCommunityGallery = [
+{
+    name: 'UliBlock Community Gallery',
+    extensionId: 'uliblock_community_gallery',
+	href: 'https://123asxcqasdc.github.io/turbowarp-extensions/',
+    iconURL: require('../extensions/other/uliblock-logo.svg'),
+    description: '480+ extensions from 12 community galleries, including author and source information, filters, search, and offline disk caching.',
+    tags: ['other'],
+    featured: true
+},
+];
+
+uliblockCommunityGallery.forEach(ext => {
+        menuItems.push(ext);
+    });
+}
 /*
 ----------------------------------------------
 ### NOTE TO POTENTIAMOD FORKS: ###
