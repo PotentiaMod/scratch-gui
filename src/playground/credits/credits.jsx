@@ -102,7 +102,7 @@ const Credits = () => (
                     {APP_NAME}'s text to SVG paint feature comes from <a href="https://dashblocks.org">DashBlocks</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s lucide iconsm the accents, the accent grids, and the "Scratch Supercharged" title comes from <a href="https://mistwarp.org">MistWarp</a>.
+                    {APP_NAME}'s lucide icons, the accents, the accent grids, and the "Scratch Supercharged" title comes from <a href="https://mistwarp.org">MistWarp</a>.
                 </p>
 				<p>
                     Most of the features in {APP_NAME} (such as tabs, custom projects, settings, etc.) comes from <a href="https://studio.cattymod.app">CattyMod</a>.
