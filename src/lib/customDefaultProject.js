@@ -9,6 +9,14 @@ const APRIL_FIRST_DEFAULT_PROJECT_ID = '1446252655';
 const SCRATCH_PROJECTS_API =
     'https://projects.scratch.mit.edu/';
 
+const isFileProtocol = () => {
+    try {
+        return window.location.protocol === 'file:';
+    } catch (e) {
+        return false;
+    }
+};
+
 const getServer = () => {
     try {
         const server = window.localStorage.getItem(
@@ -254,7 +262,7 @@ export const loadCustomDefaultProject =
  * Get seasonal default project.
  */
 export const getSeasonalDefaultProject = () => {
-    if (window.location.protocol === 'file:') {
+    if (isFileProtocol()) {
         return null;
     }
 
@@ -281,7 +289,7 @@ export const getSeasonalDefaultProject = () => {
 };
 
 /*
- * Choose default project.
+ * Choose default project for startup.
  *
  * Custom project always takes priority.
  */
@@ -293,45 +301,79 @@ export const getDefaultProjectToLoad = () => {
 };
 
 /*
- * Load default project when New is clicked.
+ * Choose default project when clicking New.
  *
- * Returns true if a custom or seasonal project
- * was successfully loaded.
- *
- * Returns false if normal New behavior should run.
+ * Custom project takes priority over seasonal projects.
+ * URL restrictions do not apply here.
  */
-let loadingDefaultProject = false;
-
-export const onNewClick = async () => {
-    if (loadingDefaultProject) {
-        return true;
+export const getNewDefaultProjectToLoad = () => {
+    if (isFileProtocol()) {
+        return null;
     }
 
-    const projectId = getDefaultProjectToLoad();
+    return (
+        getCustomDefaultProject() ||
+        getSeasonalDefaultProject()
+    );
+};
+
+/*
+ * Shared default project loading queue.
+ *
+ * Prevents overlapping loads from being silently discarded.
+ */
+let defaultProjectLoadQueue = Promise.resolve();
+
+const loadDefaultProject = (
+    projectId = getDefaultProjectToLoad()
+) => {
+    if (!projectId) {
+        return Promise.resolve(false);
+    }
+
+    const load = defaultProjectLoadQueue
+        .catch(() => {})
+        .then(async () => {
+            try {
+                const vm = await waitForVM();
+
+                return await loadCustomDefaultProject(
+                    vm,
+                    projectId
+                );
+            } catch (e) {
+                console.error(
+                    '[PotentiaMod] Failed to load default project:',
+                    e
+                );
+
+                return false;
+            }
+        });
+
+    defaultProjectLoadQueue = load;
+
+    return load;
+};
+
+/*
+ * Load default project when New is clicked.
+ *
+ * Waits 500ms so TurboWarp's original New function
+ * can finish creating its blank project first.
+ */
+export const onNewClick = async () => {
+    const projectId = getNewDefaultProjectToLoad();
 
     if (!projectId) {
         return false;
     }
 
-    loadingDefaultProject = true;
+    await new Promise(resolve => {
+        setTimeout(resolve, 500);
+    });
 
-    try {
-        const vm = await waitForVM();
-
-        return await loadCustomDefaultProject(
-            vm,
-            projectId
-        );
-    } catch (e) {
-        console.error(
-            '[PotentiaMod] Failed to load default project:',
-            e
-        );
-
-        return false;
-    } finally {
-        loadingDefaultProject = false;
-    }
+    return await loadDefaultProject(projectId);
 };
 
 /*
@@ -344,12 +386,14 @@ export const initializeCustomDefaultProject =
         const url = new URL(window.location.href);
 
         if (
-            window.location.protocol === 'file:' ||
+            isFileProtocol() ||
             url.hash ||
             url.searchParams.has('project_url')
         ) {
             return false;
         }
 
-        return await onNewClick();
+        return await loadDefaultProject(
+            getDefaultProjectToLoad()
+        );
     };
