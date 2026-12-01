@@ -52,6 +52,15 @@ const fromHardcodedGitHub = ({username}) => {
     return result;
 };
 
+
+const developers = [
+    {
+        text: "GaiaWindWave90",
+        image: `https://avatars.githubusercontent.com/u/4597024?v=4`,
+        href: `https://github.com/gaiawindwave90`,
+    }
+];
+
 // The lists below are in no particular order.
 
 const contributors = [
@@ -528,6 +537,7 @@ const codeUsedFrom = [
 ];
 
 export default {
+    developers: shuffle(developers),
     contributors: shuffle(contributors),
     addonDevelopers: shuffle(addonDevelopers),
     extensionDevelopers: shuffle(extensionDevelopers),

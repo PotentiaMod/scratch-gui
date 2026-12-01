@@ -63,9 +63,15 @@ const Credits = () => (
             </h1>
         <section>
             <p>
-                The {APP_NAME} project is made possible by only one developer.
+                The {APP_NAME} project is made possible by the work of many volunteers.
             </p>
         </section>
+
+        <section>
+            <h2>Developers</h2>
+            <UserList users={UserData.developers} />
+        </section>
+		
         {APP_NAME !== 'TurboWarp' && (
             // Be kind and considerate. Don't remove this :)
             <section>
@@ -96,7 +102,7 @@ const Credits = () => (
                     {APP_NAME}'s text to SVG paint feature comes from <a href="https://dashblocks.org">DashBlocks</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s lucide icons and the "Scratch Supercharged" title comes from <a href="https://mistwarp.org">MistWarp</a>.
+                    {APP_NAME}'s lucide iconsm the accents, the accent grids, and the "Scratch Supercharged" title comes from <a href="https://mistwarp.org">MistWarp</a>.
                 </p>
 				<p>
                     Most of the features in {APP_NAME} (such as tabs, custom projects, settings, etc.) comes from <a href="https://studio.cattymod.app">CattyMod</a>.
