@@ -18,8 +18,8 @@ const messages = defineMessages({
 });
 
 const CustomAccentModal = props => {
-    if (!localStorage.getItem('pot:custom-accents')) localStorage.setItem('pot:custom-accents', '[]');
-    const [themes, setThemes] = useState(JSON.parse(localStorage.getItem('pot:custom-accents')));
+    if (!localStorage.getItem('potentiamod:custom-accents')) localStorage.setItem('potentiamod:custom-accents', '[]');
+    const [themes, setThemes] = useState(JSON.parse(localStorage.getItem('potentiamod:custom-accents')));
 
     let [bulkSelect, setBulkSelect] = useState(false);
     const [selectedThemes, setSelectedThemes] = useState([]);
@@ -366,10 +366,10 @@ const CustomAccentModal = props => {
                                                 className={styles.deleteOption}
                                                 // eslint-disable-next-line react/jsx-no-bind
                                                 onClick={() => {
-                                                    let accentsJSON = JSON.parse(localStorage.getItem('pot:custom-accents'));
+                                                    let accentsJSON = JSON.parse(localStorage.getItem('potentiamod:custom-accents'));
                                                     accentsJSON = accentsJSON.filter(v => v.name !== value.name);
-                                                    localStorage.setItem('pot:custom-accents', JSON.stringify(accentsJSON));
-                                                    setThemes(JSON.parse(localStorage.getItem('pot:custom-accents')));
+                                                    localStorage.setItem('potentiamod:custom-accents', JSON.stringify(accentsJSON));
+                                                    setThemes(JSON.parse(localStorage.getItem('potentiamod:custom-accents')));
                                                     try {
                                                         const currentAccentJSON = JSON.parse(localStorage.getItem('tw:theme'));
                                                         if (value.name === currentAccentJSON.accent.name) {
@@ -390,7 +390,7 @@ const CustomAccentModal = props => {
                                 accept="application/json"
                                 // eslint-disable-next-line react/jsx-no-bind
                                 onChange={async files => {
-                                    let accentsJSON = JSON.parse(localStorage.getItem('pot:custom-accents'));
+                                    let accentsJSON = JSON.parse(localStorage.getItem('potentiamod:custom-accents'));
                                     for (const file of files) {
                                         let isValid = true;
                                         let data;
@@ -417,7 +417,7 @@ const CustomAccentModal = props => {
                                         accentsJSON = accentsJSON.filter(value => value.name !== data.name);
                                         accentsJSON.push(data);
                                     }
-                                    localStorage.setItem('pot:custom-accents', JSON.stringify(accentsJSON));
+                                    localStorage.setItem('potentiamod:custom-accents', JSON.stringify(accentsJSON));
                                     setThemes(accentsJSON);
                                 }}
                             />
@@ -460,7 +460,7 @@ const CustomAccentModal = props => {
                                     <button
                                         // eslint-disable-next-line react/jsx-no-bind
                                         onClick={() => {
-                                            let accentsJSON = JSON.parse(localStorage.getItem('pot:custom-accents'));
+                                            let accentsJSON = JSON.parse(localStorage.getItem('potentiamod:custom-accents'));
                                             for (const i in selectedThemes) {
                                                 if (!selectedThemes[i]) continue;
                                                 const value = themes[i];
@@ -474,7 +474,7 @@ const CustomAccentModal = props => {
                                                     // ignore
                                                 }
                                             }
-                                            localStorage.setItem('pot:custom-accents', JSON.stringify(accentsJSON));
+                                            localStorage.setItem('potentiamod:custom-accents', JSON.stringify(accentsJSON));
                                             setThemes(accentsJSON);
                                             setSelectedThemes(Array(accentsJSON.length).fill(false));
                                             setBulkSelect(false);
@@ -490,7 +490,7 @@ const CustomAccentModal = props => {
                                     <button
                                         // eslint-disable-next-line react/jsx-no-bind
                                         onClick={() => {
-                                            const accentsJSON = JSON.parse(localStorage.getItem('pot:custom-accents'));
+                                            const accentsJSON = JSON.parse(localStorage.getItem('potentiamod:custom-accents'));
                                             for (const i in selectedThemes) {
                                                 if (!selectedThemes[i]) continue;
                                                 const value = themes[i];
@@ -506,7 +506,7 @@ const CustomAccentModal = props => {
                                                 document.body.removeChild(element);
                                                 URL.revokeObjectURL(url);
                                             }
-                                            localStorage.setItem('pot:custom-accents', JSON.stringify(accentsJSON));
+                                            localStorage.setItem('potentiamod:custom-accents', JSON.stringify(accentsJSON));
                                             setThemes(accentsJSON);
                                             setSelectedThemes(Array(accentsJSON.length).fill(false));
                                             setBulkSelect(false);

@@ -1008,7 +1008,7 @@ const EditorSettingsModal = props => {
                             onClick={() => {window.location.href = '/settings#mods-turbowarp';}}
                         >
                             <FormattedMessage
-                                id="nb.editorSettings.openMods"
+                                id="tw.editorSettings.openMods"
                                 defaultMessage="Open Mods"
                             />
                         </button>
@@ -1023,11 +1023,11 @@ const EditorSettingsModal = props => {
                 <BooleanSetting
                     value={!!props.preferences['unrestrict-sandbox']}
                     label={<FormattedMessage
-                        id="nb.editorSettings.unrestrictUnsandboxed"
+                        id="tw.editorSettings.unrestrictUnsandboxed"
                         defaultMessage="Allow all extensions to load unsandboxed"
                     />}
                     help={<FormattedMessage
-                        id="nb.editorSettings.unrestrictUnsandboxedHelp"
+                        id="tw.editorSettings.unrestrictUnsandboxedHelp"
                         // eslint-disable-next-line max-len
                         defaultMessage="Disables extension security prompts and runs all extensions without the sandbox, including extension imports, URL parameter extensions, and project-loaded extensions. This is dangerous and should only be enabled if you fully trust all loaded extensions."
                     />}
