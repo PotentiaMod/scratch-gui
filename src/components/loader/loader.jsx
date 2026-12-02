@@ -164,12 +164,24 @@ class LoaderComponent extends React.Component {
             >
             
             <div className={styles.container}>
+			
                 <div className={styles.blockAnimation}>
-                        <img src={logo} />
+				        <img
+                            src={logo}
+                            alt="Logo"
+                            draggable={false}
+                        />
+						
                     </div>
+										
                 <div className={styles.title}>
+                PotentiaMod
+                </div>
+				
+				<div className={styles.title2}>
                 {mainMessages[this.props.messageId]}
                 </div>
+				
                <div
                 className={styles.tips}
                 ref={this.randomMessageRef}
