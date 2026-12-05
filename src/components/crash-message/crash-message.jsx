@@ -23,13 +23,24 @@ const CrashMessage = props => (
             </p>
             <p>
                 <FormattedMessage
-                    defaultMessage={'We are so sorry, but it looks like the page has crashed.' +
-                        ' Please refresh your page to try' +
-                        ' again.'}
-                    description="Message to inform the user that page has crashed."
-                    id="tw.gui.crashMessage.description"
-                />
-            </p>
+        defaultMessage={'We are so sorry, but it looks like the page has crashed.' +
+            ' Please refresh your page to try' +
+            ' again. You might get more luck on <link>PotentiaMod Lite</link>.'}
+        description="Message to inform the user that page has crashed."
+        id="tw.gui.crashMessage.description"
+        values={{
+            link: chunks => (
+                <a
+                    href="https://potentiamod.github.io/Lite/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {chunks}
+                </a>
+            )
+        }}
+    />
+</p>
             {props.errorMessage && (
                 <p className={styles.errorMessage}>
                     {props.errorMessage}

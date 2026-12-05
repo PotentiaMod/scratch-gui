@@ -49,7 +49,9 @@ class LibraryComponent extends React.Component {
             'handleTagClick',
             'setFilteredDataRef'
         ]);
+		
         const favorites = this.readFavoritesFromStorage();
+		
         this.state = {
             playingItem: null,
             filterQuery: '',
@@ -57,42 +59,104 @@ class LibraryComponent extends React.Component {
             canDisplay: false,
             collapsed: false,
             favorites,
-            initialFavorites: favorites
+            initialFavorites: favorites,
+            showAddedToast: false,
+            toastKey: 0,
+            isClosing: false,
+            isOpening: true,
+            isToastClosing: false
         };
+		 this.toastTimeout = null;
+		 this.closeTimeout = null;
     }
     componentDidMount () {
-        // Rendering all the items in the library can take a bit, so we'll always
-        // show one frame with a loading spinner.
         setTimeout(() => {
             this.setState({
                 canDisplay: true
             });
         });
-        if (this.props.setStopHandler) this.props.setStopHandler(this.handlePlayingEnd);
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                this.setState({
+                    isOpening: false
+                });
+            });
+        });
+
+        if (this.props.setStopHandler) {
+            this.props.setStopHandler(this.handlePlayingEnd);
+        }
     }
+
     componentDidUpdate (prevProps, prevState) {
-        if (prevState.filterQuery !== this.state.filterQuery ||
-            prevState.selectedTags.length !== this.state.selectedTags.length) {
+        if (
+            prevState.filterQuery !== this.state.filterQuery ||
+            prevState.selectedTag !== this.state.selectedTag
+        ) {
             this.scrollToTop();
         }
 
         if (this.state.favorites !== prevState.favorites) {
             try {
-                localStorage.setItem(this.getFavoriteStorageKey(), JSON.stringify(this.state.favorites));
+                localStorage.setItem(
+                    this.getFavoriteStorageKey(),
+                    JSON.stringify(this.state.favorites)
+                );
             } catch (error) {
                 // ignore
             }
         }
     }
-    handleSelect (id, event) {
-        if (event.shiftKey !== true) {
+	
+	componentWillUnmount () {
+        if (this.toastTimeout) {
+            clearTimeout(this.toastTimeout);
+        }
+		
+		if (this.closeTimeout) {
+            clearTimeout(this.closeTimeout);
+        }
+    }
+	
+   handleSelect (id) {
+        const bulkEnabled = localStorage.getItem('potentiamod:bulkCostumes') !== 'false';
+
+        this.props.onItemSelected(this.getFilteredData()[id]);
+
+        if (!bulkEnabled) {
             this.handleClose();
+            return;
         }
 
-		const item = this.getFilteredData()[id];
-        this.props.onItemSelected(item);
+        if (this.toastTimeout) {
+            clearTimeout(this.toastTimeout);
+        }
+
+        this.setState(oldState => ({
+            showAddedToast: true,
+            isToastClosing: false,
+            toastKey: oldState.toastKey + 1
+        }));
+
+        this.toastTimeout = setTimeout(() => {
+            this.setState({
+                isToastClosing: true
+            });
+
+            this.toastTimeout = setTimeout(() => {
+                this.setState({
+                    showAddedToast: false,
+                    isToastClosing: false
+                });
+
+                this.toastTimeout = null;
+            }, 250);
+        }, 2500);
     }
-    readFavoritesFromStorage () {
+
+	
+	readFavoritesFromStorage () {
         let data;
         try {
             data = JSON.parse(localStorage.getItem(this.getFavoriteStorageKey()));
@@ -119,7 +183,15 @@ class LibraryComponent extends React.Component {
         }));
     }
     handleClose () {
-        this.props.onRequestClose();
+        if (this.state.isClosing) return;
+
+        this.setState({
+            isClosing: true
+        });
+
+        this.closeTimeout = setTimeout(() => {
+            this.props.onRequestClose();
+        }, 250);
     }
     handleTagClick (tag, enabled) {
         if (this.state.playingItem === null) {
@@ -235,9 +307,11 @@ class LibraryComponent extends React.Component {
                     if (typeof dataItem.name === 'string') {
                         search.push(dataItem.name);
                     } else {
-                        search.push(this.props.intl.formatMessage(dataItem.name.props, {
-                            APP_NAME
-                        }));
+                        search.push(
+                            this.props.intl.formatMessage(dataItem.name.props, {
+                                APP_NAME
+                            })
+                        );
                     }
                 }
                 if (dataItem.description) {
@@ -275,6 +349,10 @@ class LibraryComponent extends React.Component {
                 contentLabel={this.props.title}
                 id={this.props.id}
                 onRequestClose={this.handleClose}
+				className={classNames({
+					[styles.libraryOpening]: this.state.isOpening,
+                    [styles.libraryClosing]: this.state.isClosing
+                })}
             >
                 {this.props.header && (
                     <h1
@@ -467,6 +545,21 @@ class LibraryComponent extends React.Component {
                         )}
                     </div>
                 </div>
+				
+                {this.state.showAddedToast && (
+                    <div
+                        key={this.state.toastKey}
+                        className={classNames(styles.addedToast, {
+                            [styles.addedToastClosing]: this.state.isToastClosing
+                        })}
+                    >
+                        <div className={styles.addedToastContent}>
+                            <span className={styles.addedToastCheck}>✓</span>
+                            <span>Added!</span>
+                        </div>
+                        <div className={styles.addedToastProgress} />
+                    </div>
+                )}
             </Modal>
         );
     }
