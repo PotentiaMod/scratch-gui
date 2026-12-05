@@ -13,6 +13,7 @@ const manifest = {
   "tags": [
     "theme"
   ],
+  "enabledByDefault": true,
   "dynamicDisable": false,
   "userscripts": [
     {
