@@ -111,6 +111,9 @@ const Credits = () => (
                     The colored links in the project description comes from <a href="https://dinosaurmod.github.io/">DinosaurMod</a>.
                 </p>
 				<p>
+                    The Unsandboxed style is based on <a href="https://alpha.unsandboxed.org/">Unsandboxed</a>.
+                </p>
+				<p>
                     The example projects that appear below the description (as well as one part of the description) comes from <a href="https://capivaramod.github.io/">CapybaraMod</a>.
                 </p>
 				<p>
