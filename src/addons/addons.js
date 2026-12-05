@@ -90,7 +90,7 @@ const newAddons = [
     'santa',
     'paint-default-smoothing',
     'paint-gradient-maker',
-    'editor-animations',
+    //'editor-animations',
     'block-pins',
     'background',
     'cat-blocks-extended',

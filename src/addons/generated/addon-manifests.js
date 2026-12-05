@@ -10,7 +10,7 @@ import _amp_customizable_colours from "../addons/amp-customizable-colours/_manif
 import _paint_default_smoothing from "../addons/paint-default-smoothing/_manifest_entry.js";
 import _paint_gradient_maker from "../addons/paint-gradient-maker/_manifest_entry.js";
 import _canvas_screenshot from "../addons/canvas-screenshot/_manifest_entry.js";
-import _editor_animations from "../addons/editor-animations/_manifest_entry.js";
+//import _editor_animations from "../addons/editor-animations/_manifest_entry.js";
 import _block_pins from "../addons/block-pins/_manifest_entry.js";
 import _undo_redo_buttons from "../addons/undo-redo-buttons/_manifest_entry.js";
 import _coder_style from "../addons/coder-style/_manifest_entry.js";
@@ -106,7 +106,7 @@ export default {
   "paint-default-smoothing": _paint_default_smoothing,
   "paint-gradient-maker": _paint_gradient_maker,
   "canvas-screenshot": _canvas_screenshot,
-  "editor-animations": _editor_animations,
+  //"editor-animations": _editor_animations,
   "block-pins": _block_pins,
   "undo-redo-buttons": _undo_redo_buttons,
   //"coder-style": _coder_style,

@@ -16,6 +16,7 @@ export default [
     {tag: 'preload', intlLabel: 'Preloads'},
 	{type: 'divider'},
     {tag: 'builders', intlLabel: 'Extension Builders'},
+    {tag: 'library', intlLabel: 'Extension Library'},
 	{type: 'divider'},
     {tag: 'new', intlLabel: 'New!'},
 	{tag: 'comingsoon', intlLabel: 'Coming Soon'},

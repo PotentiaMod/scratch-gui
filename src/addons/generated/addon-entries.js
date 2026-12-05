@@ -17,7 +17,7 @@ export default {
   "paint-default-smoothing": () => import(/* webpackChunkName: "addon-entry-paint-default-smoothing" */ "../addons/paint-default-smoothing/_runtime_entry.js"),
   "paint-gradient-maker": () => import(/* webpackChunkName: "addon-entry-paint-gradient-maker" */ "../addons/paint-gradient-maker/_runtime_entry.js"),
   "canvas-screenshot": () => import(/* webpackChunkName: "addon-entry-canvas-screenshot" */ "../addons/canvas-screenshot/_runtime_entry.js"),
-  "editor-animations": () => import(/* webpackChunkName: "addon-entry-editor-animations" */ "../addons/editor-animations/_runtime_entry.js"),
+  //"editor-animations": () => import(/* webpackChunkName: "addon-entry-editor-animations" */ "../addons/editor-animations/_runtime_entry.js"),
   "block-pins": () => import(/* webpackChunkName: "addon-entry-block-pins" */ "../addons/block-pins/_runtime_entry.js"),
   "undo-redo-buttons": () => import(/* webpackChunkName: "addon-entry-undo-redo-buttons" */ "../addons/undo-redo-buttons/_runtime_entry.js"),
   "coder-style": () => import(/* webpackChunkName: "addon-entry-coder-style" */ "../addons/coder-style/_runtime_entry.js"),

@@ -1288,12 +1288,30 @@ const menuItems = [
     },
 	//Builders
 	{
+        name: 'PotentiaBuilder',
+        href: 'https://potentiamod.github.io/PotentiaBuilder/',
+        extensionId: 'special_PotentiaBuilder',
+        iconURL: require('../extensions/potentiamod/PotentiaBuilder.svg'),
+        description: 'Make your own extensions with a block-based UI.',
+        tags: ['potentia', 'builders'],
+        featured: true
+    },
+	{
         name: 'KittenBot Extension Maker',
         href: 'https://kittenbot.github.io/scratch3-extension/',
         extensionId: 'kittenBotExtensionMaker',
 		iconURL: require('../extensions/extension-builders/KittenBot.png'),
         description: 'Create extensions with KittenBot!',
         tags: ['other', 'builders'],
+        featured: true
+    },
+	{
+        name: 'GaiaBuilder',
+        href: 'https://gaiawindwave90.github.io/GaiaBuilder/',
+        extensionId: 'special_GaiaBuilder',
+        iconURL: require('../extensions/gaiamod/GaiaBuilder.png'),
+        description: 'Make your own extensions with ease! Based on CapivaraMod Builder.',
+        tags: ['gaia', 'builders'],
         featured: true
     },
 	{
@@ -1377,6 +1395,172 @@ const menuItems = [
         featured: true,
         incompatibleWithScratch: true
     },
+	//Gallery
+		
+    {
+        name: 'PenguinMod Extra Extensions',
+        href: 'https://extensions.penguinmod.com',
+        extensionId: 'special_penguinmodExtensionLibrary',
+        iconURL: require('../extensions/gallery/penguinmod.svg'),
+        description: 'See some user-submitted extensions. Opens in a new tab.',
+        tags: ['pm', 'library'],
+        featured: true
+    },
+	{
+        name: 'SharkPool\'s Extension Collection',
+        href: 'https://sharkpool-sp.github.io/SharkPools-Extensions/?originPM=true',
+        extensionId: 'special_sharkpoolExtensionLibrary',
+        iconURL: require('../extensions/gallery/sharkpool.svg'),
+        description: 'Tons of extensions created by SharkPool.',
+        collaborator: 'Listed in the site',
+        tags: ['sharkpool', 'library'],
+        featured: true
+    },
+     {
+        name: 'ArkIDE Extra Extensions',
+        href: 'https://gaiawindwave90.github.io/arkide-extensions/',
+        extensionId: 'special_arkideExtensionLibrary',
+        iconURL: require('../extensions/gallery/arkide.svg'),
+        description: 'See some Ark IDE External extensions, even user-submitted. Opens in a new tab.',
+        tags: ['arkide', 'library'],
+        featured: true
+    },
+    {
+        name: 'ElectraMod Extra Extensions',
+        href: 'https://electramod-extensions-gallery.vercel.app',
+        extensionId: 'special_electramodExtensionLibrary',
+        iconURL: require('../extensions/gallery/electramod.svg'),
+        description: 'See some user-submitted, ElectraMod External extensions. Opens in a new tab.',
+        tags: ['em', 'library'],
+        featured: true
+    },
+    {
+        name: 'DinosaurMod Extra Extensions',
+        href: 'https://dinosaurmod.github.io/extensions/',
+        extensionId: 'special_dinosaurmodExtensionLibrary',
+        iconURL: require('../extensions/gallery/dinosaurmod.svg'),
+        description: 'See some Dinosaurmod and user-submitted extensions. Opens in a new tab.',
+        tags: ['dm', 'library'],
+        featured: true
+    },
+    {
+        name: 'Snail-IDE Extra Extensions',
+        href: 'https://snail-ide-extensions-gallery.vercel.app/',
+        extensionId: 'special_snailideExtensionLibrary',
+        iconURL: require('../extensions/gallery/snailide.png'),
+        description: 'See some Snail-IDE and user-submitted extensions. Opens in a new tab.',
+        tags: ['snailide', 'library'],
+        featured: true
+    },
+	{
+        name: 'Dash Extra Extensions',
+        href: 'https://dashblocks.org/extensions/',
+        extensionId: 'special_dashExtensionLibrary',
+        iconURL: require('../extensions/gallery/dash.svg'),
+        description: 'See some Dash External extensions. Opens in a new tab.',
+        tags: ['dash', 'library'],
+        featured: true
+    },
+	{
+        name: 'NitroBolt Extra Extensions',
+        href: 'https://extensions.nitrobolt.org',
+        extensionId: 'special_nbExtensionLibrary',
+        iconURL: require('../extensions/gallery/nitrobolt.svg'),
+        description: 'See some NitroBolt External extensions. Opens in a new tab.',
+        tags: ['nb', 'library'],
+        featured: true
+    },
+	{
+        name: 'AstraEditor Extra Extensions',
+        href: 'https://editors.astras.top/extensions/',
+        extensionId: 'special_aeExtensionLibrary',
+        iconURL: require('../extensions/gallery/astraeditor.png'),
+        description: 'See some AstraEditor External extensions. Opens in a new tab.',
+        tags: ['ae', 'library'],
+        featured: true
+    },
+	{
+        name: 'Bilup Extra Extensions',
+        href: 'https://extensions.bilup.org/',
+        extensionId: 'special_bilupExtensionLibrary',
+        iconURL: require('../extensions/gallery/bilup.svg'),
+        description: 'See some Bilup External extensions. Opens in a new tab.',
+        tags: ['bilup', 'library'],
+        featured: true
+    },
+	{
+        name: 'AmpMod Extra Extensions',
+        href: 'https://ampmod.codeberg.page/extensions/',
+        extensionId: 'special_ampmodExtensionLibrary',
+        iconURL: require('../extensions/gallery/ampmod.svg'),
+        description: 'See some AmpMod External extensions. Opens in a new tab.',
+        tags: ['other', 'library'],
+        featured: true
+    },
+	{
+        name: 'OmniBlocks Extra Extensions',
+        href: 'https://omniblocks.github.io/extensions/',
+        extensionId: 'special_omniblocksExtensionLibrary',
+        iconURL: require('../extensions/gallery/omniblocks.svg'),
+        description: 'See some OmniBlocks External extensions. Opens in a new tab.',
+        tags: ['ob', 'library'],
+        featured: true
+    },
+	{
+        name: 'CattyMod Extension Gallery',
+        href: 'https://cattymod.app/extensions/',
+        extensionId: 'special_cattymodExtensions',
+        iconURL: require('../extensions/gallery/cattymod.svg'),
+        description: 'Browse and load extensions made for CattyMod.',
+        tags: ['cattymod', 'library'],
+        featured: true
+    },
+	{
+        name: 'CapivaraMod Extension Gallery',
+        href: 'https://capivaramod.github.io/extensions/',
+        extensionId: 'CapivaramodExtensionLibrary',
+        iconURL: require('../extensions/gallery/capivaramod.png'),
+        description: 'Learn more about extensions at capivaramod.github.io/extensions/.',
+        tags: ['capivaramod', 'library'],
+        featured: true
+    },
+	{
+        name: 'Mistium\'s Extensions Gallery',
+        href: 'https://extensions.mistium.com/',
+        extensionId: 'special_mistiumExtensionLibrary',
+        iconURL: require('../extensions/gallery/mistwarp.svg'),
+        description: 'Extensions made by Mistium',
+        tags: ['mw', 'library'],
+        featured: true
+    },
+	{
+        name: 'ElmoBear\'s Extension Gallery',
+        href: 'https://kylekart.github.io/ScratchExtensions/',
+        extensionId: 'special_elmobearExtensionLibrary',
+		iconURL: require('../extensions/potentiamod/placeholder.png'),
+        description: 'Extensions made by ElmoBear',
+        tags: ['elmobear', 'library'],
+        featured: true
+    },
+	{
+        name: 'Scratch Repo Mega Extension Gallery',
+        href: 'https://scratchmegarepo.pages.dev/extensions',
+        extensionId: 'special_scratchmegaExtensionLibrary',
+        iconURL: require('../extensions/gallery/ScratchMegaRepo.png'),
+        description: 'A mega gallery for most of the extensions',
+        tags: ['other', 'library'],
+        featured: true
+    },
+        {
+        name: 'Ruby Extension Gallery',
+        href: 'https://ruby-devs.vercel.app/gallery',
+        extensionId: 'rubyextension',
+        iconURL: require('../extensions/gallery/ruby.png'),
+        description: 'View the Useful Ruby Team Extensions!',
+        collaborator: 'Ruby Team',
+        tags: ['ruby', 'library'],
+        featured: true
+    },
 ];
 
 
@@ -1409,7 +1593,7 @@ const createGalleryStatusItem = (sourceId, description) => {
         extensionId: `gallery_${sourceId}`,
         iconURL: source.iconURL,
         description,
-        tags: [source.tag],
+        tags: [source.tag, 'library'],
         featured: true
     };
 };
