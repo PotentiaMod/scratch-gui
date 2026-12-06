@@ -1293,6 +1293,7 @@ const menuItems = [
         extensionId: 'special_PotentiaBuilder',
         iconURL: require('../extensions/potentiamod/PotentiaBuilder.svg'),
         description: 'Make your own extensions with a block-based UI.',
+		collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by GaiaWindWave90',
         tags: ['potentia', 'builders'],
         featured: true
     },
@@ -1311,6 +1312,7 @@ const menuItems = [
         extensionId: 'special_GaiaBuilder',
         iconURL: require('../extensions/gaiamod/GaiaBuilder.png'),
         description: 'Make your own extensions with ease! Based on CapivaraMod Builder.',
+		collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by Ovelhart, later modified by GaiaWindWave90',
         tags: ['gaia', 'builders'],
         featured: true
     },
@@ -1389,6 +1391,16 @@ const menuItems = [
         tags: ['em', 'builders'],
         featured: true
     },
+	{
+        name: 'CapivaraBuilder',
+        href: 'https://capivaramod.github.io/capivaramodbuilder/',
+        extensionId: 'special_capivaraBuilder',
+        description: 'CapivaraMod version of TurboBuilder',
+		iconURL: require('../extensions/potentiamod/placeholder.png'),
+        collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by Ovelhart',
+        tags: ['capivaramod', 'builders'],
+        featured: true
+    },
 	//More Ext Galleries besides ones
 	{
         name: 'Former VM Extension Collection',
@@ -1397,7 +1409,7 @@ const menuItems = [
         iconURL: require('../extensions/potentiamod/vm_library.svg'),
         description: 'Tons of extensions converted from built-ins.\n\nClick on an extension to add it to your project.',
         collaborator: 'Listed in the site',
-        tags: ['potentia'],
+        tags: ['potentia', 'library'],
         featured: true
     },
 	//Turbo
