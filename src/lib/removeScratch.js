@@ -1,4 +1,6 @@
 export function removeScratch() {
+	const studioId = localStorage.getItem('potentiamod:studioview') || '51729513';
+	const examples = localStorage.getItem('potentiamod:exampleProjects');
   const clean = () => {
     document.querySelectorAll('*').forEach((el) => {
       if (!el.isConnected) return;
@@ -24,8 +26,9 @@ export function removeScratch() {
       }
     });
 
+// Remove the Scratch studio link using the selected studio ID
     document.querySelectorAll(
-      'a[target="_blank"][rel="noopener noreferrer"][href="https://scratch.mit.edu/studios/51729513/"]'
+     `a[target="_blank"][rel="noopener noreferrer"][href="https://scratch.mit.edu/studios/${studioId}/"]`
     ).forEach((el) => el.remove());
 	
   };

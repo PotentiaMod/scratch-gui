@@ -1335,6 +1335,29 @@ const menuItems = [
         tags: ['pm', 'builders'],
         featured: true
     },
+	 {
+        name: 'PenguinBuilder',
+        href: 'https://penguinbuilder.github.io/editor/',
+        extensionId: 'special_PenguinBuilder',
+        iconURL: require('../extensions/penguinmod/penguinbuilder.png'),
+        description: 'Create your own extensions using Blockly.',
+        collaborator:'chickencuber',
+        tags: ['pm', 'builders'],
+        featured: true
+    },
+	 {
+        name: 'ExtCreate',
+        href: 'https://extcreate.snail-ide.com/',
+        extensionId: 'special_ExtCreate',
+        iconURL: require('../extensions/ext-create/logo.svg'),
+        insetIconURL: require('../extensions/ext-create/inset.svg'),
+        customInsetColor: '#FFF',
+        description: 'Snail IDE version of TurboBuilder. Disabled due to the link not working.',
+        collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by nmsderp.',
+        tags: ['snailide', 'builders', 'disabled'],
+        disabled: true,
+        featured: true
+    },
     {
         name: 'TurboBuilder',
         href: 'https://turbobuilder.vercel.app/',
@@ -1343,6 +1366,27 @@ const menuItems = [
         description: 'Create your own amazing extensions using a scratch-based UI!',
         collaborator: 'Started by JeremyGamer13, continued by jwklong',
         tags: ['tw', 'builders'],
+        featured: true
+    },
+	{
+        name: 'DinoBuilder',
+        href: 'https://dinobuilder.vercel.app',
+        extensionId: 'special_dinoBuilder',
+        iconURL: require('../extensions/dinosaurmod/dinobuilder.png'),
+        description: 'Create your own amazing extensions using a TurboBuilder Mod scratch-based UI!',
+        collaborator: 'MrIncredibleMaker',
+        tags: ['dm', 'builders'],
+        featured: true
+    },
+	{
+        name: 'ElectraBuilder',
+        href: 'https://electrabuilder.vercel.app/',
+        extensionId: 'special_electraBuilder',
+        iconURL: require('../extensions/electramod/electrabuilder.svg'),
+        insetIconURL: require('../extensions/electramod/electrabuilder.png'),
+        description: 'ElectraMod version of TurboBuilder',
+        collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by Aness6040',
+        tags: ['em', 'builders'],
         featured: true
     },
 	//More Ext Galleries besides ones
@@ -1384,7 +1428,7 @@ const menuItems = [
         incompatibleWithScratch: true
     },
 	{
-        name: 'PotentiaMod Blocks',
+        name: 'PotentiaMod Extra Blocks',
         extensionId: 'potentia',
         iconURL: require('../extensions/potentiamod/pot.svg'),
 		insetIconURL: require('../extensions/icons/potentiamod.svg'),

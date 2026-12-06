@@ -86,7 +86,7 @@ class ExampleProjects extends React.Component {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <FormattedMessage
-                        defaultMessage="Example Projects"
+                        defaultMessage="PotentiaMod Example Projects"
                         description="Title of the Example Projects section."
                         id="tw.exampleProjects.title"
                     />

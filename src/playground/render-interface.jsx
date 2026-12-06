@@ -313,21 +313,19 @@ componentDidMount () {
                                             }}
                                     />
 									{localStorage.getItem('potentiamod:removeScratch') !== 'true' &&
-            ', inputting a Scratch project ID or URL above or choosing an example project below'}.</p>
+            ', inputting a Scratch project ID or URL above or choosing either a featured or an example project below'}.</p>
                             </div>
 							
 							{localStorage.getItem('potentiamod:removeScratch') !== 'true' &&
+
+							 <div className={styles.section}>
+                                <FeaturedProjects studio={localStorage.getItem("potentiamod:studioview") || "51729513"} />
+								<hr></hr>
+								<ExampleProjects />
+                            </div>
 							
-							<div className={classNames(styles.section, styles.exampleProjects)}>
-                                <ExampleProjects />
-					         </div>
-							 
 							}
-							
-                            {/*<div className={styles.section}>
-                                <FeaturedProjects studio="51729513" />
-                            </div>*/}
-							
+														
                         </React.Fragment>
                     ) : null}
                 </div>
