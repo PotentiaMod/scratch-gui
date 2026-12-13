@@ -7,6 +7,7 @@ import * as accentRed from './accent/red';
 import * as accentCyan from './accent/cyan';
 import * as accentLime from './accent/lime';
 import * as accentMagenta from './accent/magenta';
+import * as accentMistWarp from './accent/mistwarp';
 import * as accentOrange from './accent/orange';
 import * as accentGreen from './accent/green';
 import * as accentIndigo from './accent/indigo';
@@ -105,6 +106,7 @@ const ACCENT_RED = 'red';
 const ACCENT_CYAN = 'cyan';
 const ACCENT_LIME = 'lime';
 const ACCENT_ORANGE = 'orange';
+const ACCENT_MISTWARP = 'mistwarp';
 const ACCENT_MAGENTA = 'magenta';
 const ACCENT_FUCHSIA = 'fuchsia';
 const ACCENT_INDIGO = 'indigo';
@@ -163,6 +165,7 @@ const ACCENT_MAP = {
     [ACCENT_CYAN]: accentCyan,
     [ACCENT_LIME]: accentLime,
     [ACCENT_ORANGE]: accentOrange,
+    [ACCENT_MISTWARP]: accentMistWarp,
     [ACCENT_MAGENTA]: accentMagenta,
     [ACCENT_FUCHSIA]: accentFuchsia,
     [ACCENT_INDIGO]: accentIndigo,
@@ -223,7 +226,7 @@ const ACCENT_GROUPS = [
     },
     {
         label: {id: 'tw.accentGroup.colorsSpecial', defaultMessage: 'Special Colors'},
-        accents: ['cyan', 'lime', 'fuchsia', 'serene', 'corrupted', 'gaia', 'thunderblocks', 'omnimax']
+        accents: ['cyan', 'lime', 'fuchsia', 'serene', 'corrupted', 'gaia', 'thunderblocks', 'omnimax', 'mistwarp',]
     },
     {
         label: {id: 'tw.accentGroup.gradients', defaultMessage: 'Gradients'},
@@ -281,6 +284,11 @@ const AccentOptions = defineMessages({
         defaultMessage: 'E. Blue',
         description: 'Name of the electric blue color scheme. Matches ThunderBlocks\' menu bar color.',
         id: 'tw.accent.thunderblue'
+    },
+	[ACCENT_MISTWARP]: {
+        defaultMessage: 'Orchid',
+        description: 'Name of the orchid pink color scheme. Matches MistWarp.',
+        id: 'tw.accent.mistwarp',
     },
 	[ACCENT_CYAN]: {
         defaultMessage: 'Cyan',
@@ -795,6 +803,7 @@ export {
     ACCENT_INDIGO_BLUE,
     ACCENT_CORRUPTED_BLUE,
     ACCENT_GAIA_BLUE,
+    ACCENT_MISTWARP,
     ACCENT_GREEN,
     ACCENT_RAINBOW,
     ACCENT_COTTON_CANDY,

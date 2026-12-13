@@ -207,7 +207,7 @@ componentDidMount () {
                     className={styles.center}
                     style={isPlayerOnly ? ({
                         // + 2 accounts for 1px border on each side of the stage
-                        width: `${Math.max(640, props.customStageSize.width) + 2}px`
+                        width: `${Math.max(480, props.customStageSize.width) + 2}px`
                     }) : null}
                 >
                     <GUI

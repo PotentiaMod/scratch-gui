@@ -1386,9 +1386,10 @@ const menuItems = [
         extensionId: 'special_electraBuilder',
         iconURL: require('../extensions/electramod/electrabuilder.svg'),
         insetIconURL: require('../extensions/electramod/electrabuilder.png'),
-        description: 'ElectraMod version of TurboBuilder',
+        description: 'ElectraMod version of TurboBuilder. Disabled due to the link not working.',
         collaborator: 'Started by JeremyGamer13, continued by jwklong, modified by Aness6040',
         tags: ['em', 'builders'],
+		disabled: true,
         featured: true
     },
 	{
@@ -1486,8 +1487,9 @@ const menuItems = [
         href: 'https://electramod-extensions-gallery.vercel.app',
         extensionId: 'special_electramodExtensionLibrary',
         iconURL: require('../extensions/gallery/electramod.svg'),
-        description: 'See some user-submitted, ElectraMod External extensions. Opens in a new tab.',
+        description: 'See some user-submitted, ElectraMod External extensions. Opens in a new tab. Disabled due to the link not working.',
         tags: ['em', 'library'],
+		disabled: true,
         featured: true
     },
     {

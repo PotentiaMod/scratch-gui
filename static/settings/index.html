@@ -1640,6 +1640,10 @@
             <i data-lucide="server"></i>
             <span class="nav-text">Servers</span>
           </button>
+		  <button class="nav-button" data-page="presets">
+            <i data-lucide="layers"></i>
+            <span class="nav-text">Presets</span>
+          </button>
           <button class="nav-button" data-page="about">
             <i data-lucide="info"></i>
             <span class="nav-text">About</span>
@@ -1734,6 +1738,16 @@
                   <div class="dashboard-link-info">
                     <div class="dashboard-link-title">Servers</div>
                     <div class="dashboard-link-description"> Customize your servers. </div>
+                  </div>
+                  <i class="dashboard-link-arrow" data-lucide="chevron-right"></i>
+                </button>
+				<button class="dashboard-link" onclick="showPage('presets')">
+                  <div class="dashboard-link-icon">
+                    <i data-lucide="info"></i>
+                  </div>
+                  <div class="dashboard-link-info">
+                    <div class="dashboard-link-title">Presets</div>
+                    <div class="dashboard-link-description"> Try selecting presets from other Scratch Mods. </div>
                   </div>
                   <i class="dashboard-link-arrow" data-lucide="chevron-right"></i>
                 </button>
@@ -1847,6 +1861,7 @@
                       <option value="purple">Purple</option>
                       <option value="blue">Blue</option>
                       <option value="thunderblocks">Electric Blue</option>
+                      <option value="mistwarp">Orchid</option>
                       <option value="cyan">Cyan</option>
                       <option value="lime">Lime</option>
                       <option value="fuchsia">Fuchsia</option>
@@ -2338,6 +2353,36 @@
             </div>
           </section>
 		  
+		  <!-- PRESETS -->
+          <section id="page-presets" class="page" style="display:none;">
+            <div class="page-header">
+              <h1>Presets</h1>
+              <p>Quickly switch between familiar editor configurations.</p>
+            </div>
+            <div class="section">
+              <div class="card">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-title">Configuration Presets</div>
+                    <div class="setting-description">Applying a preset updates your saved settings immediately without reloading the page.</div>
+                  </div>
+                  <div class="preset-buttons" style="margin-top:0;">
+                    <button type="button" class="preset-btn" data-settings-preset="potentiamod">PotentiaMod</button>
+                    <button type="button" class="preset-btn" data-settings-preset="gaiamod">GaiaMod</button>
+                    <button type="button" class="preset-btn" data-settings-preset="cattymod">CattyMod</button>
+                    <button type="button" class="preset-btn" data-settings-preset="mistwarp">MistWarp</button>
+                    <button type="button" class="preset-btn" data-settings-preset="turbowarp">TurboWarp</button>
+                    <button type="button" class="preset-btn" data-settings-preset="penguinmod">PenguinMod</button>
+					<button type="button" class="preset-btn" data-settings-preset="arkide">Ark IDE</button>
+					<button type="button" class="preset-btn" data-settings-preset="dinosaurmod">DinosaurMod</button>
+					<button type="button" class="preset-btn" data-settings-preset="snailide">Snail IDE</button>
+					<button type="button" class="preset-btn" data-settings-preset="electramod">ElectraMod</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+		  
           <!-- ABOUT -->
           <section id="page-about" class="page" style="display:none;">
             <div class="page-header">
@@ -2572,6 +2617,7 @@
         purple: "#9c27b0",
         blue: "#009ccc",
         thunderblocks: "#192A80",
+        mistwarp: "#b660be",
         cyan: "#00c4ff",
         lime: "#80f51b",
         fuchsia: "#d415ff",
@@ -3578,10 +3624,134 @@
           setNavPosition(navPositionSelect.value);
         });
       }
+	   /* ------------------------- Labs / Presets ------------------------- */
+      function refreshSettingsAfterPreset() {
+      applyTheme();
+      applySettingsAccent();
+      loadBlockStyle();
+      loadAccent();
+      loadCustomProject();
+	  loadBulkCostumes();
+      //loadStudioMode();
+      //loadGoIcon();
+      //loadMobileTouchControls();
+      //loadGptEnabled();
+      //loadCommunityEnabled();
+      //loadLogoVisible();
+      //loadPipEnabled();
+      loadPreferredProjectFileType();
+	  loadHtmlFilePicker();
+      loadVerticalTabs();
+      //loadMenuOptionVisibility();
+      loadNavPosition();
+      loadPageFromHash();
+      loadScratchElements();
+       loadStudioView();
+	   loadStageSize();
+	  renderCustomMods();
+	  loadTrampolineServer();
+	  updateLucideLogo();
+      }
+	  
+	   function clearPresetSettingsExceptProtectedKeys() {
+        // Presets must never modify these user preferences.
+        const protectedKeys = new Set(["potentiamod:closedNews", "potentiamod:preferences", "tw:addons"]);
+        Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
+          .filter(key => key && !protectedKeys.has(key))
+          .forEach(key => localStorage.removeItem(key));
+      }
+
+      function resetSettingsForPreset(accent = null) {
+        clearPresetSettingsExceptProtectedKeys();
+        // Explicitly persist both visibility flags as false for a clean reset.
+        //localStorage.setItem(MODS_SHOW_KEY, "false");
+        //localStorage.setItem(ADVANCED_SHOW_KEY, "false");
+        if (accent) {
+          const theme = {};
+          theme.accent = accent;
+          localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+        }
+        refreshSettingsAfterPreset();
+      }
+
+      function applySettingsPreset(preset) {
+        if (preset === "potentiamod") {
+          resetSettingsForPreset("indigo");
+		  localStorage.setItem(CUSTOM_PROJECT_KEY, "1390757299");
+          localStorage.setItem(STAGE_SIZE_KEY, "640x360");
+		  localStorage.setItem(STUDIO_VIEW_KEY, "51729513");
+		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "pot");
+          refreshSettingsAfterPreset();
+          return;
+        }
+		if (preset === "cattymod") {
+          resetSettingsForPreset("blue");
+          localStorage.setItem(CUSTOM_PROJECT_KEY, "1450804148");
+          localStorage.setItem(STAGE_SIZE_KEY, "480x360");
+		  localStorage.setItem(STUDIO_VIEW_KEY, "51500179");
+		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "cmp");
+          refreshSettingsAfterPreset();
+          return;
+        }
+        if (preset === "mistwarp") {
+          resetSettingsForPreset("mistwarp");
+          localStorage.setItem(CUSTOM_PROJECT_KEY, "1450642578");
+          localStorage.setItem(STAGE_SIZE_KEY, "480x360");
+		  localStorage.setItem(STUDIO_VIEW_KEY, "50866201");
+		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "mwp");
+          refreshSettingsAfterPreset();
+          return;
+        }
+        if (!["turbowarp", "penguinmod", "arkide", "snailide", "dinosaurmod", "electramod", "gaiamod"].includes(preset)) return;
+
+        // Start from a clean configuration without changing protected user preferences.
+        clearPresetSettingsExceptProtectedKeys();
+        //localStorage.setItem(MODS_SHOW_KEY, "true");
+        //localStorage.setItem(ADVANCED_SHOW_KEY, "true");
+        //localStorage.setItem(LOGO_VISIBLE_KEY, "false");
+        localStorage.setItem(
+  CUSTOM_PROJECT_KEY,
+  preset === "turbowarp" ? "1051157469" :
+  preset === "arkide" ? "1450805753" :
+  preset === "snailide" ? "1254393692" :
+  preset === "dinosaurmod" ? "1450805204" :
+  preset === "electramod" ? "1450806572" :
+  preset === "gaiamod" ? "1450816619" :
+  "1034321129"
+);
+        localStorage.setItem(NAV_POSITION_KEY, "Left");
+        localStorage.setItem(STAGE_SIZE_KEY, preset === "gaiamod" ? "640x360" : "480x360");
+		localStorage.setItem(
+  STUDIO_VIEW_KEY,
+  preset === "turbowarp" ? "27205657" : DEFAULT_STUDIO_VIEW
+);
+         const presetTheme = {
+          turbowarp: { accent: "red", fileType: "sb3"},
+          penguinmod: { accent: "cyan", fileType: "pmp"},
+          dinosaurmod: { accent: "lime", fileType: "dino"},
+          arkide: { accent: "serene", fileType: "arkide"},
+          snailide: { accent: "fuchsia", fileType: "snail"},
+          electramod: { accent: "corrupted", fileType: "electra"},
+          gaiamod: { accent: "gaia", fileType: "gaia"}
+        }[preset];
+        localStorage.setItem(THEME_KEY, JSON.stringify({ accent: presetTheme.accent }));
+        localStorage.setItem(SAVE_FILE_TYPE_KEY, presetTheme.fileType);
+        //localStorage.setItem(GO_ICON_KEY, presetTheme.flag);
+        refreshSettingsAfterPreset();
+      }
+
+      document.querySelectorAll("[data-settings-preset]").forEach(button => {
+        button.addEventListener("click", () => {
+          applySettingsPreset(button.dataset.settingsPreset);
+          document.querySelectorAll("[data-settings-preset]").forEach(item => {
+            item.classList.toggle("active", item === button);
+          });
+        });
+      });
       /* ------------------------- Navigation ------------------------- */
       const navButtons = document.querySelectorAll(".nav-button[data-page]");
       const pages = document.querySelectorAll(".page");
-      const VALID_PAGES = ["general", "appearance", "projects", "navbar", "features", "mods", "servers", "about"];
+      const VALID_PAGES = ["general", "appearance", "projects", "navbar", "features", "mods", "servers", "presets", "about"];
 
       function showPage(pageName, updateHash = true) {
         if (!VALID_PAGES.includes(pageName)) {
