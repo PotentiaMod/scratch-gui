@@ -49,6 +49,137 @@ import gdxforInsetIconURL from './gdxfor/gdxfor-small.svg';
 import gdxforConnectionIconURL from './gdxfor/gdxfor-illustration.svg';
 import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 
+// turbowarp & gallery icons
+import twIcon from './tw/tw.svg';
+import galleryIcon from './gallery/gallery.svg';
+import customExtensionIcon from './custom/custom.svg';
+import turbowarpIcon from './penguinmod/extensions/turbowarp_icon.svg';
+import penguinmodLibraryExtensionIcon from './penguinmod/library.svg';
+import sharkpoolGalleryIcon from './penguinmod/sharkpool-library.svg';
+
+import ExtForgeIcon from './penguinmod/extforge.svg';
+
+import filesExtensionIcon from './penguinmod/extensions/files.svg';
+import jgTailgatingExtensionIcon from './penguinmod/extensions/tailgating.png';
+import jgRuntimeExtensionIcon from './penguinmod/extensions/runtime.svg';
+import jgPrismExtensionIcon from './penguinmod/extensions/prism.png';
+import jgDebuggingIcon from './penguinmod/extensions/debugging.svg';
+
+import jwProtoExtensionIcon from './penguinmod/extensions/proto.svg';
+import jwUniteExtensionIcon from './penguinmod/extensions/Unite.png';
+
+import jwStructsExtensionIcon from './penguinmod/extensions/ooplogo.png';
+
+import jwArrayExtensionThumb from './penguinmod/extensions/jwArray.svg';
+import jwTargetsExtensionThumb from './penguinmod/extensions/jwTargets.svg';
+import jwNumExtensionThumb from './penguinmod/extensions/jwNum.svg';
+import jwColorExtensionThumb from './penguinmod/extensions/jwColor.svg';
+import jwVectorExtensionThumb from './penguinmod/extensions/jwVector.svg';
+import jwLambdaExtensionThumb from './penguinmod/extensions/jwLambda.svg';
+import jwScopeExtensionThumb from './penguinmod/extensions/jwScope.svg';
+import jwXMLExtensionIcon from './penguinmod/extensions/jwXML.svg';
+import jwPointerExtensionThumb from './penguinmod/extensions/jwPointer.svg';
+import jwIntExtensionThumb from './penguinmod/extensions/jwInt.svg';
+
+import iygPerlinNoiseExtensionIcon from './penguinmod/extensions/perlinnoisebanner.png';
+
+// thank yo godslayerakp for makin pmCamera :good:
+import pmCameraExtensionIcon from './penguinmod/extensions/pmcamera_thumbnail.png';
+
+// cl waw
+// import cloudlinkThumb from './penguinmod/extensions/cloudlinkThumb.png';
+import cloudlinkIcon from './penguinmod/extensions/cloudlinkIcon.svg';
+
+// thx jeremey
+import canvasExtensionBanner from './penguinmod/extensions/CanvasExtensionMenu.png';
+import canvasExtensionIcon from './penguinmod/extensions/CanvasSmall.png';
+
+// griffpatch stuff that hopefully we can keep pls plsplspl !!S!
+import griffpatchPhysicsThumb from './penguinmod/extensions/griffpatch_physics.png';
+import griffpatchPhysicsIcon from './penguinmod/extensions/griffpatch_physicsIcon.svg';
+
+import gp from './penguinmod/extensions/gamepad.svg';
+import clippingblending from './penguinmod/extensions/clippingblending.svg';
+
+import pointerlockThumb from './penguinmod/extensions/pointerlock.png';
+import cursorThumb from './penguinmod/extensions/cursor.svg';
+
+// LilyMakesThings 🙏
+import lilyTempVariablesExtensionIcon from './penguinmod/orgtw/TempVariables2.svg';
+
+// more icons so they arent just red when the extension color is not red
+import gsaTempVariablesExtensionIcon from './penguinmod/extensions/tempvariables.svg';
+import jgIframeExtensionIcon from './penguinmod/extensions/iframe.png';
+import jgExtendedAudioExtensionIcon from './penguinmod/extensions/extendedaudio.png';
+import jgScratchAuthExtensionIcon from './penguinmod/extensions/scratchauth2.svg';
+import jgPermissionExtensionIcon from './penguinmod/extensions/permissions.png';
+import jgCloneManagerExtensionIcon from './penguinmod/extensions/clonemanager.png';
+import pmInlineBlocksExtensionIcon from './penguinmod/extensions/inlineblocks.png';
+import jgPackagerApplicationsExtensionIcon from './penguinmod/extensions/packagedApplications.png';
+import jgPackagerApplicationsInsetExtensionIcon from './penguinmod/extensions/packagedApplications_inset.png';
+import spJSONExtensionIcon from './penguinmod/extensions/sp_json.svg';
+
+// import jgTweeningExtensionIcon from './penguinmod/extensions/tween.png';
+import jgsilvxrcatInterfacesExtensionIcon from './penguinmod/extensions/interfaces2.png';
+
+// 3D MAN WTF
+import jg3dExtensionIcon from './penguinmod/extensions/3d.png';
+import jg3dInsetExtensionIcon from './penguinmod/extensions/3dicon.png';
+import jg3dVrExtensionIcon from './penguinmod/extensions/3dVr.png';
+import jg3dVrInsetExtensionIcon from './penguinmod/extensions/3dVr_Inset.png';
+import fr3dPhysicsExtensionIcon from './penguinmod/extensions/3d_physics.png';
+import fr3dPhysicsInsetExtensionIcon from './penguinmod/extensions/3d_physics_icon_sized.png';
+
+// virtal realty
+import jgVrExtensionIcon from './penguinmod/extensions/vr_extension.png';
+
+import theshovelCustomStylesIcon from './penguinmod/orgtw/CustomStyles.svg';
+import theshovelCanvasEffectsIcon from './penguinmod/extensions/canvas_effects.svg';
+import theshovelLzCompressIcon from './penguinmod/orgtw/lz-compress2.svg';
+import theshovelColorPickerIcon from './penguinmod/orgtw/ColorPicker.svg';
+
+// sharkpool
+import sharkpoolPrintingIcon from './penguinmod/extensions/printing.svg';
+import sharkpoolTuneIcon from './penguinmod/extensions/tuneShark.svg';
+import sharkpoolMBPIcon from './penguinmod/extensions/myBlocksPlus.svg';
+import sharkpoolBCIcon from './penguinmod/extensions/BetterComments.svg';
+import sharkpoolPEIcon from './penguinmod/extensions/particleEngine.svg';
+import jgScriptsExtensionIcon from './penguinmod/extensions/scripts.svg';
+import sharkpoolLooksExpandedIcon from './penguinmod/extensions/looksExpanded.svg';
+import spTurboSkinsIcon from './penguinmod/extensions/turboSkins.svg';
+import spFontManagerIcon from './penguinmod/extensions/fontManager.svg';
+import spSoundWaveIcon from './penguinmod/extensions/soundWaves.svg';
+import spTempVarsIcon from './penguinmod/extensions/sp_tempVars.svg';
+
+// events
+import jgStorageExtensionIcon from './penguinmod/extensions/storage.png';
+import jgTimersExtensionIcon from './penguinmod/extensions/multipletimers.png';
+import jgAdvancedTextExtensionIcon from './penguinmod/extensions/advancedtext.png';
+
+import jgJavascriptExtensionIcon from './penguinmod/extensions/javascript.png';
+import jgPathfindingExtensionIcon from './penguinmod/extensions/pathfinding.png';
+import jgAnimationExtensionIcon from './penguinmod/extensions/animation.png';
+
+// category expansions
+import pmMotionExpansionExtensionIcon from './penguinmod/extensions/motion_expanded.png';
+import pmEventsExpansionExtensionIcon from './penguinmod/extensions/events_expanded.png';
+import pmControlsExpansionExtensionIcon from './penguinmod/extensions/controls_expanded.png';
+import pmSensingExpansionExtensionIcon from './penguinmod/extensions/sensing_expanded.png';
+import pmOperatorsExpansionExtensionIcon from './penguinmod/extensions/operators_expanded.png';
+
+/*
+    Deprecated Thumbnails, uncomment if useful again
+import turboBuilderIcon from './penguinmod/turbobuilder.png';
+import turboBuilderDevIcon from './penguinmod/turbobuilder-dev.png';
+
+import silvxrcatOddMessagesExtensionIcon from './penguinmod/extensions/oddmessages.svg';
+import gsaColorUtilExtensionIcon from './penguinmod/extensions/colorutil.png';
+import jgJSONExtensionIcon from './penguinmod/extensions/json.png';
+*/
+
+// default icon if one is not made yet...
+import defaultExtensionIcon from './penguinmod/extensions/placeholder.png';
+
 import customExtensionIcon from './custom/custom.svg';
 import customURLIcon from './custom/customURL.svg';
 
