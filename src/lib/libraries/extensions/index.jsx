@@ -1368,7 +1368,7 @@ const menuItems = [
         collaborator: 'Gvbvdxx',
         incompatibleWithScratch: true
     },
-	//PenguinMod Preloads
+	//PenguinMod Extensions
 	{
         name: 'PenguinMod Runtime',
         extensionId: 'jgRuntime',
@@ -1416,6 +1416,374 @@ const menuItems = [
         description: "Interact with Scratch Authentication to prove the player is a real scratch user.",
         featured: true,
         incompatibleWithScratch: true
+     },
+    {
+        name: 'Stage Camera',
+        extensionId: 'pmCamera',
+        iconURL: pmCameraExtensionIcon,
+        tags: ['penguinmod'],
+        description: (
+            <FormattedMessage
+                defaultMessage="Allows the camera to move around anywhere on the stage."
+                description="The description for the PenguinMod Camera extension."
+                id="pm.extension.camera.description"
+            />
+        ),
+        credits: 'Inspired by⠀⠀⠀⠀⠀⠀ DT-is-not-available',
+        featured: true
+    },
+    {
+        name: 'Resolution',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/Resolution.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/Resolution.svg',
+        tags: ['penguinmod', 'graphics'],
+        description: 'Provides utility blocks that simplify the creation of projects with dynamic resolution support.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+	},
+    {
+        name: 'Sound Systems',
+        extensionId: 'jgExtendedAudio',
+        iconURL: jgExtendedAudioExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'noisemaker'],
+        description: 'An audio grouping system for more intensive audio work.',
+        featured: true
+	},
+    {
+        name: 'Looks Expanded',
+        extensionId: 'https://sharkpool-sp.github.io/SharkPools-Extensions/extension-code/Looks-Expanded.js',
+        iconURL: sharkpoolLooksExpandedIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'graphics'],
+        description: 'Expansion of the Looks Category.',
+        extDeveloper: 'SharkPool, CST1229',
+        featured: true
+    },
+    {
+        name: 'Events Expansion',
+        extensionId: 'pmEventsExpansion',
+        iconURL: pmEventsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: 'More events for sending & receiving information, notifing specific sprites or better control when things should happen.',
+        featured: true,
+        credits: 'Some blocks from LilyMakesThings'
+    },
+    {
+        name: 'Controls Expansion',
+        extensionId: 'pmControlsExpansion',
+        iconURL: pmControlsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: 'More control blocks for animations, complex systems or cleaner one-time use blocks.',
+        featured: true,
+        credits: '"new thread" by CubesterYT, CST1229, SharkPool'
+    },
+    {
+        name: 'Sensing Expansion',
+        extensionId: 'pmSensingExpansion',
+        iconURL: pmSensingExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: "More sensing blocks for specific use cases or interacting with the user's device.",
+        credits: 'Some blocks from SharkPool-SP',
+        featured: true
+    },
+    {
+        name: 'Operators Expansion',
+        extensionId: 'pmOperatorsExpansion',
+        iconURL: pmOperatorsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'math'],
+        description: 'More operators like nand, nor, character code to character, reading multiple lined text line by line, etc.',
+        featured: true
+	},
+    {
+        name: 'Custom Styles',
+        extensionId: 'shovelcss',
+        iconURL: theshovelCustomStylesIcon,
+        tags: ['penguinmod', 'graphics'],
+        description: 'Customize the appearance of variable monitors and prompts in your project.',
+        extDeveloper: 'TheShovel',
+        featured: true
+	},
+    {
+        name: 'Tailgating',
+        extensionId: 'jgTailgating',
+        description: 'Have sprites & clones follow behind other sprites & clones by an offset, like RPG party members.',
+        iconURL: jgTailgatingExtensionIcon,
+        tags: ['penguinmod'],
+        featured: true
+	},
+    {
+        name: 'Lighting',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Gen1x/lighting.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Gen1x/lighting.avif',
+        tags: ['penguinmod', 'graphics'],
+        description: 'A fast, powerful and easy-to-use lighting engine powered by WebGL!',
+        extDeveloper: 'Gen1xLol',
+        isNew: true,
+        featured: true
+	},
+    {
+        name: 'Multiple Timers',
+        extensionId: 'jgTimers',
+        iconURL: jgTimersExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Create different timers you can control seperately.',
+        eventSubmittor: 'Arrow',
+        featured: true
+    },
+    {
+        name: 'Temporary Variables',
+        extensionId: 'tempVars',
+        iconURL: gsaTempVariablesExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Create temporary variables for use in one block stack.',
+        featured: true
+    },
+    {
+        name: 'SharkPool\'s Temporary Variables',
+        extensionId: 'https://sharkpool-sp.github.io/SharkPools-Extensions/extension-code/Temporary-Variables.js',
+        iconURL: spTempVarsIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Create temporary runtime, threaded, sprite & scoped variables.',
+        featured: true
+	},
+    {
+        name: 'Storage',
+        extensionId: 'jgStorage',
+        iconURL: jgStorageExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data after PenguinMod has already been closed out. Basic Server Storage is also included.',
+        eventSubmittor: 'Fir & silvxrcat',
+        featured: true
+	},
+    {
+        name: 'Scripts',
+        extensionId: 'jgScripts',
+        iconURL: jgScriptsExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Create compiled scripts with blocks while the project is running.',
+        featured: true
+	},
+    {
+        name: 'Random Utilities',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Gen1x/random_utils.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Gen1x/randomutils.avif',
+        tags: ['penguinmod'],
+        description: 'Many blocks related to generating random values, including seed-based number generation, true number generation, UUID\'s, random strings, etc.',
+        extDeveloper: 'G1nX',
+        featured: true
+    },
+    {
+        name: 'HTML iframe Elements',
+        extensionId: 'jgIframe',
+        iconURL: jgIframeExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Blocks to place and move around frames that contain HTML content or websites.',
+        featured: true,
+        internetConnectionRequired: true
+	},
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Labels"
+                description="Name of Proto extension"
+                id="jwProto.jwProtoExtension.name"
+            />
+        ),
+        extensionId: 'jwProto',
+        iconURL: jwProtoExtensionIcon,
+        tags: ['penguinmod'],
+        description: (
+            <FormattedMessage
+                // change this back if you update the extension to have more things
+                defaultMessage="Labelling and Placeholders."
+                description="Description of Proto extension"
+                id="jwProto.jwProtoExtension.description"
+            />
+        ),
+        featured: true
+    },
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Perlin Noise"
+                description="Name of perlin noise extension"
+                id="iygPerlin.iygPerlinExtension.name"
+            />
+        ),
+        extensionId: 'iygPerlin',
+        tags: ['penguinmod'],
+        iconURL: iygPerlinNoiseExtensionIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Blocks for generating and using Perlin noise. Good for generating terrain, clouds, and other things."
+                description="Description of perlin noise extension"
+                id="iygPerlin.iygPerlinExtension.description"
+            />
+        ),
+        featured: true
+	},
+    {
+        name: 'JavaScript',
+        extensionId: 'SPjavascriptV2',
+        iconURL: jgJavascriptExtensionIcon,
+        tags: ['penguinmod', 'programminglanguage'],
+        description: 'Run your own custom code written in JavaScript!',
+        featured: true
+    },
+    {
+        name: 'Arrays',
+        extensionId: 'jwArray',
+        iconURL: jwArrayExtensionThumb,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data efficiently in multi-purpose arrays.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Array Buffers',
+        extensionId: 'https://extensions.penguinmod.com/extensions/AndrewGaming587/agBuffer.js',
+        iconURL: 'https://extensions.penguinmod.com/images/AndrewGaming587/agBuffer.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Read, parse, and write raw data efficiently using Array Buffers',
+        extDeveloper: 'AndrewScripter587',
+        isNew: true,
+        featured: true
+	},
+    {
+        name: 'Objects',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutObject.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutObject.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data efficiently in multi-purpose objects.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'Sets',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutSet.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutSet.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store non-repeating, unordered data super efficiently in sets.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'XML',
+        extensionId: 'jwXML',
+        iconURL: jwXMLExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Creating, parsing and modifying XML data.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Targets',
+        extensionId: 'jwTargets',
+        iconURL: jwTargetsExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Direct access to sprites and their clones.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Infinity',
+        extensionId: 'jwNum',
+        iconURL: jwNumExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Advanced number type capable of really big numbers.',
+        extDeveloper: 'jwklong',
+        credits: 'Naruyoko for ExpantaNum.js',
+        featured: true
+    },
+    {
+        name: 'Color',
+        extensionId: 'jwColor',
+        iconURL: jwColorExtensionThumb,
+        tags: ['penguinmod', 'graphics'],
+        description: 'Utilities for anything involving colors.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Vector',
+        extensionId: 'jwVector',
+        iconURL: jwVectorExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Vector type for calculating with X and Y coordinates.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: '3D Vectors & Quaternions',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Div/divVecQuat.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Div/divVecQuat.svg',
+        tags: ['penguinmod', '3d', 'datamgmt', 'math'],
+        description: 'Perform 3D Math and Rotations with Vectors and Quaternions',
+        extDeveloper: 'Dicuo',
+        isNew: true,
+        featured: true
+    },
+    {
+        name: 'Lambda',
+        extensionId: 'jwLambda',
+        iconURL: jwLambdaExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Create anonymous functions with arguments and execute them.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Scope',
+        extensionId: 'jwScope',
+        iconURL: jwScopeExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Temporary variables based on block stack. (extra blocks if used with Array extension)',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Pointers',
+        extensionId: 'jwPointer',
+        iconURL: jwPointerExtensionThumb,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Define references to values. (extra blocks if used with Array extension)',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Integers',
+        extensionId: 'jwInt',
+        iconURL: jwIntExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Large integers with zero precision loss.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Iterators',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Div/divIterators.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Div/divIterators.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Transform and iterate over different types of collections and more.',
+        extDeveloper: 'Dicuo',
+        featured: true
+    },
+    {
+        name: 'Regular Expressions',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutRegularExpressions.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutRegularExpressions.svg',
+        tags: ['penguinmod'],
+        description: 'Create, modify, filter, and more with the new regular expression type.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'MIDI Controller',
+        extensionId: 'https://extensions.penguinmod.com/extensions/electricfuzzball_pm/MIDI.js',
+        iconURL: 'https://extensions.penguinmod.com/images/electricfuzzball_pm/MIDI.svg',
+        tags: ['penguinmod', 'hardware'],
+        description: 'Use a MIDI keyboard to interact with projects!',
+        extDeveloper: 'FloppyDisk-OSC',
+        featured: true
     },
 	//Builders
 	{
