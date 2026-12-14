@@ -418,7 +418,7 @@ const menuItems = [
         iconURL: require('../extensions/gaiamod/WonderBlocks.png'),
 	    insetIconURL: require('../extensions/icons/gaiamod.png'),
 		customInsetColor: '#2D2DD2',
-        tags: ['gm', 'preload'],
+        tags: ['gaia', 'preload'],
         description: 'Some mysterious blocks.',
         collaborator: 'GaiaWindWave90',
         featured: true,
