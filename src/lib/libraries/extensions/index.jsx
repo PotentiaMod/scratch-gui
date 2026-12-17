@@ -722,30 +722,6 @@ const menuItems = [
         featured: true,
         incompatibleWithScratch: true
     },
-{
-        name: 'Marty the Robot',
-        extensionId: 'marty',
-        collaborator: 'Robotical',
-        iconURL: require('../extensions/marty/marty.png'),
-	    insetIconURL: require('../extensions/marty/marty-small.svg'),
-        description: 'Play and program with Marty.',
-        tags: ['preload'],
-        featured: true,
-        internetConnectionRequired: true,
-        bluetoothRequired: true,
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'Ohbot',
-        extensionId: 'ohbot',
-        iconURL: require('../extensions/ohbot/ohbot.png'),
-	    insetIconURL: require('../extensions/ohbot/ohbot-small.svg'),
-		collaborator: 'Ohbot',
-		tags: ['preload'],
-        description: 'Control your Ohbot',
-        featured: true,
-        incompatibleWithScratch: true
-    },
 	{
         name: 'Line',
         extensionId: 'line',
@@ -1271,103 +1247,6 @@ const menuItems = [
         collaborator: 'Vernier',
         incompatibleWithScratch: true
     },
-	//Adacraft
-	{
-        name: 'Adacraft HTTP',
-        extensionId: 'adahttp',
-        tags: ['other', 'preload'],
-        iconURL: require('../extensions/adacraft/http.png'),
-	    insetIconURL: require('../extensions/adacraft/http-small.svg'),
-        description: 'Some new blocks to send HTTP requests ad manage results.',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-    {
-        name: 'Adacraft GIF',
-        extensionId: 'gif',
-        tags: ['other', 'preload'],
-        iconURL: require('../extensions/adacraft/gif.png'),
-	    insetIconURL: require('../extensions/adacraft/gif-small.svg'),
-        description: 'Some new blocks to encode GIF files.',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Ada Browser',
-        tags: ['other', 'preload'],
-        extensionId: 'adabrowser',
-        iconURL: require('../extensions/adacraft/browser.png'),
-	    insetIconURL: require('../extensions/adacraft/browser-small.svg'),
-        description: 'Some new blocks to interact with the browser',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-	
-	//GvbvdxxMod Preloads
-	{
-        name: 'Roku',
-        extensionId: 'roku',
-        internetConnectionRequired: true,
-        collaborator: 'Gvbvdxx',
-		iconURL: require('../extensions/roku/big.jpg'),
-	    insetIconURL: require('../extensions/roku/small.png'),
-		customInsetColor: '#FFFFFF',
-        tags: ['other', 'preload'],
-        description: 'Interact with your Roku tv via the GM2Helper software!',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'HTML5 Elements',
-        extensionId: 'html5',
-		iconURL: require('../extensions/html5/small.svg'),
-	    insetIconURL: require('../extensions/html5/large.svg'),
-        description: 'Create HTMl5 elements. Display sprite costumes out of the stage!',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Gvbvdxx Extras',
-        extensionId: 'extra',
-		iconURL: require('../extensions/potentiamod/placeholder.png'),
-        description: 'Unfinished Gvbvdxx Mod Helper App.',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Website API',
-        extensionId: 'websites',
-		iconURL: require('../extensions/websites/websites.png'),
-	    insetIconURL: require('../extensions/websites/small.png'),
-		customInsetColor: '#FFFFFF',
-        description: 'Website API',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'NES Emulator',
-        extensionId: 'nesemulator', // update reference once file names are updated
-		iconURL: require('../extensions/nes_emulator/nes.svg'),
-	    insetIconURL: require('../extensions/nes_emulator/nes-small.svg'),
-		customInsetColor: '#E80000',
-        description: 'Use the power of the NES emulation in PotentiaMod!',
-        internetConnectionRequired: true,
-        launchPeripheralConnectionFlow: false,
-        bluetoothRequired: false,
-        tags: ['other', 'preload'],
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        incompatibleWithScratch: true
-    },
 	//PenguinMod Extensions
 	{
         name: 'PenguinMod Runtime',
@@ -1868,6 +1747,16 @@ const menuItems = [
         collaborator: 'Started by JeremyGamer13, continued by jwklong',
         tags: ['tw', 'builders'],
         featured: true
+	},
+	{
+        name: 'TurboBuilder - Dev Branch',
+        href: 'https://dev-turbobuilder.vercel.app/',
+        extensionId: 'turboBuilderDev',
+        iconURL: require('../extensions/extension-builders/turbobuilder-dev.png'),
+        description: 'Publicly available developer branch, with the latest features.',
+        collaborator: 'Started by JeremyGamer13, continued by jwklong',
+        tags: ['tw', 'builders', 'dev'],
+        featured: true
     },
 	{
         name: 'DinoBuilder',
@@ -2233,16 +2122,6 @@ const livetests = [
 			tags: ['potentia', 'preload', 'dev'],
             description: 'Opens localhost:8601 in a new tab with this tab as the parent. For developers',
             featured: true
-        },
-		 {
-        name: 'TurboBuilder - Dev Branch',
-        href: 'https://dev-turbobuilder.vercel.app/',
-        extensionId: 'turboBuilderDev',
-        iconURL: require('../extensions/extension-builders/turbobuilder-dev.png'),
-        description: 'Publicly available developer branch, with the latest features.',
-        collaborator: 'Started by JeremyGamer13, continued by jwklong',
-        tags: ['tw', 'builders', 'dev'],
-        featured: true
     },
 ];
 livetests.forEach(ext => {
