@@ -49,6 +49,137 @@ import gdxforInsetIconURL from './gdxfor/gdxfor-small.svg';
 import gdxforConnectionIconURL from './gdxfor/gdxfor-illustration.svg';
 import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 
+// turbowarp & gallery icons
+import twIcon from './tw/tw.svg';
+import galleryIcon from './gallery/gallery.svg';
+import customExtensionIcon from './custom/custom.svg';
+import turbowarpIcon from './penguinmod/extensions/turbowarp_icon.svg';
+import penguinmodLibraryExtensionIcon from './penguinmod/library.svg';
+import sharkpoolGalleryIcon from './penguinmod/sharkpool-library.svg';
+
+import ExtForgeIcon from './penguinmod/extforge.svg';
+
+import filesExtensionIcon from './penguinmod/extensions/files.svg';
+import jgTailgatingExtensionIcon from './penguinmod/extensions/tailgating.png';
+import jgRuntimeExtensionIcon from './penguinmod/extensions/runtime.svg';
+import jgPrismExtensionIcon from './penguinmod/extensions/prism.png';
+import jgDebuggingIcon from './penguinmod/extensions/debugging.svg';
+
+import jwProtoExtensionIcon from './penguinmod/extensions/proto.svg';
+import jwUniteExtensionIcon from './penguinmod/extensions/Unite.png';
+
+import jwStructsExtensionIcon from './penguinmod/extensions/ooplogo.png';
+
+import jwArrayExtensionThumb from './penguinmod/extensions/jwArray.svg';
+import jwTargetsExtensionThumb from './penguinmod/extensions/jwTargets.svg';
+import jwNumExtensionThumb from './penguinmod/extensions/jwNum.svg';
+import jwColorExtensionThumb from './penguinmod/extensions/jwColor.svg';
+import jwVectorExtensionThumb from './penguinmod/extensions/jwVector.svg';
+import jwLambdaExtensionThumb from './penguinmod/extensions/jwLambda.svg';
+import jwScopeExtensionThumb from './penguinmod/extensions/jwScope.svg';
+import jwXMLExtensionIcon from './penguinmod/extensions/jwXML.svg';
+import jwPointerExtensionThumb from './penguinmod/extensions/jwPointer.svg';
+import jwIntExtensionThumb from './penguinmod/extensions/jwInt.svg';
+
+import iygPerlinNoiseExtensionIcon from './penguinmod/extensions/perlinnoisebanner.png';
+
+// thank yo godslayerakp for makin pmCamera :good:
+import pmCameraExtensionIcon from './penguinmod/extensions/pmcamera_thumbnail.png';
+
+// cl waw
+// import cloudlinkThumb from './penguinmod/extensions/cloudlinkThumb.png';
+import cloudlinkIcon from './penguinmod/extensions/cloudlinkIcon.svg';
+
+// thx jeremey
+import canvasExtensionBanner from './penguinmod/extensions/CanvasExtensionMenu.png';
+import canvasExtensionIcon from './penguinmod/extensions/CanvasSmall.png';
+
+// griffpatch stuff that hopefully we can keep pls plsplspl !!S!
+import griffpatchPhysicsThumb from './penguinmod/extensions/griffpatch_physics.png';
+import griffpatchPhysicsIcon from './penguinmod/extensions/griffpatch_physicsIcon.svg';
+
+import gp from './penguinmod/extensions/gamepad.svg';
+import clippingblending from './penguinmod/extensions/clippingblending.svg';
+
+import pointerlockThumb from './penguinmod/extensions/pointerlock.png';
+import cursorThumb from './penguinmod/extensions/cursor.svg';
+
+// LilyMakesThings 🙏
+import lilyTempVariablesExtensionIcon from './penguinmod/orgtw/TempVariables2.svg';
+
+// more icons so they arent just red when the extension color is not red
+import gsaTempVariablesExtensionIcon from './penguinmod/extensions/tempvariables.svg';
+import jgIframeExtensionIcon from './penguinmod/extensions/iframe.png';
+import jgExtendedAudioExtensionIcon from './penguinmod/extensions/extendedaudio.png';
+import jgScratchAuthExtensionIcon from './penguinmod/extensions/scratchauth2.svg';
+import jgPermissionExtensionIcon from './penguinmod/extensions/permissions.png';
+import jgCloneManagerExtensionIcon from './penguinmod/extensions/clonemanager.png';
+import pmInlineBlocksExtensionIcon from './penguinmod/extensions/inlineblocks.png';
+import jgPackagerApplicationsExtensionIcon from './penguinmod/extensions/packagedApplications.png';
+import jgPackagerApplicationsInsetExtensionIcon from './penguinmod/extensions/packagedApplications_inset.png';
+import spJSONExtensionIcon from './penguinmod/extensions/sp_json.svg';
+
+// import jgTweeningExtensionIcon from './penguinmod/extensions/tween.png';
+import jgsilvxrcatInterfacesExtensionIcon from './penguinmod/extensions/interfaces2.png';
+
+// 3D MAN WTF
+import jg3dExtensionIcon from './penguinmod/extensions/3d.png';
+import jg3dInsetExtensionIcon from './penguinmod/extensions/3dicon.png';
+import jg3dVrExtensionIcon from './penguinmod/extensions/3dVr.png';
+import jg3dVrInsetExtensionIcon from './penguinmod/extensions/3dVr_Inset.png';
+import fr3dPhysicsExtensionIcon from './penguinmod/extensions/3d_physics.png';
+import fr3dPhysicsInsetExtensionIcon from './penguinmod/extensions/3d_physics_icon_sized.png';
+
+// virtal realty
+import jgVrExtensionIcon from './penguinmod/extensions/vr_extension.png';
+
+import theshovelCustomStylesIcon from './penguinmod/orgtw/CustomStyles.svg';
+import theshovelCanvasEffectsIcon from './penguinmod/extensions/canvas_effects.svg';
+import theshovelLzCompressIcon from './penguinmod/orgtw/lz-compress2.svg';
+import theshovelColorPickerIcon from './penguinmod/orgtw/ColorPicker.svg';
+
+// sharkpool
+import sharkpoolPrintingIcon from './penguinmod/extensions/printing.svg';
+import sharkpoolTuneIcon from './penguinmod/extensions/tuneShark.svg';
+import sharkpoolMBPIcon from './penguinmod/extensions/myBlocksPlus.svg';
+import sharkpoolBCIcon from './penguinmod/extensions/BetterComments.svg';
+import sharkpoolPEIcon from './penguinmod/extensions/particleEngine.svg';
+import jgScriptsExtensionIcon from './penguinmod/extensions/scripts.svg';
+import sharkpoolLooksExpandedIcon from './penguinmod/extensions/looksExpanded.svg';
+import spTurboSkinsIcon from './penguinmod/extensions/turboSkins.svg';
+import spFontManagerIcon from './penguinmod/extensions/fontManager.svg';
+import spSoundWaveIcon from './penguinmod/extensions/soundWaves.svg';
+import spTempVarsIcon from './penguinmod/extensions/sp_tempVars.svg';
+
+// events
+import jgStorageExtensionIcon from './penguinmod/extensions/storage.png';
+import jgTimersExtensionIcon from './penguinmod/extensions/multipletimers.png';
+import jgAdvancedTextExtensionIcon from './penguinmod/extensions/advancedtext.png';
+
+import jgJavascriptExtensionIcon from './penguinmod/extensions/javascript.png';
+import jgPathfindingExtensionIcon from './penguinmod/extensions/pathfinding.png';
+import jgAnimationExtensionIcon from './penguinmod/extensions/animation.png';
+
+// category expansions
+import pmMotionExpansionExtensionIcon from './penguinmod/extensions/motion_expanded.png';
+import pmEventsExpansionExtensionIcon from './penguinmod/extensions/events_expanded.png';
+import pmControlsExpansionExtensionIcon from './penguinmod/extensions/controls_expanded.png';
+import pmSensingExpansionExtensionIcon from './penguinmod/extensions/sensing_expanded.png';
+import pmOperatorsExpansionExtensionIcon from './penguinmod/extensions/operators_expanded.png';
+
+/*
+    Deprecated Thumbnails, uncomment if useful again
+import turboBuilderIcon from './penguinmod/turbobuilder.png';
+import turboBuilderDevIcon from './penguinmod/turbobuilder-dev.png';
+
+import silvxrcatOddMessagesExtensionIcon from './penguinmod/extensions/oddmessages.svg';
+import gsaColorUtilExtensionIcon from './penguinmod/extensions/colorutil.png';
+import jgJSONExtensionIcon from './penguinmod/extensions/json.png';
+*/
+
+// default icon if one is not made yet...
+import defaultExtensionIcon from './penguinmod/extensions/placeholder.png';
+
 import customExtensionIcon from './custom/custom.svg';
 import customURLIcon from './custom/customURL.svg';
 
@@ -410,6 +541,1104 @@ const menuItems = [
             />
         ),
         helpLink: 'https://scratch.mit.edu/vernier'
+	},
+	{
+      extensionId: 'https://extensions.turbowarp.org/stretch.js',
+      name: 'Stretch',
+      description: 'Stretch sprites horizontally or vertically.',
+      iconURL: 'https://extensions.turbowarp.org/images/stretch.svg',
+      credits: 'GarboMuffin and TheStarWorld',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+     {
+        name: 'GamePad',
+        extensionId: 'Gamepad',
+        tags: ['turbowarp', 'hardware'],
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        twDeveloper: 'GarboMuffin',
+        iconURL: gp,
+        description: 'Directly access gamepads instead of just mapping buttons to keys.',
+        featured: true
+    },
+    {
+        name: 'Physics',
+        extensionId: 'https://extensions.turbowarp.org/box2d.js',
+        tags: ['turbowarp'],
+        extDeveloper: 'griffpatch',
+        iconURL: griffpatchPhysicsThumb,
+        insetIconURL: griffpatchPhysicsIcon,
+        description: 'Box2D Physics extension created by Griffpatch.',
+        customInsetColor: '#D9F0FF',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/files.js',
+      name: 'Files',
+      description: 'Read and download files.',
+      iconURL: 'https://extensions.turbowarp.org/images/files.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Pointer Lock',
+        extensionId: 'https://extensions.turbowarp.org/pointerlock.js',
+        tags: ['turbowarp'],
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        iconURL: pointerlockThumb,
+        description: (
+            <FormattedMessage
+                defaultMessage='A extension to lock the mouse cursor in the stage.'
+                description='Scratch utilities'
+                id='gui.extension.pointerlock.description'
+            />
+        ),
+        featured: true,
+        internetConnectionRequired: false,
+        twDeveloper: 'GarboMuffin'
+    },
+    {
+        name: 'Mouse Cursor',
+        extensionId: 'https://extensions.turbowarp.org/cursor.js',
+        tags: ['turbowarp'],
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        iconURL: 'https://extensions.turbowarp.org/images/cursor.png',
+        description: (
+            <FormattedMessage
+                defaultMessage='A extension to change what the mouse cursor looks like on the stage.'
+                description='Scratch utilities'
+                id='gui.extension.MouseCursor.description'
+            />
+        ),
+        featured: true,
+        internetConnectionRequired: false,
+        twDeveloper: 'GarboMuffin'
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/runtime-options.js',
+      name: 'Runtime Options',
+      description: 'Get and modify turbo mode, framerate, interpolation, clone limit, stage size, and more.',
+      iconURL: 'https://extensions.turbowarp.org/images/runtime-options.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/fetch.js',
+      name: 'Fetch',
+      description: 'Make requests to the broader internet.',
+      iconURL: 'https://extensions.turbowarp.org/images/fetch.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/text.js',
+      name: 'Text',
+      description: 'Manipulate characters and text.',
+      iconURL: 'https://extensions.turbowarp.org/images/text.svg',
+      credits: 'CST1229, BludIsAnLemon and Man-o-Valor',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/local-storage.js',
+      name: 'Local Storage',
+      description: 'Store data persistently. Like cookies, but better.',
+      iconURL: 'https://extensions.turbowarp.org/images/local-storage.svg',
+      credits: 'infernostars and GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/true-fantom/base.js',
+      name: 'Base',
+      description: 'Convert numbers between bases.',
+      iconURL: 'https://extensions.turbowarp.org/images/true-fantom/base.svg',
+      credits: 'TrueFantom',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/bitwise.js',
+      name: 'Bitwise',
+      description: 'Blocks that operate on the binary representation of numbers in computers.',
+      iconURL: 'https://extensions.turbowarp.org/images/bitwise.svg',
+      credits: 'TrueFantom',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Skyhigh173/bigint.js',
+      name: 'BigInt',
+      description: 'Math blocks that work on infinitely large integers (no decimals).',
+      iconURL: 'https://extensions.turbowarp.org/images/Skyhigh173/bigint.svg',
+      credits: 'Skyhigh173',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/utilities.js',
+      name: 'Utilities',
+      description: 'A bunch of interesting blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/utilities.svg',
+      'original': 'Sheep_maker',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/sound.js',
+      name: 'URL Playback',
+      description: 'Play sounds from URLs. Previously called \'Sound\'.',
+      iconURL: 'https://extensions.turbowarp.org/images/sound.svg',
+      credits: 'softed and GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Video',
+        extensionId: 'https://extensions.turbowarp.org/Lily/Video.js',
+        extDeveloper: 'LilyMakesThings, SharkPool, and Fath11',
+        iconURL: 'https://extensions.turbowarp.org/images/Lily/Video.svg',
+		insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp'],
+        description: 'Play videos from URLs.',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/iframe.js',
+      name: 'Iframe',
+      description: 'Display webpages or HTML over the stage.',
+      iconURL: 'https://extensions.turbowarp.org/images/iframe.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Clay/htmlEncode.js',
+      name: 'HTML Encode',
+      description: 'Escape untrusted text to safely include in HTML.',
+      iconURL: 'https://extensions.turbowarp.org/images/Clay/htmlEncode.svg',
+      credits: 'clay-rip',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Clipping and Blending',
+        extensionId: 'https://extensions.turbowarp.org/Xeltalliv/clippingblending.js',
+        iconURL: clippingblending,
+        tags: ['turbowarp', 'graphics'],
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        description: 'Clipping outside of a specified rectangular area and additive color blending.',
+        featured: true,
+        twDeveloper: 'Vadik1'
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/clipboard.js',
+      name: 'Clipboard',
+      description: 'Read and write from the system clipboard.',
+      iconURL: 'https://extensions.turbowarp.org/images/clipboard.svg',
+      credits: 'tomyo-code, AdamMady and NamelessCat',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/obviousAlexC/penPlus.js',
+      name: 'Pen Plus V7',
+      description: 'Advanced rendering capabilities.',
+      iconURL: 'https://extensions.turbowarp.org/images/obviousAlexC/penPlus.svg',
+      credits: 'ObviousAlexC and Pen-Group',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/penplus.js',
+      name: 'Pen Plus V5 (Old)',
+      description: 'Replaced by Pen Plus V7.',
+      iconURL: 'https://extensions.turbowarp.org/images/penplus.svg',
+      credits: 'ObviousAlexC',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Xeltalliv/simple3D.js',
+      name: 'Simple 3D',
+      description: 'Make GPU accelerated 3D projects easily.',
+      iconURL: 'https://extensions.turbowarp.org/images/Xeltalliv/simple3D.png',
+      credits: 'Vadik1',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/Skins.js',
+      name: 'Skins',
+      description: 'Have your sprites render as other images or costumes.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/Skins.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/obviousAlexC/SensingPlus.js',
+      name: 'Sensing Plus',
+      description: 'An extension to the sensing category.',
+      iconURL: 'https://extensions.turbowarp.org/images/obviousAlexC/SensingPlus.svg',
+      credits: 'ObviousAlexC',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/CubesterYT/KeySimulation.js',
+      name: 'Key Simulation',
+      description: 'Simulate key presses and mouse clicks.',
+      iconURL: 'https://extensions.turbowarp.org/images/CubesterYT/KeySimulation.svg',
+      credits: 'CubesterYT',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Clones+',
+        extensionId: 'https://extensions.turbowarp.org/Lily/ClonesPlus.js',
+        tags: ['turbowarp', 'categoryexpansion'],
+        iconURL: 'https://extensions.turbowarp.org/images/Lily/ClonesPlus.svg',
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        description: 'Expansion of Scratch\'s clone features.',
+        featured: true,
+        twDeveloper: 'LilyMakesThings'
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/LooksPlus.js',
+      name: 'Looks Plus',
+      description: 'Expands upon the looks category, allowing you to show/hide, get costume data and edit SVG skins on sprites.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/LooksPlus.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/MoreEvents.js',
+      name: 'More Events',
+      description: 'Start your scripts in new ways.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/MoreEvents.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/ListTools.js',
+      name: 'List Tools',
+      description: 'An assortment of new ways to interact with lists.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/ListTools.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/veggiecan/mobilekeyboard.js',
+      name: 'Mobile Keyboard',
+      description: 'Show the keyboard on mobile devices and get the users input without showing any input modal.',
+      iconURL: 'https://extensions.turbowarp.org/images/veggiecan/mobilekeyboard.svg',
+      credits: 'veggiecan0419',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NexusKitten/moremotion.js',
+      name: 'More Motion',
+      description: 'More motion-related blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/NexusKitten/moremotion.svg',
+      credits: 'NamelessCat',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/CubesterYT/WindowControls.js',
+      name: 'Window Controls',
+      description: 'Move, resize, rename the window, enter fullscreen, get screen size, and more.',
+      iconURL: 'https://extensions.turbowarp.org/images/CubesterYT/WindowControls.svg',
+      credits: 'CubesterYT',
+      'original': 'BlueDome77',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/veggiecan/browserfullscreen.js',
+      name: 'Browser Fullscreen',
+      description: 'Enter and exit fullscreen mode.',
+      iconURL: 'https://extensions.turbowarp.org/images/veggiecan/browserfullscreen.svg',
+      credits: 'Veggiecan0419',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/shreder95ua/resolution.js',
+      name: 'Screen Resolution',
+      description: 'Get the resolution of the primary screen.',
+      iconURL: 'https://extensions.turbowarp.org/images/shreder95ua/resolution.svg',
+      credits: 'shreder95ua',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/XmerOriginals/closecontrol.js',
+      name: 'Ask Before Closing Tab',
+      description: 'Show a prompt when someone tries to close the tab.',
+      iconURL: 'https://extensions.turbowarp.org/images/XmerOriginals/closecontrol.svg',
+      credits: 'XmerOriginals',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/navigator.js',
+      name: 'Navigator',
+      description: 'Details about the user\'s browser and operating system.',
+      iconURL: 'https://extensions.turbowarp.org/images/navigator.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/battery.js',
+      name: 'Battery',
+      description: 'Access information about the battery of phones or laptops. May not work on all devices and browsers.',
+      iconURL: 'https://extensions.turbowarp.org/images/battery.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/PwLDev/vibration.js',
+      name: 'Vibration',
+      description: 'Control the device\'s vibration. Only works on Chrome for Android.',
+      iconURL: 'https://extensions.turbowarp.org/images/PwLDev/vibration.svg',
+      credits: 'PwLDev',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/TheShovel/CustomStyles.js',
+      name: 'Custom Styles',
+      description: 'Customize the appearance of variable monitors and prompts in your project.',
+      iconURL: 'https://extensions.turbowarp.org/images/TheShovel/CustomStyles.svg',
+      credits: 'TheShovel',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NexusKitten/controlcontrols.js',
+      name: 'Control Controls',
+      description: 'Show and hide the project\'s controls.',
+      iconURL: 'https://extensions.turbowarp.org/images/NexusKitten/controlcontrols.svg',
+      credits: 'NamelessCat',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/mdwalters/notifications.js',
+      name: 'Notifications',
+      description: 'Display notifications.',
+      iconURL: 'https://extensions.turbowarp.org/images/mdwalters/notifications.svg',
+      credits: 'mdwalters',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/XeroName/Deltatime.js',
+      name: 'Delta Time',
+      description: 'Precise delta timing blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/XeroName/Deltatime.svg',
+      credits: 'XeroName',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/ar.js',
+      name: 'Augmented Reality',
+      description: 'Shows image from camera and performs motion tracking, allowing 3D projects to correctly overlay virtual objects on real world.',
+      iconURL: 'https://extensions.turbowarp.org/images/ar.svg',
+      credits: 'Vadik1',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true,
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/encoding.js',
+      name: 'Encoding',
+      description: 'Encode and decode strings into their unicode numbers, base 64, or URLs.',
+      iconURL: 'https://extensions.turbowarp.org/images/encoding.svg',
+      credits: '-SIPC-',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/SoundExpanded.js',
+      name: 'Sound Expanded',
+      description: 'Adds more sound-related blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/SoundExpanded.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'TurboWarp Temporary Variables',
+        extensionId: 'lmsTempVars2',
+        iconURL: lilyTempVariablesExtensionIcon,
+        tags: ['turbowarp'],
+        description: 'Create disposable runtime or thread variables.',
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        credits: 'LilyMakesThings',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/MoreTimers.js',
+      name: 'More Timers',
+      description: 'Control several timers at once.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/MoreTimers.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/clouddata-ping.js',
+      name: 'Ping Cloud Data',
+      description: 'Determine whether a cloud variable server is probably up.',
+      iconURL: 'https://extensions.turbowarp.org/images/clouddata-ping.svg',
+      credits: 'GarboMuffin',
+      'original': 'TheShovel',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'CloudLink',
+        extensionId: 'https://extensions.penguinmod.com/extensions/MikeDev101/cloudlink.js',
+        tags: ['turbowarp'],
+        insetIconURL: cloudlinkIcon,
+        iconURL: 'https://extensions.penguinmod.com/images/MikeDev101/cloudlink.svg',
+        description: 'A powerful WebSocket extension for Scratch.',
+        featured: true,
+        extDeveloper: 'MikeDev',
+        internetConnectionRequired: true
+    },
+    {
+        name: 'Network',
+        extensionId: 'https://extensions.turbowarp.org/true-fantom/network.js',
+        extDeveloper: 'TrueFantom',
+        iconURL: 'https://extensions.turbowarp.org/images/true-fantom/network.svg',
+		insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp', 'datamgmt'],
+        description: 'Various blocks for interacting with the network.',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/true-fantom/math.js',
+      name: 'Math',
+      description: 'A lot of operators blocks, from exponentiation to trigonometric functions.',
+      iconURL: 'https://extensions.turbowarp.org/images/true-fantom/math.svg',
+      credits: 'TrueFantom',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/true-fantom/regexp.js',
+      name: 'RegExp',
+      description: 'Full interface for working with Regular Expressions.',
+      iconURL: 'https://extensions.turbowarp.org/images/true-fantom/regexp.svg',
+      credits: 'TrueFantom',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/true-fantom/couplers.js',
+      name: 'Couplers',
+      description: 'A few adapter blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/true-fantom/couplers.svg',
+      credits: 'TrueFantom',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/DogeisCut/FormatNumbers.js',
+      name: 'Format Numbers',
+      description: 'Format large numbers into AD standard, fixed decimal, comma separated, or scientific notation.',
+      iconURL: 'https://extensions.turbowarp.org/images/DogeisCut/FormatNumbers.png',
+      credits: 'DogeisCut',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'All Menus',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Lily/AllMenus.js',
+        iconURL: 'https://extensions.turbowarp.org/images/Lily/AllMenus.svg',
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp'],
+        description: 'Every dropdown menu for each block, in one extension.',
+        extDeveloper: 'LilyMakesThings',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/HackedBlocks.js',
+      name: 'Hidden Block Collection',
+      description: 'Various \'hacked blocks\' that work in Scratch but are not visible in the palette.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/HackedBlocks.svg',
+      credits: 'LilyMakesThings and pumpkinhasapatch',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/Cast.js',
+      name: 'Cast',
+      description: 'Convert values between types.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/Cast.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/-SIPC-/time.js',
+      name: 'Time',
+      description: 'Blocks for times, dates, and time zones.',
+      iconURL: 'https://extensions.turbowarp.org/images/-SIPC-/time.svg',
+      credits: '-SIPC- and SharkPool',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/-SIPC-/consoles.js',
+      name: 'Consoles (TW)',
+      description: 'Blocks that interact with the JavaScript console built in to your browser\'s developer tools.',
+      iconURL: 'https://extensions.turbowarp.org/images/-SIPC-/consoles.svg',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+      credits: '-SIPC-',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/ZXMushroom63/searchApi.js',
+      name: 'Search Params',
+      description: 'Interact with URL search parameters: the part of the URL after a question mark.',
+      iconURL: 'https://extensions.turbowarp.org/images/ZXMushroom63/searchApi.svg',
+      credits: 'ZXMushroom63',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+   {
+            name: 'ShovelUtils',
+            extensionId: 'https://extensions.turbowarp.org/TheShovel/ShovelUtils.js',
+            tags: ['turbowarp'],
+            iconURL: 'https://extensions.turbowarp.org/images/TheShovel/ShovelUtils.png',
+            insetIconURL: turbowarpIcon,
+			customInsetColor: '#ff4d4d',
+            description: 'A bunch of miscellaneous blocks.',
+            featured: true,
+            twDeveloper: 'TheShovel and Mio'
+        },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/Assets.js',
+      name: 'Asset Manager',
+      description: 'Add, remove, and get data from various types of assets.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/Assets.svg',
+      credits: 'LilyMakesThings and Mio',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/DNin/wake-lock.js',
+      name: 'Wake Lock',
+      description: 'Prevent the computer from falling asleep.',
+      iconURL: 'https://extensions.turbowarp.org/images/DNin/wake-lock.svg',
+      credits: 'D-ScratchNinja',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Skyhigh173/json.js',
+      name: 'JSON (TW)',
+      description: 'Handle JSON strings and arrays.',
+      iconURL: 'https://extensions.turbowarp.org/images/Skyhigh173/json.svg',
+      credits: 'Skyhigh173 and Mio',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/mbw/xml.js',
+      name: 'XML (TW)',
+      description: 'Create and extract values from XML.',
+      iconURL: 'https://extensions.turbowarp.org/images/mbw/xml.svg',
+      credits: 'mybearworld',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/numerical-encoding-2.js',
+      name: 'Numerical Encoding V2',
+      description: 'Encode strings as numbers for cloud variables. Not compatible with V1 due to using much more efficient format.',
+      iconURL: 'https://extensions.turbowarp.org/images/numerical-encoding-2.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/cs2627883/numericalencoding.js',
+      name: 'Numerical Encoding V1',
+      description: 'Use V2 instead as it is more efficient. V1 only exists for compatibility reasons.',
+      credits: 'cs2627883',
+	  iconURL: 'https://extensions.turbowarp.org/images/unknown.svg',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/DT/cameracontrols.js',
+      name: 'Camera V1',
+      description: 'Move the visible part of the stage.',
+      iconURL: 'https://extensions.turbowarp.org/images/DT/cameracontrols.svg',
+      credits: 'DT',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/TheShovel/CanvasEffects.js',
+      name: 'Canvas Effects (TW)',
+      description: 'Apply visual effects to the entire stage.',
+      iconURL: 'https://extensions.turbowarp.org/images/TheShovel/CanvasEffects.svg',
+      credits: 'TheShovel and SharkPool',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Longboost/color_channels.js',
+      name: 'RGB Channels',
+      description: 'Only render or stamp certain RGB channels.',
+      iconURL: 'https://extensions.turbowarp.org/images/Longboost/color_channels.svg',
+      credits: 'Longboost',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Zip',
+        extensionId: 'https://extensions.turbowarp.org/CST1229/zip.js',
+        iconURL: 'https://extensions.turbowarp.org/images/CST1229/zip.svg',
+        insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp', 'datamgmt'],
+        description: 'Create and edit .zip format files, including .sb3 files.',
+        twDeveloper: 'CST1229',
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/CST1229/images.js',
+      name: 'Images (TW)',
+      description: 'Some blocks for working with images.',
+      iconURL: 'https://extensions.turbowarp.org/images/CST1229/images.svg',
+      'original': 'CST1229',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/0832/rxFS2.js',
+      name: 'rxFS',
+      description: 'Blocks for interacting with a virtual in-memory filesystem.',
+      iconURL: 'https://extensions.turbowarp.org/images/0832/rxFS2.svg',
+      credits: '0832',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NexusKitten/sgrab.js',
+      name: 'S-Grab',
+      description: 'Get information about Scratch projects and Scratch users.',
+      iconURL: 'https://extensions.turbowarp.org/images/NexusKitten/sgrab.svg',
+      credits: 'NamelessCat',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NOname-awa/graphics2d.js',
+      name: 'Graphics 2D',
+      description: 'Blocks to compute lengths, angles, and areas in two dimensions.',
+      iconURL: 'https://extensions.turbowarp.org/images/NOname-awa/graphics2d.svg',
+      credits: 'NOname-awa',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NOname-awa/more-comparisons.js',
+      name: 'More Comparisons',
+      description: 'More comparison blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/NOname-awa/more-comparisons.svg',
+      credits: 'NOname-awa',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'Tweening',
+        extensionId: 'jgTween',
+        credits: 'easings.net, Arrow & GarboMuffin',
+        description: 'Smoothly animating values using different easing functions and directions.',
+        iconURL: 'https://extensions.turbowarp.org/images/JeremyGamer13/tween.svg',
+		insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp'],
+        featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/rixxyx.js',
+      name: 'RixxyX',
+      description: 'Various utility blocks.',
+      iconURL: 'https://extensions.turbowarp.org/images/rixxyx.svg',
+      credits: 'RixTheTyrunt',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/lmsutils.js',
+      name: 'Lily\'s Toolbox',
+      description: 'Previously called LMS Utilities.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/lmsutils.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/qxsck/data-analysis.js',
+      name: 'Data Analysis',
+      description: 'Blocks to compute means, medians, maximums, minimums, variances, and modes.',
+      iconURL: 'https://extensions.turbowarp.org/images/qxsck/data-analysis.svg',
+      credits: 'qxsck',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/qxsck/var-and-list.js',
+      name: 'Variable and list',
+      description: 'More blocks related to variables and lists.',
+      iconURL: 'https://extensions.turbowarp.org/images/qxsck/var-and-list.svg',
+      credits: 'qxsck',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/vercte/dictionaries.js',
+      name: 'Dictionaries',
+      description: 'Use the power of dictionaries in your project.',
+      iconURL: 'https://extensions.turbowarp.org/images/vercte/dictionaries.svg',
+      credits: 'Vercte',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+        name: 'HTTP',
+        extensionId: 'https://extensions.turbowarp.org/godslayerakp/http.js',
+        iconURL: 'https://extensions.turbowarp.org/images/godslayerakp/http.svg',
+        insetIconURL: turbowarpIcon,
+        tags: ['turbowarp'],
+        description: 'Comprehensive extension for interacting with external websites.',
+        featured: true,
+        internetConnectionRequired: true,
+        customInsetColor: '#ff4d4d'
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/godslayerakp/ws.js',
+      name: 'WebSocket',
+      description: 'Manually connect to WebSocket servers.',
+      iconURL: 'https://extensions.turbowarp.org/images/godslayerakp/ws.png',
+      credits: 'RedMan13',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/CubesterYT/Webhooks.js',
+      name: 'Webhooks',
+      description: 'A modern, very capable Webhook extension.',
+      iconURL: 'https://extensions.turbowarp.org/images/CubesterYT/Webhooks.svg',
+      credits: 'CubesterYT',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/CommentBlocks.js',
+      name: 'Comment Blocks',
+      description: 'Annotate your scripts.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/CommentBlocks.svg',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/veggiecan/LongmanDictionary.js',
+      name: 'Longman Dictionary',
+      description: 'Get the definitions of words from the Longman Dictionary in your projects.',
+      iconURL: 'https://extensions.turbowarp.org/images/veggiecan/LongmanDictionary.svg',
+      credits: 'veggiecan0419',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Alestore/nfcwarp.js',
+      name: 'NFCWarp',
+      description: 'Allows reading data from NFC (NDEF) devices. Only works in Chrome on Android.',
+      iconURL: 'https://extensions.turbowarp.org/images/Alestore/nfcwarp.svg',
+      credits: 'Alestore Games',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/NishiOwO/dectalk.js',
+      name: 'DECtalk Text to Speech',
+      description: 'Text to speech powered by DECtalk. Does not use an internet connection, so it works offline. English only.',
+      iconURL: 'https://extensions.turbowarp.org/images/NishiOwO/dectalk.png',
+      credits: 'NishiOwO',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/steamworks.js',
+      name: 'Steamworks',
+      description: 'Connect your project to Steamworks APIs.',
+      iconURL: 'https://extensions.turbowarp.org/images/unknown.svg',
+      credits: 'GarboMuffin',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/itchio.js',
+      name: 'itch.io',
+      description: 'Blocks that interact with the itch.io website. Unofficial.',
+      iconURL: 'https://extensions.turbowarp.org/images/itchio.svg',
+      credits: 'softed',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/gamejolt.js',
+      name: 'Game Jolt',
+      description: 'Blocks that allow games to interact with the GameJolt API. Unofficial.',
+      iconURL: 'https://extensions.turbowarp.org/images/gamejolt.png',
+      credits: 'softed',
+	  tags: ['turbowarp'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+   {
+        name: 'Newgrounds',
+        extensionId: 'https://extensions.turbowarp.org/obviousAlexC/newgroundsIO.js',
+        extDeveloper: 'ObviousAlexC',
+        iconURL: 'https://extensions.turbowarp.org/images/obviousAlexC/newgroundsIO.svg',
+		insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp', 'datamgmt'],
+        description: 'Blocks that allow games to interact with the Newgrounds API.',
+        featured: true
+    },
+	 {
+        name: 'Dangerous, But Useful',
+        extensionId: 'https://raw.githubusercontent.com/David-Orangemoon/Modified-Extension-Loader-Turbowarp/main/custom%20extensions/UpgradedDangerousBusUseful.js',
+        iconURL: 'https://raw.githubusercontent.com/David-Orangemoon/Modified-Extension-Loader-Turbowarp/main/extendedGallery/Icons/DBU.svg',
+		insetIconURL: turbowarpIcon,
+		customInsetColor: '#ff4d4d',
+        tags: ['turbowarp'],
+        description: 'Dangerous Utility Blocks!',
+		extDeveloper: 'ObviousAlexC',
+        featured: true
+		
+    },
+    {
+      extensionId: 'https://extensions.turbowarp.org/Lily/McUtils.js',
+      name: 'McUtils',
+      description: 'Helpful utilities for any fast food employee.',
+      iconURL: 'https://extensions.turbowarp.org/images/Lily/McUtils.png',
+      credits: 'LilyMakesThings',
+	  tags: ['turbowarp', 'jokes'],
+      insetIconURL: turbowarpIcon,
+      customInsetColor: '#ff4d4d',
+	  featured: true
+    },
+	{
+        name: (
+            <FormattedMessage
+                defaultMessage='TurboWarp Extension Gallery'
+                description='Name of extensions.turbowarp.org in extension library'
+                id='tw.extensionGallery.name'
+                values={{
+                    APP_NAME: 'TurboWarp'
+                }}
+            />
+        ),
+        href: 'https://extensions.turbowarp.org/',
+        extensionId: 'special_turbowarpExtensionLibrary',
+        iconURL: TWgalleryIcon,
+        description: (
+            <FormattedMessage
+                // eslint-disable-next-line max-len
+                defaultMessage='We list many TurboWarp extensions here for convenience, but you can find even more on extensions.turbowarp.org.'
+                description='Description of extensions.turbowarp.org in extension library'
+                id='tw.extensionGallery.description'
+            />
+        ),
+        tags: ['tw', 'turbowarp', 'library'],
+        featured: true
     },
 	//Exts
 	{
@@ -588,30 +1817,6 @@ const menuItems = [
 		isNew: false,
 		collaborator: 'CodeLab',
         description: 'Everything is a mesage! Contains capabilities of all the other extensions.',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Marty the Robot',
-        extensionId: 'marty',
-        collaborator: 'Robotical',
-        iconURL: require('../extensions/marty/marty.png'),
-	    insetIconURL: require('../extensions/marty/marty-small.svg'),
-        description: 'Play and program with Marty.',
-        tags: ['preload'],
-        featured: true,
-        internetConnectionRequired: true,
-        bluetoothRequired: true,
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'Ohbot',
-        extensionId: 'ohbot',
-        iconURL: require('../extensions/ohbot/ohbot.png'),
-	    insetIconURL: require('../extensions/ohbot/ohbot-small.svg'),
-		collaborator: 'Ohbot',
-		tags: ['preload'],
-        description: 'Control your Ohbot',
         featured: true,
         incompatibleWithScratch: true
     },
@@ -1140,104 +2345,7 @@ const menuItems = [
         collaborator: 'Vernier',
         incompatibleWithScratch: true
     },
-	//Adacraft
-	{
-        name: 'Adacraft HTTP',
-        extensionId: 'adahttp',
-        tags: ['other', 'preload'],
-        iconURL: require('../extensions/adacraft/http.png'),
-	    insetIconURL: require('../extensions/adacraft/http-small.svg'),
-        description: 'Some new blocks to send HTTP requests ad manage results.',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-    {
-        name: 'Adacraft GIF',
-        extensionId: 'gif',
-        tags: ['other', 'preload'],
-        iconURL: require('../extensions/adacraft/gif.png'),
-	    insetIconURL: require('../extensions/adacraft/gif-small.svg'),
-        description: 'Some new blocks to encode GIF files.',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Ada Browser',
-        tags: ['other', 'preload'],
-        extensionId: 'adabrowser',
-        iconURL: require('../extensions/adacraft/browser.png'),
-	    insetIconURL: require('../extensions/adacraft/browser-small.svg'),
-        description: 'Some new blocks to interact with the browser',
-        collaborator: 'Adacraft',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-	
-	//GvbvdxxMod Preloads
-	{
-        name: 'Roku',
-        extensionId: 'roku',
-        internetConnectionRequired: true,
-        collaborator: 'Gvbvdxx',
-		iconURL: require('../extensions/roku/big.jpg'),
-	    insetIconURL: require('../extensions/roku/small.png'),
-		customInsetColor: '#FFFFFF',
-        tags: ['other', 'preload'],
-        description: 'Interact with your Roku tv via the GM2Helper software!',
-        featured: true,
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'HTML5 Elements',
-        extensionId: 'html5',
-		iconURL: require('../extensions/html5/small.svg'),
-	    insetIconURL: require('../extensions/html5/large.svg'),
-        description: 'Create HTMl5 elements. Display sprite costumes out of the stage!',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Gvbvdxx Extras',
-        extensionId: 'extra',
-		iconURL: require('../extensions/potentiamod/placeholder.png'),
-        description: 'Unfinished Gvbvdxx Mod Helper App.',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-{
-        name: 'Website API',
-        extensionId: 'websites',
-		iconURL: require('../extensions/websites/websites.png'),
-	    insetIconURL: require('../extensions/websites/small.png'),
-		customInsetColor: '#FFFFFF',
-        description: 'Website API',
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        tags: ['other', 'preload'],
-        incompatibleWithScratch: true
-    },
-	{
-        name: 'NES Emulator',
-        extensionId: 'nesemulator', // update reference once file names are updated
-		iconURL: require('../extensions/nes_emulator/nes.svg'),
-	    insetIconURL: require('../extensions/nes_emulator/nes-small.svg'),
-		customInsetColor: '#E80000',
-        description: 'Use the power of the NES emulation in PotentiaMod!',
-        internetConnectionRequired: true,
-        launchPeripheralConnectionFlow: false,
-        bluetoothRequired: false,
-        tags: ['other', 'preload'],
-        featured: true,
-        collaborator: 'Gvbvdxx',
-        incompatibleWithScratch: true
-    },
-	//PenguinMod Preloads
+	//PenguinMod Extensions
 	{
         name: 'PenguinMod Runtime',
         extensionId: 'jgRuntime',
@@ -1285,6 +2393,374 @@ const menuItems = [
         description: "Interact with Scratch Authentication to prove the player is a real scratch user.",
         featured: true,
         incompatibleWithScratch: true
+     },
+    {
+        name: 'Stage Camera',
+        extensionId: 'pmCamera',
+        iconURL: pmCameraExtensionIcon,
+        tags: ['penguinmod'],
+        description: (
+            <FormattedMessage
+                defaultMessage="Allows the camera to move around anywhere on the stage."
+                description="The description for the PenguinMod Camera extension."
+                id="pm.extension.camera.description"
+            />
+        ),
+        credits: 'Inspired by⠀⠀⠀⠀⠀⠀ DT-is-not-available',
+        featured: true
+    },
+    {
+        name: 'Resolution',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/Resolution.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/Resolution.svg',
+        tags: ['penguinmod', 'graphics'],
+        description: 'Provides utility blocks that simplify the creation of projects with dynamic resolution support.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+	},
+    {
+        name: 'Sound Systems',
+        extensionId: 'jgExtendedAudio',
+        iconURL: jgExtendedAudioExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'noisemaker'],
+        description: 'An audio grouping system for more intensive audio work.',
+        featured: true
+	},
+    {
+        name: 'Looks Expanded',
+        extensionId: 'https://sharkpool-sp.github.io/SharkPools-Extensions/extension-code/Looks-Expanded.js',
+        iconURL: sharkpoolLooksExpandedIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'graphics'],
+        description: 'Expansion of the Looks Category.',
+        extDeveloper: 'SharkPool, CST1229',
+        featured: true
+    },
+    {
+        name: 'Events Expansion',
+        extensionId: 'pmEventsExpansion',
+        iconURL: pmEventsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: 'More events for sending & receiving information, notifing specific sprites or better control when things should happen.',
+        featured: true,
+        credits: 'Some blocks from LilyMakesThings'
+    },
+    {
+        name: 'Controls Expansion',
+        extensionId: 'pmControlsExpansion',
+        iconURL: pmControlsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: 'More control blocks for animations, complex systems or cleaner one-time use blocks.',
+        featured: true,
+        credits: '"new thread" by CubesterYT, CST1229, SharkPool'
+    },
+    {
+        name: 'Sensing Expansion',
+        extensionId: 'pmSensingExpansion',
+        iconURL: pmSensingExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion'],
+        description: "More sensing blocks for specific use cases or interacting with the user's device.",
+        credits: 'Some blocks from SharkPool-SP',
+        featured: true
+    },
+    {
+        name: 'Operators Expansion',
+        extensionId: 'pmOperatorsExpansion',
+        iconURL: pmOperatorsExpansionExtensionIcon,
+        tags: ['penguinmod', 'categoryexpansion', 'math'],
+        description: 'More operators like nand, nor, character code to character, reading multiple lined text line by line, etc.',
+        featured: true
+	},
+    {
+        name: 'Custom Styles',
+        extensionId: 'shovelcss',
+        iconURL: theshovelCustomStylesIcon,
+        tags: ['penguinmod', 'graphics'],
+        description: 'Customize the appearance of variable monitors and prompts in your project.',
+        extDeveloper: 'TheShovel',
+        featured: true
+	},
+    {
+        name: 'Tailgating',
+        extensionId: 'jgTailgating',
+        description: 'Have sprites & clones follow behind other sprites & clones by an offset, like RPG party members.',
+        iconURL: jgTailgatingExtensionIcon,
+        tags: ['penguinmod'],
+        featured: true
+	},
+    {
+        name: 'Lighting',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Gen1x/lighting.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Gen1x/lighting.avif',
+        tags: ['penguinmod', 'graphics'],
+        description: 'A fast, powerful and easy-to-use lighting engine powered by WebGL!',
+        extDeveloper: 'Gen1xLol',
+        isNew: true,
+        featured: true
+	},
+    {
+        name: 'Multiple Timers',
+        extensionId: 'jgTimers',
+        iconURL: jgTimersExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Create different timers you can control seperately.',
+        eventSubmittor: 'Arrow',
+        featured: true
+    },
+    {
+        name: 'Temporary Variables',
+        extensionId: 'tempVars',
+        iconURL: gsaTempVariablesExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Create temporary variables for use in one block stack.',
+        featured: true
+    },
+    {
+        name: 'SharkPool\'s Temporary Variables',
+        extensionId: 'https://sharkpool-sp.github.io/SharkPools-Extensions/extension-code/Temporary-Variables.js',
+        iconURL: spTempVarsIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Create temporary runtime, threaded, sprite & scoped variables.',
+        featured: true
+	},
+    {
+        name: 'Storage',
+        extensionId: 'jgStorage',
+        iconURL: jgStorageExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data after PenguinMod has already been closed out. Basic Server Storage is also included.',
+        eventSubmittor: 'Fir & silvxrcat',
+        featured: true
+	},
+    {
+        name: 'Scripts',
+        extensionId: 'jgScripts',
+        iconURL: jgScriptsExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Create compiled scripts with blocks while the project is running.',
+        featured: true
+	},
+    {
+        name: 'Random Utilities',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Gen1x/random_utils.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Gen1x/randomutils.avif',
+        tags: ['penguinmod'],
+        description: 'Many blocks related to generating random values, including seed-based number generation, true number generation, UUID\'s, random strings, etc.',
+        extDeveloper: 'G1nX',
+        featured: true
+    },
+    {
+        name: 'HTML iframe Elements',
+        extensionId: 'jgIframe',
+        iconURL: jgIframeExtensionIcon,
+        tags: ['penguinmod'],
+        description: 'Blocks to place and move around frames that contain HTML content or websites.',
+        featured: true,
+        internetConnectionRequired: true
+	},
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Labels"
+                description="Name of Proto extension"
+                id="jwProto.jwProtoExtension.name"
+            />
+        ),
+        extensionId: 'jwProto',
+        iconURL: jwProtoExtensionIcon,
+        tags: ['penguinmod'],
+        description: (
+            <FormattedMessage
+                // change this back if you update the extension to have more things
+                defaultMessage="Labelling and Placeholders."
+                description="Description of Proto extension"
+                id="jwProto.jwProtoExtension.description"
+            />
+        ),
+        featured: true
+    },
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Perlin Noise"
+                description="Name of perlin noise extension"
+                id="iygPerlin.iygPerlinExtension.name"
+            />
+        ),
+        extensionId: 'iygPerlin',
+        tags: ['penguinmod'],
+        iconURL: iygPerlinNoiseExtensionIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Blocks for generating and using Perlin noise. Good for generating terrain, clouds, and other things."
+                description="Description of perlin noise extension"
+                id="iygPerlin.iygPerlinExtension.description"
+            />
+        ),
+        featured: true
+	},
+    {
+        name: 'JavaScript',
+        extensionId: 'SPjavascriptV2',
+        iconURL: jgJavascriptExtensionIcon,
+        tags: ['penguinmod', 'programminglanguage'],
+        description: 'Run your own custom code written in JavaScript!',
+        featured: true
+    },
+    {
+        name: 'Arrays',
+        extensionId: 'jwArray',
+        iconURL: jwArrayExtensionThumb,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data efficiently in multi-purpose arrays.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Array Buffers',
+        extensionId: 'https://extensions.penguinmod.com/extensions/AndrewGaming587/agBuffer.js',
+        iconURL: 'https://extensions.penguinmod.com/images/AndrewGaming587/agBuffer.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Read, parse, and write raw data efficiently using Array Buffers',
+        extDeveloper: 'AndrewScripter587',
+        isNew: true,
+        featured: true
+	},
+    {
+        name: 'Objects',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutObject.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutObject.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store data efficiently in multi-purpose objects.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'Sets',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutSet.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutSet.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Store non-repeating, unordered data super efficiently in sets.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'XML',
+        extensionId: 'jwXML',
+        iconURL: jwXMLExtensionIcon,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Creating, parsing and modifying XML data.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Targets',
+        extensionId: 'jwTargets',
+        iconURL: jwTargetsExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Direct access to sprites and their clones.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Infinity',
+        extensionId: 'jwNum',
+        iconURL: jwNumExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Advanced number type capable of really big numbers.',
+        extDeveloper: 'jwklong',
+        credits: 'Naruyoko for ExpantaNum.js',
+        featured: true
+    },
+    {
+        name: 'Color',
+        extensionId: 'jwColor',
+        iconURL: jwColorExtensionThumb,
+        tags: ['penguinmod', 'graphics'],
+        description: 'Utilities for anything involving colors.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Vector',
+        extensionId: 'jwVector',
+        iconURL: jwVectorExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Vector type for calculating with X and Y coordinates.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: '3D Vectors & Quaternions',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Div/divVecQuat.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Div/divVecQuat.svg',
+        tags: ['penguinmod', '3d', 'datamgmt', 'math'],
+        description: 'Perform 3D Math and Rotations with Vectors and Quaternions',
+        extDeveloper: 'Dicuo',
+        isNew: true,
+        featured: true
+    },
+    {
+        name: 'Lambda',
+        extensionId: 'jwLambda',
+        iconURL: jwLambdaExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Create anonymous functions with arguments and execute them.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Scope',
+        extensionId: 'jwScope',
+        iconURL: jwScopeExtensionThumb,
+        tags: ['penguinmod'],
+        description: 'Temporary variables based on block stack. (extra blocks if used with Array extension)',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Pointers',
+        extensionId: 'jwPointer',
+        iconURL: jwPointerExtensionThumb,
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Define references to values. (extra blocks if used with Array extension)',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Integers',
+        extensionId: 'jwInt',
+        iconURL: jwIntExtensionThumb,
+        tags: ['penguinmod', 'math'],
+        description: 'Large integers with zero precision loss.',
+        extDeveloper: 'jwklong',
+        featured: true
+    },
+    {
+        name: 'Iterators',
+        extensionId: 'https://extensions.penguinmod.com/extensions/Div/divIterators.js',
+        iconURL: 'https://extensions.penguinmod.com/images/Div/divIterators.svg',
+        tags: ['penguinmod', 'datamgmt'],
+        description: 'Transform and iterate over different types of collections and more.',
+        extDeveloper: 'Dicuo',
+        featured: true
+    },
+    {
+        name: 'Regular Expressions',
+        extensionId: 'https://extensions.penguinmod.com/extensions/DogeisCut/dogeiscutRegularExpressions.js',
+        iconURL: 'https://extensions.penguinmod.com/images/DogeisCut/dogeiscutRegularExpressions.svg',
+        tags: ['penguinmod'],
+        description: 'Create, modify, filter, and more with the new regular expression type.',
+        extDeveloper: 'DogeisCut',
+        featured: true
+    },
+    {
+        name: 'MIDI Controller',
+        extensionId: 'https://extensions.penguinmod.com/extensions/electricfuzzball_pm/MIDI.js',
+        iconURL: 'https://extensions.penguinmod.com/images/electricfuzzball_pm/MIDI.svg',
+        tags: ['penguinmod', 'hardware'],
+        description: 'Use a MIDI keyboard to interact with projects!',
+        extDeveloper: 'FloppyDisk-OSC',
+        featured: true
     },
 	//Builders
 	{
@@ -1368,6 +2844,16 @@ const menuItems = [
         description: 'Create your own amazing extensions using a scratch-based UI!',
         collaborator: 'Started by JeremyGamer13, continued by jwklong',
         tags: ['tw', 'builders'],
+        featured: true
+	},
+	{
+        name: 'TurboBuilder - Dev Branch',
+        href: 'https://dev-turbobuilder.vercel.app/',
+        extensionId: 'turboBuilderDev',
+        iconURL: require('../extensions/extension-builders/turbobuilder-dev.png'),
+        description: 'Publicly available developer branch, with the latest features.',
+        collaborator: 'Started by JeremyGamer13, continued by jwklong',
+        tags: ['tw', 'builders', 'dev'],
         featured: true
     },
 	{
@@ -1734,16 +3220,6 @@ const livetests = [
 			tags: ['potentia', 'preload', 'dev'],
             description: 'Opens localhost:8601 in a new tab with this tab as the parent. For developers',
             featured: true
-        },
-		 {
-        name: 'TurboBuilder - Dev Branch',
-        href: 'https://dev-turbobuilder.vercel.app/',
-        extensionId: 'turboBuilderDev',
-        iconURL: require('../extensions/extension-builders/turbobuilder-dev.png'),
-        description: 'Publicly available developer branch, with the latest features.',
-        collaborator: 'Started by JeremyGamer13, continued by jwklong',
-        tags: ['tw', 'builders', 'dev'],
-        featured: true
     },
 ];
 livetests.forEach(ext => {
