@@ -1676,7 +1676,7 @@ export const galleryStatusItems = {
 
 
 if (IsSecret) {
-const uliblockCommunityGallery = [
+const hiddenSecrets = [
 {
     name: 'UliBlock Community Gallery',
     extensionId: 'uliblock_community_gallery',
@@ -1686,9 +1686,18 @@ const uliblockCommunityGallery = [
     tags: ['other'],
     featured: true
 },
+{
+        name: 'Kylomask',
+        extensionId: 'jwKylomask',
+        iconURL: require('../extensions/penguinmod/jwKylomask.svg'),
+        tags: ['pm'],
+        description: 'Cool blocks that should be used in every project!',
+        collaborator: 'KylomaskGamer',
+        featured: true
+    }
 ];
 
-uliblockCommunityGallery.forEach(ext => {
+hiddenSecrets.forEach(ext => {
         menuItems.push(ext);
     });
 }

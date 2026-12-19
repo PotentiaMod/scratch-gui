@@ -1,19 +1,7 @@
 import downloadBlob from "../../libraries/common/cs/download-blob.js";
-import recordIcon from "./camera.svg";
-import {Camera} from 'lucide-react';
 
 export default async ({ addon, console, msg }) => {
-  const MAX_RECORD_TIME = 1000; // seconds
-  const DEFAULT_SETTINGS = {
-    secs: 600,
-    delay: 0,
-    audioEnabled: true,
-    micEnabled: false,
-    waitUntilFlag: true,
-    useStopSign: true,
-  };
-  const LOCALSTORAGE_ENTRY = "sa-record-options";
-
+  let recordElem;
   let isRecording = false;
   let isWaitingForFlag = false;
   let waitingForFlagFunc = null;
@@ -23,47 +11,23 @@ export default async ({ addon, console, msg }) => {
   let recorder;
   let timeout;
 
-  let recordElem;
-
-  const getStoredOptions = () => {
-    try {
-      return Object.assign(
-        JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-        JSON.parse(localStorage.getItem(LOCALSTORAGE_ENTRY))
-      );
-    } catch {
-      return DEFAULT_SETTINGS;
-    }
-  };
-
   const mimeType = [
-    // Prefer mp4 format over webm (Chrome and Safari)
-    "video/mp4; codecs=mp4a.40.2",
-    "video/mp4",
-    // Chrome 125 and below and Firefox only support encoding as webm
+    // Chrome and Firefox only support encoding as webm
     // VP9 is preferred as its playback is better supported across platforms
     "video/webm; codecs=vp9",
     // Firefox only supports encoding VP8
     "video/webm",
+    // Safari only supports encoding H264 as mp4
+    "video/mp4",
   ].find((i) => MediaRecorder.isTypeSupported(i));
   const fileExtension = mimeType.split(";")[0].split("/")[1];
 
   while (true) {
-    const referenceElem = await addon.tab.waitForElement(
-      'div[class*="menu-bar_file-group"] > div:last-child:not(.sa-record)',
-      {
-        markAsSeen: true,
-        reduxEvents: [
-          "scratch-gui/mode/SET_PLAYER",
-          "fontsLoaded/SET_FONTS_LOADED",
-          "scratch-gui/locales/SELECT_LOCALE",
-        ],
-      }
-    );
-
-    // Options modal
+    const elem = await addon.tab.waitForElement('div[class*="menu-bar_file-group"] > div:last-child:not(.sa-record)', {
+      markAsSeen: true,
+      reduxEvents: ["scratch-gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "scratch-gui/locales/SELECT_LOCALE"],
+    });
     const getOptions = () => {
-      const storedOptions = getStoredOptions();
       const { backdrop, container, content, closeButton, remove } = addon.tab.createModal(msg("option-title"), {
         isOpen: true,
         useEditorClasses: true,
@@ -71,74 +35,22 @@ export default async ({ addon, console, msg }) => {
       container.classList.add("mediaRecorderPopup");
       content.classList.add("mediaRecorderPopupContent");
 
-      const recordOptionDescription = Object.assign(document.createElement("p"), {
-        textContent: msg("record-description", {
-          extension: `.${fileExtension}`,
-        }),
-        className: "recordOptionDescription",
-      });
-      recordOptionDescription.appendChild(
-        Object.assign(document.createElement("p"), {
-          textContent: msg("record-note"),
-          className: "recordOptionNote",
-        })
-      );
-      content.appendChild(recordOptionDescription);
-
-      // Create settings elements
-      // Delay before starting
-      const recordOptionDelay = document.createElement("p");
-      const recordOptionDelayInput = Object.assign(document.createElement("input"), {
-        type: "number",
-        min: 0,
-        max: MAX_RECORD_TIME,
-        defaultValue: storedOptions.delay,
-        id: "recordOptionDelayInput",
-        className: addon.tab.scratchClass("prompt_variable-name-text-input"),
-      });
-      const recordOptionDelayLabel = Object.assign(document.createElement("label"), {
-        htmlFor: "recordOptionDelayInput",
-        textContent: msg("start-delay"),
-      });
-      recordOptionDelay.appendChild(recordOptionDelayLabel);
-      recordOptionDelay.appendChild(recordOptionDelayInput);
-      recordOptionDelay.appendChild(
-        Object.assign(document.createElement("span"), {
-          textContent: msg("seconds"),
-        })
-      );
-      content.appendChild(recordOptionDelay);
-
-      // Wait for green flag
-      const recordOptionFlag = Object.assign(document.createElement("p"), {
-        className: "mediaRecorderPopupOption",
-      });
-      const recordOptionFlagInput = Object.assign(document.createElement("input"), {
-        type: "checkbox",
-        defaultChecked: storedOptions.waitUntilFlag,
-        id: "recordOptionFlagInput",
-      });
-      const recordOptionFlagLabel = Object.assign(document.createElement("label"), {
-        htmlFor: "recordOptionFlagInput",
-        textContent: msg("record-after-flag"),
-      });
-      recordOptionFlag.appendChild(recordOptionFlagInput);
-      recordOptionFlag.appendChild(recordOptionFlagLabel);
-      content.appendChild(recordOptionFlag);
-
       content.appendChild(
-        Object.assign(document.createElement("div"), {
-          className: "mediaRecorderSeparator",
+        Object.assign(document.createElement("p"), {
+          textContent: msg("record-description", {
+            extension: `.${fileExtension}`,
+          }),
+          className: "recordOptionDescription",
         })
       );
 
-      // Recording length
+      // Seconds
       const recordOptionSeconds = document.createElement("p");
       const recordOptionSecondsInput = Object.assign(document.createElement("input"), {
         type: "number",
         min: 1,
-        max: MAX_RECORD_TIME,
-        defaultValue: storedOptions.secs,
+        max: 10000,
+        defaultValue: 80,
         id: "recordOptionSecondsInput",
         className: addon.tab.scratchClass("prompt_variable-name-text-input"),
       });
@@ -148,59 +60,33 @@ export default async ({ addon, console, msg }) => {
       });
       recordOptionSeconds.appendChild(recordOptionSecondsLabel);
       recordOptionSeconds.appendChild(recordOptionSecondsInput);
-      recordOptionSeconds.appendChild(
-        Object.assign(document.createElement("span"), {
-          textContent: msg("seconds"),
-        })
-      );
       content.appendChild(recordOptionSeconds);
 
-      // End on stop sign
-      const recordOptionStop = Object.assign(document.createElement("p"), {
-        className: "mediaRecorderPopupOption",
+      // Delay
+      const recordOptionDelay = document.createElement("p");
+      const recordOptionDelayInput = Object.assign(document.createElement("input"), {
+        type: "number",
+        min: 0,
+        max: 10000,
+        defaultValue: 0,
+        id: "recordOptionDelayInput",
+        className: addon.tab.scratchClass("prompt_variable-name-text-input"),
       });
-      const recordOptionStopInput = Object.assign(document.createElement("input"), {
-        type: "checkbox",
-        defaultChecked: storedOptions.useStopSign,
-        id: "recordOptionStopInput",
+      const recordOptionDelayLabel = Object.assign(document.createElement("label"), {
+        htmlFor: "recordOptionDelayInput",
+        textContent: msg("start-delay"),
       });
-      const recordOptionStopLabel = Object.assign(document.createElement("label"), {
-        htmlFor: "recordOptionStopInput",
-        textContent: msg("record-until-stop"),
-      });
-      let wasStopInputChecked = storedOptions.useStopSign;
-      const onFlagInputToggle = () => {
-        const disabled = (recordOptionStopInput.disabled = !recordOptionFlagInput.checked);
-        if (disabled) {
-          wasStopInputChecked = recordOptionStopInput.checked;
-          recordOptionStopLabel.title = msg("record-until-stop-disabled", {
-            afterFlagOption: msg("record-after-flag"),
-          });
-          recordOptionStopInput.checked = false;
-        } else {
-          recordOptionStopLabel.title = "";
-          recordOptionStopInput.checked = wasStopInputChecked;
-        }
-      };
-      recordOptionFlagInput.addEventListener("change", onFlagInputToggle);
-      onFlagInputToggle(); // The option could be unchecked to begin with
-      recordOptionStop.appendChild(recordOptionStopInput);
-      recordOptionStop.appendChild(recordOptionStopLabel);
-      content.appendChild(recordOptionStop);
+      recordOptionDelay.appendChild(recordOptionDelayLabel);
+      recordOptionDelay.appendChild(recordOptionDelayInput);
+      content.appendChild(recordOptionDelay);
 
-      content.appendChild(
-        Object.assign(document.createElement("div"), {
-          className: "mediaRecorderSeparator",
-        })
-      );
-
-      // Audio enabled
+      // Audio
       const recordOptionAudio = Object.assign(document.createElement("p"), {
         className: "mediaRecorderPopupOption",
       });
       const recordOptionAudioInput = Object.assign(document.createElement("input"), {
         type: "checkbox",
-        defaultChecked: storedOptions.audioEnabled,
+        defaultChecked: true,
         id: "recordOptionAudioInput",
       });
       const recordOptionAudioLabel = Object.assign(document.createElement("label"), {
@@ -212,13 +98,13 @@ export default async ({ addon, console, msg }) => {
       recordOptionAudio.appendChild(recordOptionAudioLabel);
       content.appendChild(recordOptionAudio);
 
-      // Mic enabled
+      // Mic
       const recordOptionMic = Object.assign(document.createElement("p"), {
         className: "mediaRecorderPopupOption",
       });
       const recordOptionMicInput = Object.assign(document.createElement("input"), {
         type: "checkbox",
-        defaultChecked: storedOptions.micEnabled,
+        defaultChecked: false,
         id: "recordOptionMicInput",
       });
       const recordOptionMicLabel = Object.assign(document.createElement("label"), {
@@ -228,6 +114,48 @@ export default async ({ addon, console, msg }) => {
       recordOptionMic.appendChild(recordOptionMicInput);
       recordOptionMic.appendChild(recordOptionMicLabel);
       content.appendChild(recordOptionMic);
+
+      // Green flag
+      const recordOptionFlag = Object.assign(document.createElement("p"), {
+        className: "mediaRecorderPopupOption",
+      });
+      const recordOptionFlagInput = Object.assign(document.createElement("input"), {
+        type: "checkbox",
+        defaultChecked: true,
+        id: "recordOptionFlagInput",
+      });
+      const recordOptionFlagLabel = Object.assign(document.createElement("label"), {
+        htmlFor: "recordOptionFlagInput",
+        textContent: msg("record-after-flag"),
+      });
+      recordOptionFlag.appendChild(recordOptionFlagInput);
+      recordOptionFlag.appendChild(recordOptionFlagLabel);
+      content.appendChild(recordOptionFlag);
+
+      // Stop sign
+      const recordOptionStop = Object.assign(document.createElement("p"), {
+        className: "mediaRecorderPopupOption",
+      });
+      const recordOptionStopInput = Object.assign(document.createElement("input"), {
+        type: "checkbox",
+        defaultChecked: true,
+        id: "recordOptionStopInput",
+      });
+      const recordOptionStopLabel = Object.assign(document.createElement("label"), {
+        htmlFor: "recordOptionStopInput",
+        textContent: msg("record-until-stop"),
+      });
+      recordOptionFlagInput.addEventListener("change", () => {
+        const disabled = (recordOptionStopInput.disabled = !recordOptionFlagInput.checked);
+        if (disabled) {
+          recordOptionStopLabel.title = msg("record-until-stop-disabled", {
+            afterFlagOption: msg("record-after-flag"),
+          });
+        }
+      });
+      recordOptionStop.appendChild(recordOptionStopInput);
+      recordOptionStop.appendChild(recordOptionStopLabel);
+      content.appendChild(recordOptionStop);
 
       let resolvePromise = null;
       const optionPromise = new Promise((resolve) => {
@@ -259,8 +187,8 @@ export default async ({ addon, console, msg }) => {
         "click",
         () =>
           handleOptionClose({
-            secs: Math.min(Number(recordOptionSecondsInput.value), MAX_RECORD_TIME),
-            delay: Math.min(Number(recordOptionDelayInput.value), MAX_RECORD_TIME),
+            secs: Number(recordOptionSecondsInput.value),
+            delay: Number(recordOptionDelayInput.value),
             audioEnabled: recordOptionAudioInput.checked,
             micEnabled: recordOptionMicInput.checked,
             waitUntilFlag: recordOptionFlagInput.checked,
@@ -275,7 +203,7 @@ export default async ({ addon, console, msg }) => {
     };
     const disposeRecorder = () => {
       isRecording = false;
-      updateRecordButton(msg("record"));
+      recordElem.textContent = msg("record");
       recordElem.title = "";
       recorder = null;
       recordBuffer = [];
@@ -308,26 +236,9 @@ export default async ({ addon, console, msg }) => {
         recorder.stop();
       }
     };
-	
-	// Function to update record button content while preserving camera icon
-    const updateRecordButton = (text) => {
-      // Clear all content
-      recordElem.innerHTML = '';
-      
-      // Re-add camera icon
-      const cameraIcon = document.createElement('span');
-      cameraIcon.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera preview-icon"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>
-      `;
-      
-      // Add icon and text
-      recordElem.appendChild(cameraIcon);
-      recordElem.appendChild(document.createTextNode(text));
-    };
-	
     const startRecording = async (opts) => {
       // Timer
-      const secs = Math.min(MAX_RECORD_TIME, Math.max(1, opts.secs));
+      const secs = Math.min(600, Math.max(1, opts.secs));
 
       // Initialize MediaRecorder
       recordBuffer = [];
@@ -343,14 +254,12 @@ export default async ({ addon, console, msg }) => {
           opts.micEnabled = false;
         }
       }
-
-      // After we see if the user has/enables their mic, save settings to localStorage.
-      localStorage.setItem(LOCALSTORAGE_ENTRY, JSON.stringify(opts));
-
       if (opts.waitUntilFlag) {
         isWaitingForFlag = true;
-        updateRecordButton(msg("click-flag"));
-        recordElem.title = msg("click-flag-description");
+        Object.assign(recordElem, {
+          textContent: msg("click-flag"),
+          title: msg("click-flag-description"),
+        });
         abortController = new AbortController();
         try {
           await Promise.race([
@@ -406,32 +315,23 @@ export default async ({ addon, console, msg }) => {
       const delay = opts.delay || 0;
       const roundedDelay = Math.floor(delay);
       for (let index = 0; index < roundedDelay; index++) {
-        updateRecordButton(msg("starting-in", { secs: roundedDelay - index }));
+        recordElem.textContent = msg("starting-in", { secs: roundedDelay - index });
         await new Promise((resolve) => setTimeout(resolve, 975));
       }
       setTimeout(
         () => {
-          updateRecordButton(msg("stop"));
+          recordElem.textContent = msg("stop");
 
           recorder.start(1000);
         },
         (delay - roundedDelay) * 1000
       );
     };
-
-    // Insert start/stop recording button
     if (!recordElem) {
       recordElem = Object.assign(document.createElement("div"), {
-        className: "sa-record " + referenceElem.className,
-        // TW: remove title - it contains "Scratch Addons"
-        /*
-        title: msg("added-by"),
-        */
+        className: "sa-record " + elem.className,
+        textContent: msg("record"),
       });
-	  
-	  // Initialize button with camera icon and text
-      updateRecordButton(msg("record"));
-	  
       recordElem.addEventListener("click", async () => {
         if (isRecording) {
           stopRecording();
@@ -445,6 +345,6 @@ export default async ({ addon, console, msg }) => {
         }
       });
     }
-    referenceElem.parentElement.appendChild(recordElem);
+    elem.parentElement.appendChild(recordElem);
   }
 };
