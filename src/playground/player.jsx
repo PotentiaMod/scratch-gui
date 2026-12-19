@@ -23,6 +23,18 @@ import render from './app-target.js';
 
 import {initializeCustomDefaultProject} from '../lib/customDefaultProject';
 
-render(<Interface
-    isPlayerOnly
-/>);
+const GoIconInterface = props => {
+    useEffect(() => {
+
+        initializeCustomDefaultProject();
+
+    }, []);
+
+    return <Interface {...props} />;
+};
+
+render(
+    <GoIconInterface
+        isPlayerOnly
+    />
+);

@@ -47,6 +47,7 @@ import { setPreference } from '../reducers/preferences.js';
 import {removeScratch} from '../lib/removeScratch.js';
 import {startAllMods} from '../lib/modRuntime.js';
 import ExampleProjects from '../components/tw-example-projects/example-projects.jsx';
+import {startCustomName} from '../lib/customName.js';
 
 import styles from './interface.css';
 import Swal from 'sweetalert2';
@@ -128,6 +129,8 @@ class Interface extends React.Component {
     }
 	
 componentDidMount () {
+	this.cleanupCustomName = startCustomName();
+	
 	// Automatically start custom mods outside embeds.
     if (
         !isEmbedded &&
@@ -137,6 +140,7 @@ componentDidMount () {
             console.error('[PotentiaMod] Failed to start custom mods:', error);
         });
     }
+	
 	
     if (localStorage.getItem('potentiamod:removeScratch') === 'true') {
         this.cleanupScratchRemoval = removeScratch();
@@ -152,6 +156,10 @@ componentDidMount () {
 
     if (this.cleanupScratchRemoval) {
         this.cleanupScratchRemoval();
+    }
+	
+	 if (this.cleanupCustomName) {
+        this.cleanupCustomName();
     }
 }
 	

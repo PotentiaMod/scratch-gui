@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PotentiaMod Settings</title>
     <script src="https://unpkg.com/lucide@latest"></script>
+	
     <style>
       :root {
         --accent: #3600CC;
@@ -1598,7 +1599,8 @@
         }
       }
     </style>
-  </head>
+  
+</head>
   <body>
     <div class="app">
       <!-- SIDEBAR -->
@@ -1903,8 +1905,25 @@
                       <option value="trans">Trans</option>
                       <option value="vaporwave">Vaporwave</option>
                       <option value="rainbow">Rainbow</option>
-                    </optgroup>
+                     </optgroup>
                   </select>
+                </div>
+              </div>
+            </div>
+			
+            <!-- Rename PotentiaMod-->
+            <div id="potentiamod-rename" class="section">
+              <div class="section-title">Renaming</div>
+              <div class="card">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-title">Rename PotentiaMod</div>
+                    <div class="setting-description"> Change how PotentiaMod is displayed throughout the editor and settings. Leave empty to use the default name. </div>
+                  </div>
+                </div>
+                <div style="padding: 0 18px 18px;">
+                  <label class="input-label" for="custom-name-input"> Custom Name </label>
+                  <input id="custom-name-input" class="text-input" type="text" maxlength="40" placeholder="Enter a custom name..." autocomplete="off" spellcheck="false">
                 </div>
               </div>
             </div>
@@ -2333,23 +2352,24 @@
               <p>Configure the servers PotentiaMod uses.</p>
             </div>
             <div class="section">
-              <div class="section-title">Trampoline</div>
+              <div class="section-title">Servers</div>
               <div class="card">
                 <div class="setting-row">
                   <div class="setting-info">
-                    <div class="setting-title">Trampoline Server</div>
-                    <div class="setting-description"> Choose which TurboWarp Trampoline server PotentiaMod should use for project metadata, thumbnails, and other supported requests. </div>
+                    <div class="setting-title">Reflect Server</div>
+                    <div class="setting-description"> Choose which reflect server PotentiaMod should use for project metadata, thumbnails, and other supported requests. </div>
                   </div>
-                  <select id="trampoline-server-select" class="setting-select" aria-label="Trampoline Server">
+                  <select id="trampoline-server-select" class="setting-select" aria-label="Reflect Server">
                     <option value="https://trampoline.turbowarp.org"> TurboWarp </option>
                     <option value="https://trampoline.turbowarp.xyz"> TurboWarp Mirror </option>
+                    <option value="https://reflect.cattymod.app">CattyMod Reflect</option>
                     <option value="custom">Custom URL</option>
                   </select>
                 </div>
                 <div id="trampoline-custom-options" class="setting-options collapsed">
                   <label class="input-label" for="trampoline-custom-url"> Custom Server URL </label>
-                  <input id="trampoline-custom-url" class="text-input" type="url" placeholder="https://example.com" autocomplete="url" spellcheck="false">
-                  <div class="setting-description"> Enter the base URL of your Trampoline-compatible server. Do not include an API path. </div>
+                  <input id="trampoline-custom-url" class="text-input" type="url" placeholder="https://reflect.example.com" autocomplete="url" spellcheck="false">
+                  <div class="setting-description"> Enter the base URL of your Reflect-compatible server. Do not include an API path. </div>
                 </div>
               </div>
             </div>
@@ -2482,6 +2502,7 @@
         </div>
       </section>
     </div>
+	
     <script>
       /* ------------------------- Storage Keys ------------------------- */
       const THEME_KEY = "tw:theme";
@@ -2505,6 +2526,44 @@
       const DEFAULT_STAGE_SIZE = "640x360";
        const STUDIO_VIEW_KEY = "potentiamod:studioview";
       const DEFAULT_STUDIO_VIEW = "51729513";
+	   /* ------------------------- Custom Name ------------------------- */
+      const CUSTOM_NAME_KEY = "potentiamod:customName";
+      const customNameInput = document.getElementById("custom-name-input");
+
+      function getCustomName() {
+        return localStorage.getItem(CUSTOM_NAME_KEY) || "";
+      }
+
+      function replaceCustomName() {
+        const customName = getCustomName();
+        if (!customName) return;
+        const skip = ["input", "textarea", "select", "script", "style", "[contenteditable]", "[data-settings-preset]", "#custom-name-input", ".preset-button", "#potentiamod-rename"].join(",");
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          textNodes.push(walker.currentNode);
+        }
+        for (const textNode of textNodes) {
+          const parent = textNode.parentElement;
+          if (!parent || parent.closest(skip)) continue;
+          textNode.nodeValue = textNode.nodeValue.replace(/PotentiaMod/gi, customName);
+        }
+      }
+      // Load saved name.
+      if (customNameInput) {
+        customNameInput.value = getCustomName();
+        customNameInput.addEventListener("change", () => {
+          const value = customNameInput.value.trim();
+          if (value) {
+            localStorage.setItem(CUSTOM_NAME_KEY, value);
+          } else {
+            localStorage.removeItem(CUSTOM_NAME_KEY);
+          }
+          location.reload();
+        });
+      }
+      // Apply branding once.
+      replaceCustomName();
       /* ------------------------- Theme ------------------------- */
       const darkModeSelect = document.getElementById("dark-mode-select");
 
@@ -3332,7 +3391,7 @@
       }
 
       function getTrampolineServer() {
-        return localStorage.getItem(TRAMPOLINE_SERVER_KEY) || "https://trampoline.turbowarp.org";
+        return localStorage.getItem(TRAMPOLINE_SERVER_KEY) || "https://reflect.cattymod.app";
       }
 
       function updateTrampolineCustomVisibility() {
@@ -3343,8 +3402,11 @@
       function loadTrampolineServer() {
         if (!trampolineServerSelect) return;
         const saved = getTrampolineServer();
-        const presets = ["https://trampoline.turbowarp.org", "https://trampoline.turbowarp.xyz"];
-        if (presets.includes(saved)) {
+const presets = [
+    "https://trampoline.turbowarp.org",
+    "https://trampoline.turbowarp.xyz",
+    "https://reflect.cattymod.app"
+];        if (presets.includes(saved)) {
           trampolineServerSelect.value = saved;
           trampolineCustomUrl.value = "";
         } else {
@@ -3655,6 +3717,27 @@
 	  updateLucideLogo();
       }
 	  
+	  // Set the branding for each preset.
+      function setPresetCustomName(preset) {
+        const presetNames = {
+          potentiamod: "PotentiaMod",
+          gaiamod: "GaiaMod",
+          cattymod: "CattyMod",
+          turbowarp: "TurboWarp",
+          mistwarp: "MistWarp",
+          penguinmod: "PenguinMod",
+          arkide: "Ark IDE",
+          snailide: "Snail IDE",
+          dinosaurmod: "DinosaurMod",
+          electramod: "ElectraMod"
+        };
+        if (presetNames[preset]) {
+          localStorage.setItem(CUSTOM_NAME_KEY, presetNames[preset]);
+        } else {
+          localStorage.removeItem(CUSTOM_NAME_KEY);
+        }
+      }
+	  
 	   function clearPresetSettingsExceptProtectedKeys() {
         // Presets must never modify these user preferences.
         const protectedKeys = new Set(["potentiamod:closedNews", "potentiamod:preferences", "tw:addons"]);
@@ -3683,6 +3766,8 @@
           localStorage.setItem(STAGE_SIZE_KEY, "640x360");
 		  localStorage.setItem(STUDIO_VIEW_KEY, "51729513");
 		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "pot");
+		  localStorage.setItem(CUSTOM_NAME_KEY, "PotentiaMod");
+		  setPresetCustomName(preset);
           refreshSettingsAfterPreset();
           return;
         }
@@ -3692,6 +3777,8 @@
           localStorage.setItem(STAGE_SIZE_KEY, "480x360");
 		  localStorage.setItem(STUDIO_VIEW_KEY, "51500179");
 		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "cmp");
+		  localStorage.setItem(CUSTOM_NAME_KEY, "CattyMod");
+		  setPresetCustomName(preset);
           refreshSettingsAfterPreset();
           return;
         }
@@ -3701,6 +3788,8 @@
           localStorage.setItem(STAGE_SIZE_KEY, "480x360");
 		  localStorage.setItem(STUDIO_VIEW_KEY, "50866201");
 		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "mwp");
+		  localStorage.setItem(CUSTOM_NAME_KEY, "MistWarp");
+		  setPresetCustomName(preset);
           refreshSettingsAfterPreset();
           return;
         }
@@ -3711,34 +3800,45 @@
         //localStorage.setItem(MODS_SHOW_KEY, "true");
         //localStorage.setItem(ADVANCED_SHOW_KEY, "true");
         //localStorage.setItem(LOGO_VISIBLE_KEY, "false");
-        localStorage.setItem(
-  CUSTOM_PROJECT_KEY,
-  preset === "turbowarp" ? "1051157469" :
-  preset === "arkide" ? "1450805753" :
-  preset === "snailide" ? "1254393692" :
-  preset === "dinosaurmod" ? "1450805204" :
-  preset === "electramod" ? "1450806572" :
-  preset === "gaiamod" ? "1450816619" :
-  "1034321129"
-);
+        localStorage.setItem(CUSTOM_PROJECT_KEY, preset === "turbowarp" ? "1051157469" :  preset === "arkide" ? "1450805753" : preset === "snailide" ? "1254393692" : preset === "dinosaurmod" ? "1450805204" : preset === "electramod" ? "1450806572" : preset === "gaiamod" ? "1450816619" : "1034321129");
+        localStorage.setItem(CUSTOM_NAME_KEY, preset === "turbowarp" ? "TurboWarp" :  preset === "arkide" ? "Ark IDE" : preset === "snailide" ? "Snail IDE" : preset === "dinosaurmod" ? "DinosaurMod" : preset === "electramod" ? "ElectraMod" : preset === "gaiamod" ? "GaiaMod" : "PotentiaMod");
         localStorage.setItem(NAV_POSITION_KEY, "Left");
         localStorage.setItem(STAGE_SIZE_KEY, preset === "gaiamod" ? "640x360" : "480x360");
-		localStorage.setItem(
-  STUDIO_VIEW_KEY,
-  preset === "turbowarp" ? "27205657" : DEFAULT_STUDIO_VIEW
-);
+		localStorage.setItem(STUDIO_VIEW_KEY, preset === "turbowarp" ? "27205657" : DEFAULT_STUDIO_VIEW);
          const presetTheme = {
-          turbowarp: { accent: "red", fileType: "sb3"},
-          penguinmod: { accent: "cyan", fileType: "pmp"},
-          dinosaurmod: { accent: "lime", fileType: "dino"},
-          arkide: { accent: "serene", fileType: "arkide"},
-          snailide: { accent: "fuchsia", fileType: "snail"},
-          electramod: { accent: "corrupted", fileType: "electra"},
-          gaiamod: { accent: "gaia", fileType: "gaia"}
+          turbowarp: { 
+		  accent: "red", 
+		  fileType: "sb3"
+		  },
+          penguinmod: { 
+		  accent: "cyan", 
+		  fileType: "pmp"
+		  },
+          dinosaurmod: { 
+		  accent: "lime", 
+		  fileType: "dino"
+		  },
+          arkide: { 
+		  accent: "serene", 
+		  fileType: "arkide"
+		  },
+          snailide: { 
+		  accent: "fuchsia", 
+		  fileType: "snail"
+		  },
+          electramod: { 
+		  accent: "corrupted", 
+		  fileType: "electra"
+		  },
+          gaiamod: { 
+		  accent: "gaia", 
+		  fileType: "gaia"
+		  }
         }[preset];
         localStorage.setItem(THEME_KEY, JSON.stringify({ accent: presetTheme.accent }));
         localStorage.setItem(SAVE_FILE_TYPE_KEY, presetTheme.fileType);
         //localStorage.setItem(GO_ICON_KEY, presetTheme.flag);
+		setPresetCustomName(preset);
         refreshSettingsAfterPreset();
       }
 
@@ -4016,5 +4116,6 @@
       /* ------------------------- Lucide Icons ------------------------- */
       lucide.createIcons();
     </script>
+  
   </body>
 </html>

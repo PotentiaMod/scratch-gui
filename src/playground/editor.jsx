@@ -25,5 +25,14 @@ import {
     initializeCustomDefaultProject
 } from '../lib/customDefaultProject';
 
+const GoIconInterface = props => {
+    useEffect(() => {
 
-render(<Interface />);
+        initializeCustomDefaultProject();
+
+    }, []);
+
+    return <Interface {...props} />;
+};
+
+render(<GoIconInterface />);
