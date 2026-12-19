@@ -102,6 +102,7 @@ const SettingsMenu = ({
                                 className={styles.option}
                                 // eslint-disable-next-line react/jsx-no-bind
                                 onClick={() => {
+									window.onbeforeunload = null;
                                     window.location.href =
                                         '/settings';
                                     onRequestClose();

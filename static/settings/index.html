@@ -2392,6 +2392,7 @@
                     <button type="button" class="preset-btn" data-settings-preset="potentiamod">PotentiaMod</button>
                     <button type="button" class="preset-btn" data-settings-preset="gaiamod">GaiaMod</button>
                     <button type="button" class="preset-btn" data-settings-preset="cattymod">CattyMod</button>
+					<button type="button" class="preset-btn" data-settings-preset="thunderblocks">ThunderBlocks</button>
                     <button type="button" class="preset-btn" data-settings-preset="mistwarp">MistWarp</button>
                     <button type="button" class="preset-btn" data-settings-preset="turbowarp">TurboWarp</button>
                     <button type="button" class="preset-btn" data-settings-preset="penguinmod">PenguinMod</button>
@@ -3725,6 +3726,7 @@ const presets = [
           cattymod: "CattyMod",
           turbowarp: "TurboWarp",
           mistwarp: "MistWarp",
+          thunderblocks: "ThunderBlocks",
           penguinmod: "PenguinMod",
           arkide: "Ark IDE",
           snailide: "Snail IDE",
@@ -3789,6 +3791,16 @@ const presets = [
 		  localStorage.setItem(STUDIO_VIEW_KEY, "50866201");
 		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "mwp");
 		  localStorage.setItem(CUSTOM_NAME_KEY, "MistWarp");
+		  setPresetCustomName(preset);
+          refreshSettingsAfterPreset();
+          return;
+        }
+		if (preset === "thunderblocks") {
+          resetSettingsForPreset("thunderblocks");
+          localStorage.setItem(CUSTOM_PROJECT_KEY, "1051157469");
+          localStorage.setItem(STAGE_SIZE_KEY, "480x360");
+		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "tbp");
+		  localStorage.setItem(CUSTOM_NAME_KEY, "ThunderBlocks");
 		  setPresetCustomName(preset);
           refreshSettingsAfterPreset();
           return;
