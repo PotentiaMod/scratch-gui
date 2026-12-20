@@ -44,6 +44,7 @@ import TurboMode from '../../containers/turbo-mode.jsx';
 import MenuBarHOC from '../../containers/menu-bar-hoc.jsx';
 import SettingsMenu from './settings-menu.jsx';
 import openStagePiP from '../../lib/stage-pip.js';
+import '../../lib/shareButton';
 //import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
 
 import FramerateChanger from '../../containers/tw-framerate-changer.jsx';
