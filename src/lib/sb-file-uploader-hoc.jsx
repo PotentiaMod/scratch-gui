@@ -68,14 +68,13 @@ const SBFileUploaderHOC = function (WrappedComponent) {
         }
 
         useHtmlFilePicker () {
-            try {
-                return localStorage.getItem('potentiamod:htmlpicker') === 'true';
-            } catch (err) {
-                return false;
-            }
-        }
-
-        getSupportedExtensions () {
+    try {
+        if (window.self !== window.top) return true;
+        return localStorage.getItem('potentiamod:htmlpicker') === 'true';
+    } catch (err) {
+        return true;
+    }
+}        getSupportedExtensions () {
             const extensions = [
                 '.pot',
                 '.cmp',
