@@ -27,7 +27,7 @@ const ShareButton = ({
             />
         ) : (
             <FormattedMessage
-                defaultMessage="Upload to Scratch"
+                defaultMessage="Upload"
                 description="Label for project share button"
                 id="gui.menuBar.share"
             />

@@ -13,6 +13,7 @@ import Blocks from '../../containers/blocks.jsx';
 import CostumeTab from '../../containers/costume-tab.jsx';
 import TargetPane from '../../containers/target-pane.jsx';
 import SoundTab from '../../containers/sound-tab.jsx';
+import PseudocodeImporter from '../tw-pseudocode/pseudocode-importer.jsx';
 import StageWrapper from '../../containers/stage-wrapper.jsx';
 import Loader from '../loader/loader.jsx';
 import Box from '../box/box.jsx';
@@ -55,6 +56,7 @@ import codeIcon from '!../../lib/tw-recolor/build!./icon--code.svg';
 import costumesIcon from '!../../lib/tw-recolor/build!./icon--costumes.svg';
 import soundsIcon from '!../../lib/tw-recolor/build!./icon--sounds.svg';
 import {
+    Code,
     Blocks as BlocksIcon,
     PaintbrushVertical,
     Volume2
@@ -417,6 +419,18 @@ const GUIComponent = props => {
 											/>
                                         <span>Audio</span>
                                     </Tab>
+									<Tab className={tabClassNames.tab}>
+                                        <Code
+										size={20}
+										strokeWidth={2}
+										className={styles.tabIcon}
+											/>
+                                        <FormattedMessage
+                                            defaultMessage="Code"
+                                            description="Button to get to the code panel (pseudocode/Python/JavaScript)"
+                                            id="gui.gui.pseudocodeTab"
+                                        />
+                                    </Tab>
                                 </TabList>
                                 <TabPanel className={tabClassNames.tabPanel}>
                                     <Box className={styles.blocksWrapper}>
@@ -466,6 +480,9 @@ const GUIComponent = props => {
 									preferences={props.preferences}
 									/> : null}
 									
+                                </TabPanel>
+								<TabPanel className={tabClassNames.tabPanel}>
+                                    <PseudocodeImporter />
                                 </TabPanel>
                             </Tabs>
                             {backpackVisible ? (
