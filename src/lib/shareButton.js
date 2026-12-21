@@ -7,7 +7,7 @@
 const SHARE_OPTIONS = [
     {
         name: 'Scratch',
-        description: 'Reach the official Scratch community. Note: Only works with standard Scratch blocks—projects using CattyMod or TurboWarp extensions will not load.',
+        description: 'Reach the official Scratch community. Note: Only works with standard Scratch blocks—projects using PotentiaMod or TurboWarp extensions will not load.',
         icon: 'https://cattymod.app/assets/scratch.svg',
         url: 'https://scratch.mit.edu'
     },
@@ -371,11 +371,11 @@ const SHARE_OPTIONS = [
         button = null;
     }
 
-    function checkEditor() {
-        const isEditor =
+    function checkMenu() {
+		const isEditor =
             location.pathname === '/editor' ||
             location.pathname === '/editor/';
-
+		
         const communityEnabled =
             localStorage.getItem('potentiamod:communityEnabled') !== 'false';
 
@@ -388,13 +388,13 @@ const SHARE_OPTIONS = [
         if (button?.isConnected) return;
 
         const target = document.querySelector(
-            '.menu-bar_menu-bar-item_oLDa-:has(span.community-button_community-button_2Lo_g)'
+            '.menu-bar_menu-bar-item_264qQ-:has(span.community-button_community-button_20Q0O)'
         );
 
         if (!target) return;
 
         button = document.createElement('button');
-        button.textContent = 'Share';
+        button.textContent = 'Upload';
 
         Object.assign(button.style, {
             background: ORANGE,
@@ -425,7 +425,7 @@ const SHARE_OPTIONS = [
     }
 
     // Watch for editor changes
-    observer = new MutationObserver(checkEditor);
+    observer = new MutationObserver(checkMenu);
 
     observer.observe(document.documentElement, {
         childList: true,
@@ -438,20 +438,20 @@ const SHARE_OPTIONS = [
 
     history.pushState = function (...args) {
         const result = originalPushState.apply(this, args);
-        checkEditor();
+        checkMenu();
         return result;
     };
 
     history.replaceState = function (...args) {
         const result = originalReplaceState.apply(this, args);
-        checkEditor();
+        checkMenu();
         return result;
     };
 
-    window.addEventListener('popstate', checkEditor);
+    window.addEventListener('popstate', checkMenu);
 
     // Initial check
-    checkEditor();
+    checkMenu();
 
     // Cleanup function
     window.potentiaShareCleanup = () => {
@@ -463,7 +463,7 @@ const SHARE_OPTIONS = [
         history.pushState = originalPushState;
         history.replaceState = originalReplaceState;
 
-        window.removeEventListener('popstate', checkEditor);
+        window.removeEventListener('popstate', checkMenu);
 
         delete window.__potentiaShareInstalled;
         delete window.potentiaShareCleanup;

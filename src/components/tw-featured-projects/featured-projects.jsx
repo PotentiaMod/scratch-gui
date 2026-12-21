@@ -39,6 +39,12 @@ class FeaturedProjects extends React.Component {
     }
     render () {
         const opened = this.state.opened;
+		const communityEnabled = (
+            typeof localStorage !== 'undefined' &&
+            localStorage.getItem('potentiamod:communityEnabled') !== 'false'
+        );
+		
+		
         return (
             <div className={styles.container}>
                 <div
@@ -70,7 +76,15 @@ class FeaturedProjects extends React.Component {
                         </div>
                     )}
                 </div>
-                <div className={styles.footer}>
+                <div
+				className={styles.footer}
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        width: '100%'
+                    }}
+				>
                     <a
                         target="_blank"
                         rel="noopener noreferrer"
@@ -82,6 +96,15 @@ class FeaturedProjects extends React.Component {
                             id="tw.featuredProjectsStudio"
                         />
                     </a>
+					{communityEnabled && (
+                        <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://scratch.mit.edu/"
+                        >
+                            Open Scratch
+                        </a>
+                    )}
                 </div>
             </div>
         );

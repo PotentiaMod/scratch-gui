@@ -20,8 +20,8 @@ import {
     FilePlusCorner, Blocks, Plus, Upload, RefreshCcw,
 	Zap, ClockPlus, MessagesSquare, Package, FileInput, RotateCw,
     Bot, Download, ArchiveRestore, DatabasePlus, House, Cloud,
-	Settings, PackagePlus, Puzzle, AppWindow, Laptop,
-    Bookmark, SlidersHorizontal, Save, GitBranch, UserGroup,
+	Settings, PackagePlus, Puzzle, AppWindow, Houses, Laptop,
+    Bookmark, SlidersHorizontal, Save, GitBranch, Users,
 	FileCog, Bug, Database, Undo, Redo, Handshake
 } from 'lucide-react';
 
@@ -283,6 +283,15 @@ class MenuBar extends React.Component {
         }
 	  */
     }
+	
+	 // Hide Community only when explicitly disabled in PotentiaMod settings.
+    isCommunityButtonVisible () {
+    try {
+        return window.localStorage.getItem('potentiamod:communityEnabled') !== 'false';
+    } catch (e) {
+        return true;
+    }
+}
 
     
     // Show Picture in Picture by default unless explicitly disabled.
@@ -871,8 +880,25 @@ class MenuBar extends React.Component {
                                                     id="tw.menuBar.package"
                                                 />
                                             </MenuItem>
+
+{!isEmbeddedEditor && this.isCommunityButtonVisible() && (
+                                                <MenuItem
+                                                    isRtl={this.props.isRtl}
+                                                    onClick={() => {
+                                                        window.open(
+                                                            'https://scratch.mit.edu/',
+                                                            '_blank',
+                                                            'noopener,noreferrer'
+                                                        );
+                                                    }}
+                                                >
+                                                    <Users size={20} />
+                                                    Open Scratch
+                                                </MenuItem>
+                                            )}
                                         </MenuSection>
                                     )}
+
                                     <MenuSection>
                                         <MenuItem onClick={this.handleClickRestorePoints}>
 										<RefreshCcw size={20} />
@@ -1142,9 +1168,11 @@ class MenuBar extends React.Component {
                         />
                     ) : null)}
                     {this.props.canShare ? (
-                        (this.props.isShowingProject || this.props.isUpdating) && (
-                            <div className={classNames(styles.menuBarItem)}>
-                                <ProjectWatcher onDoneUpdating={this.props.onSeeCommunity}>
+                            (this.props.isShowingProject || this.props.isUpdating) && (
+                                <ProjectWatcher
+                                    onDoneUpdating={this.props.onSeeCommunity}
+                                    isShared={this.props.isShared}
+                                >
                                     {
                                         waitForUpdate => (
                                             <ShareButton
@@ -1159,9 +1187,8 @@ class MenuBar extends React.Component {
                                         )
                                     }
                                 </ProjectWatcher>
-                            </div>
-                        )
-                    ) : this.props.showComingSoon ? (
+                            )
+                        ) : this.props.showComingSoon ? (
                         <div className={classNames(styles.menuBarItem)}>
                             <MenuBarItemTooltip id="share-button">
                                 <ShareButton className={styles.menuBarButton} />

@@ -2189,7 +2189,7 @@
               </div>
             </div>-->
 			
-            <!--<div class="section">
+            <div class="section">
               <div class="section-title">Community</div>
               <div class="card">
                 <div class="setting-row">
@@ -2203,7 +2203,7 @@
                   </label>
                 </div>
               </div>
-            </div>-->
+            </div>
 			
             <div class="section">
               <div class="section-title">Scratch</div>
@@ -2520,7 +2520,7 @@
       // Keep the original storage key for backwards compatibility.
       //const MODS_SHOW_KEY = "potentiamod:addonsShow";
       //const ADVANCED_SHOW_KEY = "potentiamod:advancedShow";
-      //const COMMUNITY_ENABLED_KEY = "potentiamod:communityEnabled";
+      const COMMUNITY_ENABLED_KEY = "potentiamod:communityEnabled";
       const NAV_POSITION_KEY = "potentiamod:navPos";
       const SAVE_FILE_TYPE_KEY = "potentiamod:saveFileType";
 	  const STAGE_SIZE_KEY = "potentiamod:stageSize";
@@ -2920,28 +2920,6 @@
           setGptEnabled(gptEnabledToggle.checked);
         });
       }*/
-      /* ------------------------- Community ------------------------- 
-      const communityEnabledToggle = document.getElementById("community-enabled-toggle");
-
-      function getCommunityEnabled() {
-        return localStorage.getItem(COMMUNITY_ENABLED_KEY) !== "false";
-      }
-
-      function loadCommunityEnabled() {
-        if (!communityEnabledToggle) return;
-        communityEnabledToggle.checked = getCommunityEnabled();
-        applySettingsAccent();
-      }
-
-      function setCommunityEnabled(enabled) {
-        localStorage.setItem(COMMUNITY_ENABLED_KEY, enabled ? "true" : "false");
-        loadCommunityEnabled();
-      }
-      if (communityEnabledToggle) {
-        communityEnabledToggle.addEventListener("change", () => {
-          setCommunityEnabled(communityEnabledToggle.checked);
-        });
-      }*/
       /* ------------------------- Scratch Elements ------------------------- */
       const scratchElementsToggle = document.getElementById("scratch-elements-toggle");
       const SCRATCH_REMOVE_KEY = "potentiamod:removeScratch";
@@ -2970,6 +2948,28 @@
       if (scratchElementsToggle) {
         scratchElementsToggle.addEventListener("change", () => {
           setScratchElementsEnabled(scratchElementsToggle.checked);
+        });
+      }
+    /* ------------------------- Community ------------------------- */
+      const communityEnabledToggle = document.getElementById("community-enabled-toggle");
+
+      function getCommunityEnabled() {
+        return localStorage.getItem(COMMUNITY_ENABLED_KEY) !== "false";
+      }
+
+      function loadCommunityEnabled() {
+        if (!communityEnabledToggle) return;
+        communityEnabledToggle.checked = getCommunityEnabled();
+        applySettingsAccent();
+      }
+
+      function setCommunityEnabled(enabled) {
+        localStorage.setItem(COMMUNITY_ENABLED_KEY, enabled ? "true" : "false");
+        loadCommunityEnabled();
+      }
+      if (communityEnabledToggle) {
+        communityEnabledToggle.addEventListener("change", () => {
+          setCommunityEnabled(communityEnabledToggle.checked);
         });
       }
 	  /* ------------------------- Stage Size (PLAYER) ------------------------- */
@@ -3701,7 +3701,7 @@ const presets = [
       //loadGoIcon();
       //loadMobileTouchControls();
       //loadGptEnabled();
-      //loadCommunityEnabled();
+      loadCommunityEnabled();
       //loadLogoVisible();
       //loadPipEnabled();
       loadPreferredProjectFileType();
@@ -3956,9 +3956,9 @@ const presets = [
         /*if (event.key === PIP_ENABLED_KEY || event.key === null) {
           loadPipEnabled();
         }*/
-        /*if (event.key === COMMUNITY_ENABLED_KEY || event.key === null) {
+        if (event.key === COMMUNITY_ENABLED_KEY || event.key === null) {
           loadCommunityEnabled();
-        }*/
+        }
         /*if (event.key === MODS_SHOW_KEY || event.key === ADVANCED_SHOW_KEY || event.key === null) {
           loadMenuOptionVisibility();
         }*/
@@ -4110,7 +4110,7 @@ const presets = [
       //loadGoIcon();
       //loadMobileTouchControls();
       //loadGptEnabled();
-      //loadCommunityEnabled();
+      loadCommunityEnabled();
       //loadLogoVisible();
       //loadPipEnabled();
       loadPreferredProjectFileType();
