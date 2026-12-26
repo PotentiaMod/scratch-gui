@@ -30,7 +30,7 @@ const getStoredStageSize = () => {
 };
 
 const defaultStageSize = getStoredStageSize() || {
-    width: 640,
+    width: 480,
     height: 360
 };
 

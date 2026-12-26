@@ -1,6 +1,6 @@
-const STORAGE_KEY = 'nb:extension-packs';
-const EXTENSIONS_STORAGE_KEY = 'nb:individual-extensions';
-const PACK_CACHE_STORAGE_KEY = 'nb:extension-pack-cache';
+const STORAGE_KEY = 'potentiamod:extension-packs';
+const EXTENSIONS_STORAGE_KEY = 'potentiamod:individual-extensions';
+const PACK_CACHE_STORAGE_KEY = 'potentiamod:extension-pack-cache';
 
 const isHTTPURL = value => {
     try {

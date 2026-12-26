@@ -2524,7 +2524,7 @@
       const NAV_POSITION_KEY = "potentiamod:navPos";
       const SAVE_FILE_TYPE_KEY = "potentiamod:saveFileType";
 	  const STAGE_SIZE_KEY = "potentiamod:stageSize";
-      const DEFAULT_STAGE_SIZE = "640x360";
+      const DEFAULT_STAGE_SIZE = "480x360";
        const STUDIO_VIEW_KEY = "potentiamod:studioview";
       const DEFAULT_STUDIO_VIEW = "51729513";
 	   /* ------------------------- Custom Name ------------------------- */
@@ -3742,7 +3742,7 @@ const presets = [
 	  
 	   function clearPresetSettingsExceptProtectedKeys() {
         // Presets must never modify these user preferences.
-        const protectedKeys = new Set(["potentiamod:closedNews", "potentiamod:preferences", "tw:addons"]);
+        const protectedKeys = new Set(["potentiamod:closedNews", "potentiamod:preferences", "tw:addons", "tw:library-favorites:extensionLibrary", "potentiamod:extension-packs", "potentiamod:individual-extensions", "potentiamod:extension-pack-cache"]);
         Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
           .filter(key => key && !protectedKeys.has(key))
           .forEach(key => localStorage.removeItem(key));
@@ -3765,7 +3765,7 @@ const presets = [
         if (preset === "potentiamod") {
           resetSettingsForPreset("indigo");
 		  localStorage.setItem(CUSTOM_PROJECT_KEY, "1390757299");
-          localStorage.setItem(STAGE_SIZE_KEY, "640x360");
+          localStorage.setItem(STAGE_SIZE_KEY, "480x360");
 		  localStorage.setItem(STUDIO_VIEW_KEY, "51729513");
 		  localStorage.setItem(SAVE_FILE_TYPE_KEY, "pot");
 		  localStorage.setItem(CUSTOM_NAME_KEY, "PotentiaMod");
