@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" value="notranslate"><meta name="description" content="PotentiaMod is a Scratch mod with a compiler to run projects faster, dark mode for your eyes, a bunch of addons to improve the editor, and more."/><title>PotentiaMod - Scratch, Supercharged</title><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><style>.splash-screen {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      .splash-screen[hidden] {
+        display: none;
+      }
+      .splash-screen[data-theme="dark"] {
+        background-color: #333;
+        color: white;
+      }
+      .splash-screen > * {
+        max-width: 80%;
+      }
+      .splash-spinner:after {
+        content: " ";
+        display: block;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 6px solid;
+        border-color: currentColor transparent currentColor transparent;
+        animation: splash-spinner 1.2s linear infinite;
+      }
+      @keyframes splash-spinner {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .splash-error-title {
+        font-weight: bold;
+      }
+      .splash-error-title a {
+        color: inherit;
+      }
+      .splash-errors {
+        font-family: monospace;
+      }
+      .splash-error-list {
+        white-space: pre-wrap;
+      }
+      .splash-reset {
+        color: inherit;
+        background: none;
+        padding: 0;
+        margin: 0;
+        border: none;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .splash-reset:disabled {
+        opacity: 0.8;
+      }</style></head><body><noscript><div class="splash-screen"><div><h1>PotentiaMod requires JavaScript</h1><p>Consider using <a href="https://desktop.turbowarp.org/">TurboWarp Desktop</a> if you are afraid of remote JavaScript.</p></div></div></noscript><div class="splash-screen spash-waiting-for-js" hidden><div class="splash-spinner"></div><div class="splash-error-title" hidden>Something went wrong. <a href="https://cattymod.app/explore/" target="_blank" rel="noreferrer">Please report</a> with the information below.</div><div class="splash-errors" hidden></div><button class="splash-reset" hidden>Click here to reset caches (can fix some errors)</button></div><script>(function () {
+        'use strict';
+
+        var theme = '';
+        var accent = '#4800CC';
+
+        try {
+          var themeSetting = localStorage.getItem('tw:theme');
+        } catch (e) {
+          // ignore
+        }
+        if (themeSetting === 'light') {
+          theme = 'light';
+        } else if (themeSetting === 'dark') {
+          theme = 'dark';
+        } else if (themeSetting) {
+          try {
+            var parsed = JSON.parse(themeSetting);
+            if (parsed.accent === 'purple') {
+              accent = '#855cd6';
+            } else if (parsed.accent === 'blue') {
+              accent = '#4c97ff';
+			} else if (parsed.accent === 'red') {
+              accent = '#ff4c4c';
+			} else if (parsed.accent === 'magenta') {
+              accent = '#FF269A';
+            } else if (parsed.accent === 'pink') {
+              accent = 'hsla(330, 80%, 70%, 1)';
+            } else if (parsed.accent === 'orange') {
+              accent = '#ff5726';
+            } else if (parsed.accent === 'yellow') {
+              accent = '#ffcc00';
+			} else if (parsed.accent === 'green') {
+              accent = '#4caf50';
+			} else if (parsed.accent === 'green') {
+              accent = '#4caf50';
+			} else if (parsed.accent === 'thunderblue') {
+              accent = '#192A80';
+			} else if (parsed.accent === 'mistwarp') {
+              accent = '#b660be';
+			} else if (parsed.accent === 'cyan') {
+              accent = '#00c4ff';
+			} else if (parsed.accent === 'lime') {
+              accent = '#80f51b';
+			} else if (parsed.accent === 'fuchsia') {
+              accent = '#d415ff';
+			} else if (parsed.accent === 'serene') {
+              accent = '#5a00ff';
+			} else if (parsed.accent === 'corrupted') {
+              accent = '#625e97';
+			} else if (parsed.accent === 'gaia') {
+              accent = '#2d2dd3';
+			} else if (parsed.accent === 'rotur') {
+              accent = 'oklab(0.42 -0.01 -0.08)';
+			} else if (parsed.accent === 'astraeditor') {
+              accent = '#0099ff';
+			} else if (parsed.accent === 'ztengine') {
+              accent = '#00BAAD';
+			} else if (parsed.accent === 'miku') {
+              accent = '#39c5bb';
+			} else if (parsed.accent === 'ty') {
+              accent = '#66ccff';
+			} else if (parsed.accent === 'cyexp') {
+              accent = '#ff9b86';
+			} else if (parsed.accent === 'oubi') {
+              accent = '#3C7699';
+			} else if (parsed.accent === 'omnimax') {
+              accent = '#4aa8ff';
+		   //Gradient Colors
+		   } else if (parsed.accent === 'rainbow') {
+              accent = '#ff4c4c';
+		   } else if (parsed.accent === 'cottoncandy') {
+              accent = '#FF80C4';
+		   } else if (parsed.accent === 'hfse') {
+              accent = '#FF0EB0';
+		   } else if (parsed.accent === 'nitro') {
+              accent = '#ff9000';
+		   } else if (parsed.accent === 'ace') {
+              accent = 'oklab(0.42 0.16 -0.10)';
+		   } else if (parsed.accent === 'aurora') {
+              accent = 'oklab(0.70 -0.10 0.08)';
+		   } else if (parsed.accent === 'bi') {
+              accent = 'oklab(0.55 0.12 -0.07)';
+		   } else if (parsed.accent === 'cherry') {
+              accent = 'oklab(0.70 0.18 0.08)';
+		   } else if (parsed.accent === 'coral') {
+              accent = 'oklab(0.72 0.14 0.10)';
+		   } else if (parsed.accent === 'cosmic') {
+              accent = 'oklab(0.68 0.15 -0.08)';
+		   } else if (parsed.accent === 'fire') {
+              accent = 'oklab(0.68 0.18 0.12)';
+		   } else if (parsed.accent === 'forest') {
+              accent = 'oklab(0.65 -0.12 0.12)';
+		   } else if (parsed.accent === 'gay') {
+              accent = '#078e70';
+		   } else if (parsed.accent === 'honey') {
+              accent = '#e6a817';
+		   } else if (parsed.accent === 'lavender') {
+              accent = 'oklab(0.75 0.08 -0.12)';
+		   } else if (parsed.accent === 'lesbian') {
+              accent = 'oklab(0.65 0.15 -0.04)';
+		   } else if (parsed.accent === 'matrix') {
+              accent = '#00a832';
+		   } else if (parsed.accent === 'mint') {
+              accent = 'oklab(0.78 -0.12 0.08)';
+		   } else if (parsed.accent === 'nebula') {
+              accent = 'oklab(0.55 0.08 -0.12)';
+		   } else if (parsed.accent === 'nonbinary') {
+              accent = 'oklab(0.59 0.11 -0.15)';
+		   } else if (parsed.accent === 'ocean') {
+              accent = 'oklab(0.65 -0.08 -0.12)';
+		   } else if (parsed.accent === 'pan') {
+              accent = 'oklab(0.66 0.25 -0.00)';
+		   } else if (parsed.accent === 'sky') {
+              accent = 'oklab(0.80 -0.04 -0.08)';
+		   } else if (parsed.accent === 'sunset') {
+              accent = 'oklab(0.75 0.12 0.08)';
+		   } else if (parsed.accent === 'trans') {
+              accent = 'oklab(0.85 0.08 0.02)';
+		   } else if (parsed.accent === 'vaporwave') {
+              accent = '#ff71ce';
+			 
+            }
+            if (parsed.gui === 'dark' || parsed.gui === 'light') {
+              theme = parsed.gui;
+            }
+          } catch (e) {
+            // ignore
+          }
+        }
+
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        var splash = document.querySelector('.spash-waiting-for-js');
+        splash.setAttribute('data-theme', theme);
+        if (theme !== 'dark') {
+          
+            splash.style.color = accent;
+          
+        }
+        splash.hidden = false;
+
+        var splashErrorTitle = document.querySelector('.splash-error-title');
+        var splashError = document.querySelector('.splash-errors');
+        var splashReset = document.querySelector('.splash-reset');
+
+        var totalErrors = 0;
+        window.onerror = function (event, source, line, col, err) {
+          if (++totalErrors > 5) return; // dont bother logging more
+          splashErrorTitle.hidden = splashError.hidden = splashReset.hidden = false;
+          var el = document.createElement('div');
+          el.textContent = 'Error (splash) in ' + source + ' (' + line + ':' + col + '): ' + err;
+          splashError.appendChild(el);
+        };
+
+        splashReset.onclick = function () {
+          splashReset.disabled = true;
+          function hardRefresh() {
+            var search = location.search.replace(/[?&]nocache=[\d.]+(?=$|&)/, '');
+            // This is a functional cookie used so that we respond with Clear-Site-Data just once. No tracking.
+            // Can't use nocache parameter to trigger this because people might accidentally bookmark that, and
+            // then we would be clearing their cache on every visit.
+            document.cookie = 'tw_clear_cache_once=1; max-age=60; path=/; samesite=strict; secure';
+            location.replace(location.pathname + search + (search ? '&' : '?') + 'nocache=' + Math.floor(Math.random() * 10000000));
+          }
+          if ('serviceWorker' in navigator) {
+            setTimeout(hardRefresh, 5000);
+            navigator.serviceWorker.getRegistration("")
+              .then(function(registration) {
+                if (registration) {
+                  return registration.unregister();
+                }
+              })
+              .then(hardRefresh)
+              .catch(hardRefresh);
+          } else {
+            hardRefresh();
+          }
+        };
+
+        window.SplashEnd = () => {
+          splash.hidden = true;
+          window.onerror = null;
+        };
+      })();</script><div id="app"></div><script src="js/pentapod/vendors~addon-settings~credits~editor~embed~fullscreen~player.892e5aa6613e0d23a9ee.js"></script><script src="js/pentapod/vendors~credits~editor~embed~fullscreen~player.186c59cf7ce7f5d3ea07.js"></script><script src="js/pentapod/vendors~editor~embed~fullscreen~player.da2e3ccc4bfd1d731633.js"></script><script src="js/pentapod/addon-settings~credits~editor~embed~fullscreen~player.9c917ef9bc6ffc98d150.js"></script><script src="js/pentapod/fullscreen.c5635d40eb7070e4664c.js"></script></body></html>
