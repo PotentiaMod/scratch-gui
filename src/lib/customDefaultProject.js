@@ -6,6 +6,9 @@ const DECEMBER_DEFAULT_PROJECT_ID = '1446255290';
 const OCTOBER_DEFAULT_PROJECT_ID = '1446253779';
 const APRIL_FIRST_DEFAULT_PROJECT_ID = '1446252655';
 const EASTER_DEFAULT_PROJECT_ID = '1453039998';
+const NEW_YEARS_DAY_DEFAULT_PROJECT_ID = '1454338917';
+const POKEMON_DAY_DEFAULT_PROJECT_ID = '1454339325';
+
 
 const SCRATCH_PROJECTS_API =
     'https://projects.scratch.mit.edu/';
@@ -333,6 +336,16 @@ export const getSeasonalDefaultProject = () => {
     // Easter weekend (Good Friday through Easter Monday).
     if (isEasterWeekend(now)) {
         return EASTER_DEFAULT_PROJECT_ID;
+    }
+	
+	 // New Years Day (January 1).
+    if (month === 0 && day === 1) {
+        return NEW_YEARS_DAY_DEFAULT_PROJECT_ID;
+    }
+	
+	 // Pokémon Day (February 27).
+    if (month === 1 && day === 27) {
+        return POKEMON_DAY_DEFAULT_PROJECT_ID;
     }
 
     return null;

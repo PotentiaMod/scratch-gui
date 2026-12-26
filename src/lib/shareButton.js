@@ -1,17 +1,11 @@
 (() => {
     // Prevent duplicate installations
-    if (window.__potentiaShareInstalled) return;
-    window.__potentiaShareInstalled = true;
+    if (window.__cattyShareInstalled) return;
+    window.__cattyShareInstalled = true;
 
 
 const SHARE_OPTIONS = [
     {
-        name: 'Scratch',
-        description: 'Reach the official Scratch community. Note: Only works with standard Scratch blocks—projects using PotentiaMod or TurboWarp extensions will not load.',
-        icon: 'https://cattymod.app/assets/scratch.svg',
-        url: 'https://scratch.mit.edu'
-    },
-	{
         name: 'PenguinMod',
         description: 'Publish to PenguinMod with a better support. Note: Only supports Scratch, PenguinMod and TurboWarp extensions.',
         icon: 'https://cattymod.app/assets/penguinmod.svg',
@@ -21,7 +15,13 @@ const SHARE_OPTIONS = [
         name: 'CattyMod',
         description: 'Publish directly to the CattyMod community with full support for all CattyMod extensions, custom stage sizes, and advanced features.',
         icon: 'https://cattymod.app/assets/cattymod.svg',
-        url: 'https://cattymod.app/explore'
+        url: 'https://cattymod.app/explore/upload'
+    },
+    {
+        name: 'Scratch',
+        description: 'Reach the official Scratch community. Note: Only works with standard Scratch blocks—projects using CattyMod or TurboWarp extensions will not load.',
+        icon: 'https://cattymod.app/assets/scratch.svg',
+        url: 'https://scratch.mit.edu'
     },
     {
         name: 'TurboWarp',
@@ -32,8 +32,6 @@ const SHARE_OPTIONS = [
 ];
 
     const INDIGO = '#4800cc';
-    const BLUE = '#4C97FF';
-    const CYAN = '#00c3ff';
     const ORANGE = '#FF8C1A';
 
     let button;
@@ -48,17 +46,17 @@ const SHARE_OPTIONS = [
     const style = document.createElement('style');
 
     style.textContent = `
-        @keyframes potentiaOverlayIn {
+        @keyframes cattyOverlayIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
 
-        @keyframes potentiaOverlayOut {
+        @keyframes cattyOverlayOut {
             from { opacity: 1; }
             to { opacity: 0; }
         }
 
-        @keyframes potentiaModalIn {
+        @keyframes cattyModalIn {
             from {
                 opacity: 0;
                 transform: translateY(18px) scale(.96);
@@ -69,7 +67,7 @@ const SHARE_OPTIONS = [
             }
         }
 
-        @keyframes potentiaModalOut {
+        @keyframes cattyModalOut {
             from {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -80,7 +78,7 @@ const SHARE_OPTIONS = [
             }
         }
 
-        @keyframes potentiaCardIn {
+        @keyframes cattyCardIn {
             from {
                 opacity: 0;
                 transform: translateY(12px);
@@ -91,7 +89,7 @@ const SHARE_OPTIONS = [
             }
         }
 
-        .potentia-share-card {
+        .catty-share-card {
             display: flex;
             align-items: center;
             gap: 14px;
@@ -111,41 +109,41 @@ const SHARE_OPTIONS = [
             box-sizing: border-box;
         }
 
-        .potentia-share-card:hover {
+        .catty-share-card:hover {
             transform: translateY(-3px);
             border-color: ${INDIGO};
             box-shadow: 0 4px 12px rgba(0,0,0,.08);
         }
 
-        .potentia-share-card:active {
+        .catty-share-card:active {
             transform: scale(.98);
         }
 
-        .potentia-share-card.selected {
+        .catty-share-card.selected {
             border-color: ${INDIGO};
             background: #edf5ff;
             box-shadow: 0 0 0 2px rgba(76,151,255,.12);
         }
 
-        .potentia-share-card img {
+        .catty-share-card img {
             width: 42px;
             height: 42px;
             object-fit: contain;
             flex-shrink: 0;
         }
 
-        .potentia-share-card strong {
+        .catty-share-card strong {
             display: block;
             margin-bottom: 4px;
         }
 
-        .potentia-share-card small {
+        .catty-share-card small {
             display: block;
             color: #666;
             line-height: 1.4;
         }
 
-        .potentia-share-action {
+        .catty-share-action {
             border: 0;
             border-radius: 8px;
             padding: 10px 20px;
@@ -154,23 +152,23 @@ const SHARE_OPTIONS = [
             transition: transform .18s ease, filter .18s ease;
         }
 
-        .potentia-share-action:not(:disabled):hover {
+        .catty-share-action:not(:disabled):hover {
             transform: translateY(-2px);
             filter: brightness(1.08);
         }
 
-        .potentia-share-action:not(:disabled):active {
+        .catty-share-action:not(:disabled):active {
             transform: scale(.96);
         }
 
-        .potentia-share-action:disabled {
+        .catty-share-action:disabled {
             opacity: .45;
             cursor: not-allowed;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .potentia-share-card,
-            .potentia-share-action {
+            .catty-share-card,
+            .catty-share-action {
                 transition: none !important;
                 animation: none !important;
             }
@@ -194,11 +192,11 @@ const SHARE_OPTIONS = [
         }
 
         currentOverlay.style.animation =
-            'potentiaOverlayOut .18s ease both';
+            'cattyOverlayOut .18s ease both';
 
         if (modal) {
             modal.style.animation =
-                'potentiaModalOut .18s ease both';
+                'cattyModalOut .18s ease both';
         }
 
         setTimeout(() => {
@@ -226,7 +224,7 @@ const SHARE_OPTIONS = [
 
         if (!reducedMotion.matches) {
             overlay.style.animation =
-                'potentiaOverlayIn .2s ease both';
+                'cattyOverlayIn .2s ease both';
         }
 
         const modal = document.createElement('div');
@@ -245,7 +243,7 @@ const SHARE_OPTIONS = [
 
         if (!reducedMotion.matches) {
             modal.style.animation =
-                'potentiaModalIn .28s cubic-bezier(.2,.8,.2,1) both';
+                'cattyModalIn .28s cubic-bezier(.2,.8,.2,1) both';
         }
 
         const header = document.createElement('div');
@@ -278,7 +276,7 @@ const SHARE_OPTIONS = [
         cards.style.cssText = 'display:grid;gap:10px;';
 
         const ok = document.createElement('button');
-        ok.className = 'potentia-share-action';
+        ok.className = 'catty-share-action';
         ok.textContent = 'OK';
         ok.disabled = true;
         ok.style.cssText = `background:${INDIGO};color:white;`;
@@ -286,11 +284,11 @@ const SHARE_OPTIONS = [
         SHARE_OPTIONS.forEach((option, index) => {
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'potentia-share-card';
+            card.className = 'catty-share-card';
 
             if (!reducedMotion.matches) {
                 card.style.animation =
-                    `potentiaCardIn .3s ease ${index * 0.08}s both`;
+                    `cattyCardIn .3s ease ${index * 0.08}s both`;
             }
 
             const img = document.createElement('img');
@@ -311,7 +309,7 @@ const SHARE_OPTIONS = [
             card.onclick = () => {
                 selected = selected === option ? null : option;
 
-                cards.querySelectorAll('.potentia-share-card')
+                cards.querySelectorAll('.catty-share-card')
                     .forEach(item => {
                         item.classList.toggle(
                             'selected',
@@ -331,7 +329,7 @@ const SHARE_OPTIONS = [
             'display:flex;justify-content:flex-end;gap:10px;margin-top:22px;';
 
         const cancel = document.createElement('button');
-        cancel.className = 'potentia-share-action';
+        cancel.className = 'catty-share-action';
         cancel.textContent = 'Cancel';
         cancel.style.cssText =
             'background:#eee;color:#333;';
@@ -371,13 +369,12 @@ const SHARE_OPTIONS = [
         button = null;
     }
 
-    function checkMenu() {
-		const isEditor =
-            location.pathname === '/editor' ||
-            location.pathname === '/editor/';
-		
+    function checkEditor() {
+        const isEditor =
+            location.pathname === '/editor.html';
+
         const communityEnabled =
-            localStorage.getItem('potentiamod:communityEnabled') !== 'false';
+            localStorage.getItem('potentiamod:communityEnabled') !== 'false'
 
         if (!isEditor || !communityEnabled) {
             removeButton();
@@ -425,7 +422,7 @@ const SHARE_OPTIONS = [
     }
 
     // Watch for editor changes
-    observer = new MutationObserver(checkMenu);
+    observer = new MutationObserver(checkEditor);
 
     observer.observe(document.documentElement, {
         childList: true,
@@ -438,23 +435,23 @@ const SHARE_OPTIONS = [
 
     history.pushState = function (...args) {
         const result = originalPushState.apply(this, args);
-        checkMenu();
+        checkEditor();
         return result;
     };
 
     history.replaceState = function (...args) {
         const result = originalReplaceState.apply(this, args);
-        checkMenu();
+        checkEditor();
         return result;
     };
 
-    window.addEventListener('popstate', checkMenu);
+    window.addEventListener('popstate', checkEditor);
 
     // Initial check
-    checkMenu();
+    checkEditor();
 
     // Cleanup function
-    window.potentiaShareCleanup = () => {
+    window.cattyShareCleanup = () => {
         observer.disconnect();
         removeButton();
         closeModal();
@@ -463,9 +460,9 @@ const SHARE_OPTIONS = [
         history.pushState = originalPushState;
         history.replaceState = originalReplaceState;
 
-        window.removeEventListener('popstate', checkMenu);
+        window.removeEventListener('popstate', checkEditor);
 
-        delete window.__potentiaShareInstalled;
-        delete window.potentiaShareCleanup;
+        delete window.__cattyShareInstalled;
+        delete window.cattyShareCleanup;
     };
 })();

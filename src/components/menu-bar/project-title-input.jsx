@@ -15,7 +15,7 @@ const messages = defineMessages({
     projectTitlePlaceholder: {
         id: 'gui.gui.projectTitlePlaceholder',
         description: 'Placeholder for project title when blank',
-        defaultMessage: 'Project title here'
+        defaultMessage: 'Project name here...'
     }
 });
 
@@ -27,7 +27,7 @@ const ProjectTitleInput = ({
 }) => (
     <BufferedInput
         className={classNames(styles.titleField, className)}
-        maxLength="100"
+        maxLength="500"
         placeholder={intl.formatMessage(messages.projectTitlePlaceholder)}
         tabIndex="0"
         type="text"

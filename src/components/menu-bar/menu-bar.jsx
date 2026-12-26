@@ -1229,6 +1229,7 @@ class MenuBar extends React.Component {
                             />
                         ) : []))}
                     </div>
+                    {/* Share Button! */}
                     {/* tw: add a feedback button */}
                     {this.props.homeVisible && <div className={styles.menuBarItem}>
                         <a
