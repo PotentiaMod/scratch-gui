@@ -1441,7 +1441,7 @@ const menuItems = [
         incompatibleWithScratch: true
     },
 	{
-        name: 'PotentiaMod Extra Blocks',
+        name: 'PotentiaMod Blocks',
         extensionId: 'potentia',
         iconURL: require('../extensions/potentiamod/pot.svg'),
 		insetIconURL: require('../extensions/icons/potentiamod.svg'),
@@ -1717,6 +1717,15 @@ This was copied from PenguinMod.
 */
 if (IsLocal || IsLiveTests) {
 const livetests = [
+	{
+        name: 'Test Gallery',
+        extensionId: 'custom_library',
+        iconURL: require('../extensions/potentiamod/placeholder.png'),
+        tags: ['potentia', 'preload', 'dev'],
+        description: 'A test custom extension from an older version of Bilup. Disabled for a reason.',
+        featured: true,
+        disabled: true
+    },
 	{
         name: 'Test Extension',
         extensionId: 'test',

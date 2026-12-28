@@ -24,6 +24,7 @@ const MODAL_WALLPAPER = 'wallpaperModal';
 const MODAL_CUSTOM_FONTS = 'customFontsModal';
 const SWAP_ID = 'extensionSwapId';
 const MODAL_EXTENSION_MANAGER = 'extensionManagerModal';
+const MODAL_SHARE = 'shareModal';
 const MODAL_CUSTOM_ACCENT = 'customAccentModal';
 const MODAL_CUSTOM_THEME = 'customtheme';
 const MODAL_README = 'readme';
@@ -56,6 +57,7 @@ const initialState = {
     [MODAL_CUSTOM_FONTS]: false,
 	[SWAP_ID]: null,
     [MODAL_EXTENSION_MANAGER]: false,
+    [MODAL_SHARE]: false,
     [MODAL_CUSTOM_ACCENT]: false,
     [MODAL_CUSTOM_THEME]: false,
 	[MODAL_README]: false,
@@ -192,6 +194,9 @@ const openCustomFontsModal = function () {
 const openExtensionManagerModal = function () {
     return openModal(MODAL_EXTENSION_MANAGER);
 };
+const openShareModal = function () {
+    return openModal(MODAL_SHARE);
+};
 const openCustomAccentModal = function () {
     return openModal(MODAL_CUSTOM_ACCENT);
 };
@@ -267,6 +272,9 @@ const closeExtensionImportMethodModal = function () {
 const closeExtensionManagerModal = function () {
     return closeModal(MODAL_EXTENSION_MANAGER);
 };
+const closeShareModal = function () {
+    return closeModal(MODAL_SHARE);
+};
 const closeCustomGalleryModal = function () {
     return closeModal(MODAL_CUSTOM_GALLERY);
 };
@@ -317,6 +325,7 @@ export {
 	openCCWExtensionModal,
     openExtensionImportMethodModal,
     openExtensionManagerModal,
+    openShareModal,
 	openCustomGalleryModal,
 	openExtensionPackModal,
 	openWallpaperModal,
@@ -352,6 +361,7 @@ export {
     closeWallpaperModal,
     closeCustomFontsModal,
     closeExtensionManagerModal,
+    closeShareModal,
     closeCustomAccentModal,
     closeRestorePointModal,
     closeFontsModal,

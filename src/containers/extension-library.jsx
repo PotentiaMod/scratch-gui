@@ -61,11 +61,6 @@ const SidebarStatusDot = ({color, isLoading, className}) => (
     />
 );
 
-const updateGallery = newGallery => {
-    cachedGallery = newGallery;
-    galleryUpdateListeners.forEach(listener => listener(newGallery));
-};
-
 let galleryUpdateListeners = [];
 
 const addGalleryUpdateListener = listener => {
@@ -76,6 +71,11 @@ const addGalleryUpdateListener = listener => {
             galleryUpdateListeners.splice(index, 1);
         }
     };
+};
+
+const updateGallery = newGallery => {
+    cachedGallery = newGallery;
+    galleryUpdateListeners.forEach(listener => listener(newGallery));
 };
 
 const gallerySources = [
@@ -513,7 +513,14 @@ class ExtensionLibrary extends React.PureComponent {
         if (extensionId === 'custom_extension'){
             this.props.onOpenCustomExtensionModal();
             return;
-        }	
+        }
+		
+		if (extensionId === 'custom_library'){
+          if (this.props.onOpenCustomGalleryModal) {
+          this.props.onOpenCustomGalleryModal();
+            }		
+			return;
+        }
 		
 		if (extensionId === 'procedures_enable_return') {
             this.props.onEnableProcedureReturns();

@@ -126,7 +126,7 @@ class LibraryComponent extends React.Component {
     this.props.onItemSelected(selectedItem);
 
     // Never show "Added!" for custom_extension
-    if (selectedItem.extensionId === 'custom_extension') {
+    if (selectedItem.extensionId === 'custom_extension' || selectedItem.extensionId === 'custom_library') {
         return;
     }
 

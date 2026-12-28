@@ -1,0 +1,51 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+@import "../../css/filters.css";
+@import "../../css/default-colors.css";
+
+/* The Post Modal (background) */
+.post-modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: $looks-transparent;
+  }
+
+/* Modal Content */
+.post-modal-content {
+  position: relative;
+  background-color: $page-background;
+  margin: auto;
+  padding: 0;
+  width: 1380px;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+}
+
+/* The Close Button */
+.close {
+  color: $page-foreground;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.post-modal-header {
+  padding: 2px 16px;
+  background-color: $look-secondary;
+  color: $page-foreground;
+}
+
+.post-modal-body {padding: 2px 16px;}

@@ -25,10 +25,26 @@ import {
 	FileCog, Bug, Database, Undo, Redo, Handshake
 } from 'lucide-react';
 
+import {
+    addPackURL,
+    getCachedPack,
+    getExtensionId,
+    getIndividualExtensions,
+    getPackURLs,
+    removePackURL,
+    resolveURL,
+    setCachedPack,
+    setIndividualExtensions,
+    setPackURLs,
+    validatePack
+} from '../../lib/extension-packs';
+import ExtensionPackManager from '../nb-extension-pack-manager/extension-pack-manager.jsx';
+
 import Box from '../box/box.jsx';
 import Button from '../button/button.jsx';
 import CommunityButton from './community-button.jsx';
 import ShareButton from './share-button.jsx';
+import PostButton from './post-button.jsx';
 import {ComingSoonTooltip} from '../coming-soon/coming-soon.jsx';
 import Divider from '../divider/divider.jsx';
 import SaveStatus from './save-status.jsx';
@@ -57,7 +73,7 @@ import {
     onNewClick
 } from '../../lib/customDefaultProject.js';
 
-import {openTipsLibrary, openExtensionManagerModal, openSettingsModal, openRestorePointModal, openCustomExtensionModal} from '../../reducers/modals';
+import {openTipsLibrary, openExtensionManagerModal, openShareModal, openSettingsModal, openRestorePointModal, openCustomExtensionModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
 import {
     isTimeTravel220022BC,
@@ -107,6 +123,7 @@ import {setFileHandle} from '../../reducers/tw.js';
 import collectMetadata from '../../lib/collect-metadata';
 
 import styles from './menu-bar.css';
+import shareStyles from './post-button.css';
 
 import helpIcon from '../../lib/assets/icon--tutorials.svg';
 import mystuffIcon from './icon--mystuff.png';
@@ -212,6 +229,21 @@ const AboutButton = props => (
 );
 
 AboutButton.propTypes = {
+    onClick: PropTypes.func.isRequired
+};
+
+const addButton = props => (
+    <Button
+        className={classNames(
+            styles.feedbackButton
+        )}
+        onClick={props.onClick}
+    >
+        Fun Button!
+    </Button>
+);
+
+addButton.propTypes = {
     onClick: PropTypes.func.isRequired
 };
 
@@ -1229,7 +1261,16 @@ class MenuBar extends React.Component {
                             />
                         ) : []))}
                     </div>
+                    {/*addButton*/}
                     {/* Share Button! */}
+						{/*<div className={styles.menuBarItem}>
+                        {this.props.isShowingProject && this.props.canEditTitle ?
+                            (<PostButton
+                                className={styles.menuBarButton}
+                                onClick={this.props.onClickShareModal}
+                            />)
+                            : (null)}
+						</div>*/}
                     {/* tw: add a feedback button */}
                     {this.props.homeVisible && <div className={styles.menuBarItem}>
                         <a
@@ -1362,6 +1403,7 @@ MenuBar.propTypes = {
     onClickSaveAsCopy: PropTypes.func,
     onClickSettings: PropTypes.func,
 	onClickExtensionManagerModal: PropTypes.func,
+	onClickShareModal: PropTypes.func,
 	onClickCustomExtensionModal: PropTypes.func,
     onClickSettingsModal: PropTypes.func,
     onLogOut: PropTypes.func,
@@ -1380,6 +1422,7 @@ MenuBar.propTypes = {
     onSetTimeTravelMode: PropTypes.func,
     onShare: PropTypes.func,
     onStartSelectingFileUpload: PropTypes.func,
+	onTagManager: PropTypes.func,
     onToggleLoginOpen: PropTypes.func,
     projectId: PropTypes.string,
     projectTitle: PropTypes.string,
@@ -1462,6 +1505,10 @@ const mapDispatchToProps = dispatch => ({
 	onClickExtensionManagerModal: () => {
         dispatch(closeEditMenu());
         dispatch(openExtensionManagerModal());
+    },
+	onClickShareModal: () => {
+        dispatch(closeEditMenu());
+        dispatch(openShareModal());
     },
 	onClickCustomExtensionModal: () => {
         dispatch(closeEditMenu());

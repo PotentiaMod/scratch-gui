@@ -9,6 +9,10 @@ import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
 import tabStyles from 'react-tabs/style/react-tabs.css';
 import VM from 'scratch-vm';
 
+const hideSeeProjectPage =
+    window.parent !== window &&
+    window.location.hostname !== "potentiamod.github.io";
+
 import Blocks from '../../containers/blocks.jsx';
 import CostumeTab from '../../containers/costume-tab.jsx';
 import TargetPane from '../../containers/target-pane.jsx';
@@ -39,6 +43,7 @@ import TWExtensionImportModal from '../../containers/tw-extension-import-modal.j
 import TWCustomAccentModal from '../../containers/custom-accent-modal.jsx';
 import CustomGalleryModal from '../../containers/custom-gallery-modal.jsx';
 import TWExtensionManagerModal from '../../containers/extension-manager-modal.jsx';
+import POTShareModal from '../../containers/share-modal.jsx';
 import TWRestorePointManager from '../../containers/tw-restore-point-manager.jsx';
 import TWFontsModal from '../../containers/tw-fonts-modal.jsx';
 import TWUnknownPlatformModal from '../../containers/tw-unknown-platform-modal.jsx';
@@ -178,6 +183,7 @@ const GUIComponent = props => {
 		customGalleryModalVisible,
         customAccentModalVisible,
 		extensionManagerModalVisible,
+		shareModalVisible,
         fontsModalVisible,
         unknownPlatformModalVisible,
         invalidProjectModalVisible,
@@ -234,6 +240,7 @@ const GUIComponent = props => {
                 {customGalleryModalVisible && <CustomGalleryModal />}
                 {customAccentModalVisible && <TWCustomAccentModal />}
 				{extensionManagerModalVisible && <TWExtensionManagerModal />}
+				{shareModalVisible && <POTShareModal />}
                 {fontsModalVisible && <TWFontsModal />}
                 {unknownPlatformModalVisible && <TWUnknownPlatformModal />}
                 {invalidProjectModalVisible && <TWInvalidProjectModal />}
@@ -372,7 +379,7 @@ const GUIComponent = props => {
                     onLogOut={onLogOut}
                     onOpenRegistration={onOpenRegistration}
                     onProjectTelemetryEvent={onProjectTelemetryEvent}
-                    onSeeCommunity={onSeeCommunity}
+                    onSeeCommunity={hideSeeProjectPage ? null : onSeeCommunity}
                     onShare={onShare}
                     onStartSelectingFileUpload={onStartSelectingFileUpload}
                     onToggleLoginOpen={onToggleLoginOpen}
@@ -608,6 +615,7 @@ GUIComponent.propTypes = {
     extensionImportMethodModalVisible: PropTypes.bool,
     customGalleryModalVisible: PropTypes.bool,
     extensionManagerModalVisible: PropTypes.bool,
+    shareModalVisible: PropTypes.bool,
     customAccentModalVisible: PropTypes.bool,
     fontsModalVisible: PropTypes.bool,
     unknownPlatformModalVisible: PropTypes.bool,

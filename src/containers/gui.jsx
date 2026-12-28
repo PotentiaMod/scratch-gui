@@ -192,6 +192,7 @@ const mapStateToProps = state => {
         customGalleryModalVisible: state.scratchGui.modals.customGalleryModal,
         customAccentModalVisible: state.scratchGui.modals.customAccentModal,
 		extensionManagerModalVisible: state.scratchGui.modals.extensionManagerModal,
+		shareModalVisible: state.scratchGui.modals.shareModal,
         fontsModalVisible: state.scratchGui.modals.fontsModal,
         unknownPlatformModalVisible: state.scratchGui.modals.unknownPlatformModal,
         invalidProjectModalVisible: state.scratchGui.modals.invalidProjectModal,

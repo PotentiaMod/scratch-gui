@@ -1,0 +1,92 @@
+@import "../../css/colors.css";
+
+.modal-content {
+    max-width: 550px;
+    margin-top: 50px;
+}
+
+.body {
+    background: $ui-white;
+    padding: 1.5rem 2.25rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+        .potentia-share-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            background: $ui-white;
+            color: #333;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .potentia-share-card:hover {
+            border-color: #4800cc;
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+
+        .potentia-share-card:active {
+            transform: scale(.98);
+        }
+
+        .potentia-share-card.selected {
+            border-color: #4800cc;
+            background: #edf5ff;
+            box-shadow: 0 0 0 2px rgba(76,151,255,.12);
+        }
+
+        .potentia-share-card img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .potentia-share-card strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .potentia-share-card small {
+            display: block;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .potentia-share-action {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform .18s ease, filter .18s ease;
+        }
+
+        .potentia-share-action:not(:disabled):hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .potentia-share-action:not(:disabled):active {
+            transform: scale(.96);
+        }
+
+        .potentia-share-action:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .potentia-share-card,
+            .potentia-share-action {
+                transition: none !important;
+                animation: none !important;
+            }
+        }

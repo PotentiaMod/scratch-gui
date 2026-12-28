@@ -51,7 +51,7 @@ const manifest = {
       "name": "Display mode",
       "id": "display_mode",
       "type": "select",
-      "default": "sequential",
+      "default": "random",
       "potentialValues": [
         {
           "id": "sequential",
@@ -95,7 +95,7 @@ const manifest = {
       "type": "string",
       "multiline": true,
       "rows": 10,
-      "default": "Welcome to PotentiaMod.\nRemember to read the rules\nIs that OK that we will use some shampoo?\nDave the magical cheese wizard.\nBig challenges, you love it.\nEvery copy of PotentiaMod is personalized\nYou have seen Potentia. Hug her.\nTotal Scratching!\nI LOVE ELECTRAMOD!!!\nMaybe in another universe, PotentiaMod is based on GaiaMod\nWith PotentiaMod, we got a new Scratch experience.\nWe'll buy this mod for a dollar!\nEat my alerts list!\nCongratulations! You're about to be erased!\nThis isn't even its final form!\nEAT AT JOES\nSend in the TurboWarp Squad!\nTHE SPRUNKIS WILL RULE\nGaiaMod and PotentiaMod are the duo of Scratch mods.\nFINAL CONFLICT NEAR! YOUR MOD'S CODE GETS SCRAMBLED!\nFind the REAL PotentiaMod. Don't let it delete itself!\nBingo! Try this URL parameter, web only: \"?allpowerscombined\"\nKiwi Farms users saw this app. Shoo the scumbags!\nFind a way out before this mod attacks you!\nREMIXWARP ADDONS INCOMING!\nScratch mods are for cats!"
+      "default": "“Nothing can bring you peace but yourself.” — Ralph Waldo Emerson\n“The secret of your future is hidden in your daily routine.” — Mike Murdock\n“It's not the daily increase but daily decrease. Hack away at the unessential.“ — Bruce Lee\n“Developing a resiliency, a grit, a level of poise, a composure, a level of perspective, confidence, courage, compassion. These are all things you can work on daily.“ — Aaron Gordon\n“Our daily decisions and habits have a huge impact upon both our levels of happiness and success.“ — Shawn Achor\n“I am blessed to have so many great things in my life - family, friends and God. All will be in my thoughts daily.“ — Lil' Kim"
     }
   ],
   "tags": [

@@ -11,26 +11,56 @@ const manifest = {
   ],
   "settings": [
     {
+      "name": "PotentiaMod Blocks",
+      "id": "potentia",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "App Utilities",
+      "id": "appmaker",
+      "type": "boolean",
+      "default": false
+    },
+	{
+      "name": "Web Server",
+      "id": "server",
+      "type": "boolean",
+      "default": false
+    },
+    {
       "name": "Music",
       "id": "music",
       "type": "boolean",
-      "default": true
+      "default": false
     },
     {
       "name": "Pen",
       "id": "pen",
       "type": "boolean",
-      "default": true
+      "default": false
     },
     {
       "name": "Text to Speech",
       "id": "text2speech",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     {
       "name": "Translate",
       "id": "translate",
+      "type": "boolean",
+      "default": false
+    },
+	{
+      "name": "Makey Makey",
+      "id": "makeymakey",
+      "type": "boolean",
+      "default": false
+    },
+	{
+      "name": "Micro:Bit",
+      "id": "microbit",
       "type": "boolean",
       "default": false
     }
