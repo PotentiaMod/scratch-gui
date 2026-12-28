@@ -1718,7 +1718,7 @@ This was copied from PenguinMod.
 if (IsLocal || IsLiveTests) {
 const livetests = [
 	{
-        name: 'Test Gallery',
+        name: 'Test Extension Maker',
         extensionId: 'custom_library',
         iconURL: require('../extensions/potentiamod/placeholder.png'),
         tags: ['potentia', 'preload', 'dev'],
