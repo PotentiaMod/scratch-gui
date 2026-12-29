@@ -26,6 +26,7 @@ import {
     closeCostumeLibrary,
     closeBackdropLibrary,
     closeTelemetryModal,
+    closeWelcomeModal,
     openExtensionLibrary
 } from '../reducers/modals';
 
@@ -63,6 +64,13 @@ class GUI extends React.Component {
         this.props.onStorageInit(storage);
         this.props.onVmInit(this.props.vm);
         setProjectIdMetadata(this.props.projectId);
+
+       // Show welcome modal if not finished
+       if (localStorage.getItem('potentiamod:welcomeFinished') !== 'true') {
+            if (!this.props.welcomeModalVisible && this.props.onOpenWelcomeModal) {
+                this.props.onOpenWelcomeModal();
+            }
+        }
     }
     componentDidUpdate (prevProps) {
         if (this.props.projectId !== prevProps.projectId) {
@@ -145,7 +153,8 @@ GUI.propTypes = {
     projectHost: PropTypes.string,
     projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     telemetryModalVisible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
+    vm: PropTypes.instanceOf(VM).isRequired,
+    welcomeModalVisible: PropTypes.bool
 };
 
 GUI.defaultProps = {
@@ -193,6 +202,7 @@ const mapStateToProps = state => {
         customAccentModalVisible: state.scratchGui.modals.customAccentModal,
 		extensionManagerModalVisible: state.scratchGui.modals.extensionManagerModal,
 		shareModalVisible: state.scratchGui.modals.shareModal,
+		welcomeModalVisible: state.scratchGui.modals.welcomeModal,
         fontsModalVisible: state.scratchGui.modals.fontsModal,
         unknownPlatformModalVisible: state.scratchGui.modals.unknownPlatformModal,
         invalidProjectModalVisible: state.scratchGui.modals.invalidProjectModal,
@@ -209,7 +219,12 @@ const mapDispatchToProps = dispatch => ({
     onRequestCloseBackdropLibrary: () => dispatch(closeBackdropLibrary()),
     onRequestCloseCostumeLibrary: () => dispatch(closeCostumeLibrary()),
     onRequestCloseTelemetryModal: () => dispatch(closeTelemetryModal()),
-	onSetPreference: (key, value) => dispatch(setPreference(key, value))
+	onSetPreference: (key, value) => dispatch(setPreference(key, value)),
+    onRequestCloseWelcomeModal: () => {
+        localStorage.setItem(`potentiamod:welcomeFinished`, 'true');
+        dispatch(closeWelcomeModal());
+    },
+    onOpenWelcomeModal: () => dispatch(require('../reducers/modals').openWelcomeModal()),
 });
 
 const ConnectedGUI = injectIntl(connect(

@@ -1,0 +1,337 @@
+@import '../../css/colors.css';
+@import '../../css/default-colors.css';
+@import '../../css/units.css';
+@import '../../css/z-index.css';
+
+@keyframes contentPopIn {
+    from {
+        transform: scale(0.95) translateY(10px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.welcomeOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $z-index-modal;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(1px);
+    display: flex;
+    transition: background-color 0.2s;
+}
+
+.welcomeContent {
+    outline: none;
+    padding: 0;
+    box-shadow: 0 0 0 4px $ui-white;
+    border-radius: calc($roundedness * 2);
+    user-select: none;
+    color: $text-primary;
+    overflow: hidden;
+    font-family: 'Inter Variable', 'Helvetica Neue', Helvetica, sans-serif;
+    background: $ui-white;
+    display: flex;
+    flex-direction: row;
+    margin: auto;
+    width: calc(100% - 150px);
+    height: calc(100% - 150px);
+    animation: contentPopIn 0.25s ease forwards;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.illustration {
+    width: 400px;
+    height: 100%;
+    background-image: url('./welcome-banner.svg'), linear-gradient(0, $looks-secondary 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.body {
+    padding: 1.5rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: auto;
+    width: 100%;
+}
+
+.body h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.body p {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.body a {
+    color: $looks-secondary;
+    text-decoration: none;
+}
+
+.buttonRow {
+    display: flex;
+    flex-flow: row nowrap;
+    margin: 1.5rem 0 0 0;
+    font-weight: bolder;
+    justify-content: center;
+    align-items: center;
+}
+
+.continue {
+    border: 1px solid $looks-secondary;
+    border-radius: 0.25rem;
+    padding: 0.75rem 2rem;
+    color: white;
+    background: $looks-secondary;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.continue:hover {
+    background: $motion-tertiary;
+    box-shadow: 0 0 0 6px $looks-transparent;
+}
+
+@media screen and (max-height: 820px) {
+    .illustration {
+        display: none;
+    }
+    .welcomeContent {
+        height: auto;
+    }
+}
+
+.close-button {
+    margin: 20px;
+}
+
+.themeSelectorRow {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1.5rem 0 0 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.themeSelectorButton {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+    position: relative;
+    border: 1px solid $ui-black-transparent;
+}
+
+.themeSelectorButton[aria-pressed='true'] {
+    box-shadow: 0 0 0 4px $looks-transparent;
+    background: $looks-light-transparent;
+}
+
+.accentSelectorButton {
+    background: $menu-bar-background-image;
+    color: $text-primary;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+    position: relative;
+    border: 1px solid $ui-black-transparent;
+}
+
+.accentSelectorButton[aria-pressed='true'] {
+    box-shadow: 0 0 0 4px $looks-transparent;
+    background: $looks-light-transparent;
+}
+
+.themeSelectorIconOuter {
+    width: 100px;
+    height: 64px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.accentSelectorIconOuter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid $ui-black-transparent;
+}
+
+.themeSelectorIconMenubar {
+    height: 16px;
+    display: flex;
+    vertical-align: center;
+    align-items: center;
+}
+
+.themeSelectorIconFakeBlocks {
+    flex: 1;
+    border-radius: 0.5rem;
+    margin: 2px;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.themeSelectorCheck {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 18px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.themeSelectorLabel {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $text-primary;
+    text-transform: capitalize;
+    margin-top: 0.25rem;
+    text-align: center;
+}
+
+.gui-theme-icon-outer {
+    width: 48px;
+    height: 48px;
+    border: 2px solid $ui-black-transparent;
+    border-radius: 12px;
+    margin: 1.1px;
+    box-sizing: border-box;
+    transform-origin: center;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.gui-theme-icon-menubar {
+    height: 12px;
+    width: 100%;
+    background-color: $menu-bar-background;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.gui-theme-icon-menubar-no-custom-menu-bar {
+    background-image: $menu-bar-background-image;
+}
+
+.gui-theme-icon-fake-blocks {
+    flex-grow: 1;
+    border-width: 2px;
+    border-style: solid;
+    margin: 1.4px;
+    border-radius: 4px;
+}
+
+/* Decorative dots for the menu bar */
+.menuDecoration {
+    margin-left: 8px;
+    width: 20px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 1px;
+}
+
+/* Category Colors */
+.motion { background-color: #4C97FF; }
+.looks { background-color: #9966FF; }
+.sounds { background-color: #CF63CF; }
+
+/* Layout Refinements */
+.themeSelectorIconBody {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.themeSelectorIconSidebar {
+    width: 14%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+    gap: 4px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+.themeSelectorIconFakeBlocks {
+    flex: 2;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fakeBlock {
+    height: 4px;
+    border-radius: 4px;
+}
+
+.themeSelectorIconStage {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px;
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stageWindow {
+    flex: 1.5;
+    background-color: white;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.spriteGrid {
+    flex: 1;
+    border-radius: 2px;
+    opacity: 0.5;
+}

@@ -7,11 +7,11 @@ import {APP_NAME, MOTTO, SLOGAN} from '../../lib/brand.js';
 import {APP_VERSION} from '../../lib/version.js';
 import styles from './footer.css';
 import Swal from 'sweetalert2';
+import isSurpriseMode from '../../lib/enableSurpriseMode.js';
 
 const urlParams = new URLSearchParams(location.search);
 const Local = String(window.location.href).startsWith(`http://localhost:`);
 const LiveTests = urlParams.has('livetest');
-const Secrets = urlParams.has('allpowerscombined');
 
 //Taken from LibreKitten.
 const hardRefresh = () => {
@@ -32,6 +32,7 @@ const eraseData = async () => {
         indexedDB.deleteDatabase('tw:theme');
         indexedDB.deleteDatabase('potentiamod:preferences');
         indexedDB.deleteDatabase('potentiamod:closedNews');
+        localStorage.setItem(`potentiamod:welcomeFinished`, 'false');
         location.reload();
     }
 };

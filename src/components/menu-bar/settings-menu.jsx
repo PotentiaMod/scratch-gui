@@ -15,6 +15,7 @@ import TWMenuBarAlignMenu from './tw-menubar-align.jsx';
 import TWBlocksThemeMenu from './tw-theme-blocks.jsx';
 import TWDesktopSettings from './tw-desktop-settings.jsx';
 import TWGoIcon from './tw-go-icon.jsx';
+import POTShowWelcome from './show-welcome.jsx';
 import InstallPWA from './install-pwa.jsx';
 import {APP_NAME, MOTTO} from '../../lib/brand.js';
 import {APP_VERSION} from '../../lib/version.js';

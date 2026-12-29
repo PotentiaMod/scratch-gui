@@ -62,13 +62,12 @@ const isInvalidEmbed = false
 const urlParams = new URLSearchParams(location.search);
 const Local = String(window.location.href).startsWith(`http://localhost:`);
 const LiveTests = urlParams.has('livetest');
-const Secrets = urlParams.has('allpowerscombined');
+import isSurpriseMode from '../lib/enableSurpriseMode.js';
 
 const Toast = Swal.mixin({
     toast: true,
     position: 'bottom-start',
     iconColor: 'indigo',
-	draggable: false,
     customClass: {
       popup: 'colored-toast',
     },

@@ -44,6 +44,7 @@ import TWCustomAccentModal from '../../containers/custom-accent-modal.jsx';
 import CustomGalleryModal from '../../containers/custom-gallery-modal.jsx';
 import TWExtensionManagerModal from '../../containers/extension-manager-modal.jsx';
 import POTShareModal from '../../containers/share-modal.jsx';
+import Welcome from '../welcome/welcome.jsx';
 import TWRestorePointManager from '../../containers/tw-restore-point-manager.jsx';
 import TWFontsModal from '../../containers/tw-fonts-modal.jsx';
 import TWUnknownPlatformModal from '../../containers/tw-unknown-platform-modal.jsx';
@@ -138,6 +139,7 @@ const GUIComponent = props => {
         onClickAccountNav,
         onCloseAccountNav,
         onClickAddonSettings,
+        onOpenWelcomeModal,
         onClickDesktopSettings,
         onClickNewWindow,
         onClickPackager,
@@ -157,6 +159,7 @@ const GUIComponent = props => {
         onRequestCloseBackdropLibrary,
         onRequestCloseCostumeLibrary,
         onRequestCloseTelemetryModal,
+        onRequestCloseWelcomeModal,
         onSeeCommunity,
         onShare,
         onShowPrivacyPolicy,
@@ -184,6 +187,7 @@ const GUIComponent = props => {
         customAccentModalVisible,
 		extensionManagerModalVisible,
 		shareModalVisible,
+        welcomeModalVisible,
         fontsModalVisible,
         unknownPlatformModalVisible,
         invalidProjectModalVisible,
@@ -240,6 +244,7 @@ const GUIComponent = props => {
                 {customGalleryModalVisible && <CustomGalleryModal />}
                 {customAccentModalVisible && <TWCustomAccentModal />}
 				{extensionManagerModalVisible && <TWExtensionManagerModal />}
+                {welcomeModalVisible && !loading && <Welcome isRtl={isRtl} onContinue={onRequestCloseWelcomeModal} />}
 				{shareModalVisible && <POTShareModal />}
                 {fontsModalVisible && <TWFontsModal />}
                 {unknownPlatformModalVisible && <TWUnknownPlatformModal />}
@@ -616,6 +621,7 @@ GUIComponent.propTypes = {
     customGalleryModalVisible: PropTypes.bool,
     extensionManagerModalVisible: PropTypes.bool,
     shareModalVisible: PropTypes.bool,
+    welcomeModalVisible: PropTypes.bool,
     customAccentModalVisible: PropTypes.bool,
     fontsModalVisible: PropTypes.bool,
     unknownPlatformModalVisible: PropTypes.bool,

@@ -80,7 +80,7 @@ const Credits = () => (
                     {APP_NAME} is based on <a href="https://turbowarp.org/">TurboWarp</a>, which in turn is based on <a href="https://scratch.mit.edu/">Scratch</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s paint editor is forked from <a href="https://studio.penguinmod.com/">PenguinMod</a>.
+                    {APP_NAME}'s paint editor is forked from <a href="http://gaiamod-main.github.io/">GaiaMod</a>, which in turn is forked from <a href="https://studio.penguinmod.com/">PenguinMod</a>.
                 </p>
 				<p>
                     {APP_NAME}'s addons such as backgrounds, editor animations, etc. are imported from the following Scratch mods:
@@ -115,6 +115,9 @@ const Credits = () => (
                 </p>
 				<p>
                     The example projects that appear below the description (as well as one part of the description) comes from <a href="https://capivaramod.github.io/">CapybaraMod</a>.
+                </p>
+                 <p>
+                    The welcome modal is taken from <a href="https://ampmod.codeberg.page/">AmpMod</a>.
                 </p>
 				<p>
 			We've also included some codes taken from other open-source Scratch mods inside of {APP_NAME} as well.
