@@ -12,7 +12,8 @@ const postcssVars = require('postcss-simple-vars');
 const postcssImport = require('postcss-import');
 
 const STATIC_PATH = process.env.STATIC_PATH || '/static';
-const {APP_NAME, MOTTO} = require('./src/lib/brand');
+const {APP_NAME, MOTTO, SLOGAN, SM_MOTTO, SM_SLOGAN} = require('./src/lib/brand');
+const surpriseMode = require('./src/lib/enableSurpriseMode');
 
 const root = process.env.ROOT || '';
 if (root.length > 0 && !root.endsWith('/')) {
@@ -23,7 +24,10 @@ const htmlWebpackPluginCommon = {
     root: root,
     meta: JSON.parse(process.env.EXTRA_META || '{}'),
     APP_NAME,
-    MOTTO
+    SLOGAN,
+    SM_SLOGAN,
+    MOTTO,
+    SM_MOTTO,
 };
 
 // When this changes, the path for all JS files will change, bypassing any HTTP caches
@@ -187,7 +191,7 @@ module.exports = [
                 chunks: ['editor'],
                 template: 'src/playground/index.ejs',
                 filename: 'editor.html',
-                title: `${APP_NAME} - ${MOTTO}`,
+                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
                 isEditor: true,
                 ...htmlWebpackPluginCommon
             }),
@@ -195,14 +199,14 @@ module.exports = [
                 chunks: ['player'],
                 template: 'src/playground/index.ejs',
                 filename: 'index.html',
-                title: `${APP_NAME} - ${MOTTO}`,
+                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
                 ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
                 chunks: ['fullscreen'],
                 template: 'src/playground/index.ejs',
                 filename: 'fullscreen.html',
-                title: `${APP_NAME} - ${MOTTO}`,
+                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
                 ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({

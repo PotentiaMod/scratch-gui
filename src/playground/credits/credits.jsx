@@ -80,7 +80,10 @@ const Credits = () => (
                     {APP_NAME} is based on <a href="https://turbowarp.org/">TurboWarp</a>, which in turn is based on <a href="https://scratch.mit.edu/">Scratch</a>.
                 </p>
 				<p>
-                    {APP_NAME}'s paint editor is forked from <a href="http://gaiamod-main.github.io/">GaiaMod</a>, which in turn is forked from <a href="https://studio.penguinmod.com/">PenguinMod</a>.
+                    {APP_NAME}'s paint editor is forked from <a href="https://studio.penguinmod.com/">PenguinMod</a>.
+                </p>
+               <p>
+                    Some of {APP_NAME}'s shapes in the paint editor are from <a href="http://gaiamod-main.github.io/">GaiaMod</a>.
                 </p>
 				<p>
                     {APP_NAME}'s addons such as backgrounds, editor animations, etc. are imported from the following Scratch mods:
@@ -109,9 +112,6 @@ const Credits = () => (
                 </p>
 				<p>
                     The colored links in the project description comes from <a href="https://dinosaurmod.github.io/">DinosaurMod</a>.
-                </p>
-				<p>
-                    The Unsandboxed style is based on <a href="https://alpha.unsandboxed.org/">Unsandboxed</a>.
                 </p>
 				<p>
                     The example projects that appear below the description (as well as one part of the description) comes from <a href="https://capivaramod.github.io/">CapybaraMod</a>.
