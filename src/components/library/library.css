@@ -21,6 +21,20 @@
     border: 2px solid $ui-black-transparent;
 }
 
+.custom-tab-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: $ui-secondary;
+    overflow: hidden;
+    height: calc(100% - (3.4em + $library-header-height));;
+}
+
+.custom-tab-container.withFilterBar {
+    height: calc(100% - $library-header-height - $library-filter-bar-height - 2rem);
+}
+
 .library-header {
     display: flex;
     flex-direction: row;
@@ -113,9 +127,16 @@
 .tag-wrapper {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: center;
     height: $library-filter-bar-height;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.tag-wrapper::-webkit-scrollbar {
+    display: none;
 }
 
 .spinner-wrapper {
