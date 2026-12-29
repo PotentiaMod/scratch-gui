@@ -18,9 +18,9 @@ import {
     FilePen, UserPen, Gauge, PictureInPicture, PictureInPicture2, PencilRuler,
 	TriangleAlert, ChevronDown, Info, Shuffle, CloudOff, 
     FilePlusCorner, Blocks, Plus, Upload, RefreshCcw,
-	Zap, ClockPlus, MessagesSquare, Package, FileInput, RotateCw,
+	Zap, ClockPlus, MessagesSquare, Cat, Package, FileInput, RotateCw,
     Bot, Download, ArchiveRestore, DatabasePlus, House, Cloud,
-	Settings, PackagePlus, Puzzle, AppWindow, Houses, Laptop,
+	Settings, PackagePlus, Puzzle, Balloon, AppWindow, Houses, Laptop,
     Bookmark, SlidersHorizontal, Save, GitBranch, Users,
 	FileCog, Bug, Database, Undo, Redo, Handshake
 } from 'lucide-react';
@@ -148,6 +148,12 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
+
+import isSurpriseMode from '../../lib/enableSurpriseMode.js';
+
+const urlParams = new URLSearchParams(location.search);
+const Local = String(window.location.href).startsWith(`http://localhost:`);
+const LiveTests = urlParams.has('livetest');
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -485,7 +491,8 @@ class MenuBar extends React.Component {
                 document.documentElement.style.height = '';
             }
 
-            // Change logo for modes
+             /*
+            // No changing logo for modes thank you very much!
             if (mode === '1990') {
                 document.getElementById('logo_img').src = ninetiesLogo;
             } else if (mode === '2020') {
@@ -497,10 +504,12 @@ class MenuBar extends React.Component {
             } else {
                 document.getElementById('logo_img').src = this.props.logo;
             }
+            */
 
             this.props.onSetTimeTravelMode(mode);
         };
     }
+
     handleRestoreOption (restoreFun) {
         return () => {
             restoreFun();
@@ -1130,12 +1139,17 @@ class MenuBar extends React.Component {
 								</MenuSection>
                             </MenuBarMenu>
                         </MenuLabel>
-                        {this.props.isSecret && (
+                        {isSurpriseMode && (
                             <MenuLabel
                                 open={this.props.modeMenuOpen}
                                 onOpen={this.props.onClickMode}
                                 onClose={this.props.onRequestCloseMode}
                             >
+                               <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                />
                                 <FormattedMessage
                                     defaultMessage="Mode"
                                     description="Mode menu item in the menu bar"
@@ -1152,9 +1166,14 @@ class MenuBar extends React.Component {
                                                 {'✓'}
                                             </span>
                                             {' '}
+                                        <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                      />
                                             <FormattedMessage
                                                 defaultMessage="Normal mode"
-                                                description="April fools: resets editor to not have any pranks"
+                                                description="Resets editor"
                                                 id="gui.menuBar.normalMode"
                                             />
                                         </MenuItem>
@@ -1163,10 +1182,63 @@ class MenuBar extends React.Component {
                                                 {'✓'}
                                             </span>
                                             {' '}
+                                        <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                      />
                                             <FormattedMessage
                                                 defaultMessage="Caturday mode"
-                                                description="April fools: Cat blocks mode"
+                                                description="Cat blocks mode! Meow!"
                                                 id="gui.menuBar.caturdayMode"
+                                            />
+                                        </MenuItem>
+                                        <MenuItem onClick={this.handleSetMode('1990')}>
+                                            <span className={classNames({[styles.inactive]: !this.props.mode1990})}>
+                                                {'✓'}
+                                            </span>
+                                            {' '}
+                                        <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                      />
+                                            <FormattedMessage
+                                                defaultMessage="90's mode"
+                                                description="Great for nostalgia, dude!"
+                                                id="gui.menuBar.ninetiesMode"
+                                            />
+                                        </MenuItem>
+                                        <MenuItem onClick={this.handleSetMode('1920')}>
+                                            <span className={classNames({[styles.inactive]: !this.props.mode1920})}>
+                                                {'✓'}
+                                            </span>
+                                            {' '}
+                                        <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                      />
+                                            <FormattedMessage
+                                                defaultMessage="Old Time mode"
+                                                description="Great for making rubberhose cartoons!"
+                                                id="gui.menuBar.oldTimeMode"
+                                            />
+                                        </MenuItem>
+                                         <MenuItem onClick={this.handleSetMode('220022BC')}>
+                                            <span className={classNames({[styles.inactive]: !this.props.mode220022BC})}>
+                                                {'✓'}
+                                            </span>
+                                            {' '}
+                                        <Balloon
+                                    size={18}
+                                    color="currentColor"
+                                    strokeWidth={2}
+                                      />
+                                            <FormattedMessage
+                                                defaultMessage="Prehistoric mode"
+                                                description="Turn back the clock to the dawn of time and sing this song with me!"
+                                                id="gui.menuBar.prehistoricMode"
                                             />
                                         </MenuItem>
                                     </MenuSection>
