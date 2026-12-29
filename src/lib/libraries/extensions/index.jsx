@@ -1677,6 +1677,16 @@ export const galleryStatusItems = {
 
 if (isSurpriseMode) {
 const hiddenSecrets = [
+	{
+        name: 'Gaia\'s Extension Bonanza',
+        href: 'https://gaiawindwave90.github.io/extensions/index.html?loadext=true',
+        extensionId: 'EBExtLibrary',
+        iconURL: require('../extensions/potentiamod/eb_library.svg'),
+        description: 'Lots of extensions from all the source mods.\n\nClick the "load" button while the editor is opened to add it to your project.',
+        collaborator: 'Listed in the site',
+        tags: ['potentia', 'gaia', 'library'],
+        featured: true
+    },
 {
     name: 'UliBlock Community Gallery',
     extensionId: 'uliblock_community_gallery',
