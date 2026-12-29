@@ -441,10 +441,9 @@ const menuItems = [
         collaborator: 'LibreKitten',
         iconURL: require('../extensions/librekitten/server/server.svg'),
 	    insetIconURL: require('../extensions/librekitten/server/server-small.svg'),
-		tags: ['other', 'preload', 'new'],
+		tags: ['other', 'preload'],
         description: 'Build a web server that can host an API and simple websites.',
         incompatibleWithScratch: true,
-		isNew: true,
         featured: true
     },
 	{
@@ -1684,7 +1683,8 @@ const hiddenSecrets = [
         iconURL: require('../extensions/potentiamod/eb_library.svg'),
         description: 'Lots of extensions from all the source mods.\n\nClick the "load" button while the editor is opened to add it to your project.',
         collaborator: 'Listed in the site',
-        tags: ['potentia', 'gaia', 'library'],
+        tags: ['potentia', 'gaia', 'new', 'library'],
+        isNew: true,
         featured: true
     },
 {
