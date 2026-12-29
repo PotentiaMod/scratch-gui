@@ -13,7 +13,6 @@ const postcssImport = require('postcss-import');
 
 const STATIC_PATH = process.env.STATIC_PATH || '/static';
 const {APP_NAME, MOTTO, SLOGAN, SM_MOTTO, SM_SLOGAN} = require('./src/lib/brand');
-const surpriseMode = require('./src/lib/enableSurpriseMode');
 
 const root = process.env.ROOT || '';
 if (root.length > 0 && !root.endsWith('/')) {
@@ -191,7 +190,7 @@ module.exports = [
                 chunks: ['editor'],
                 template: 'src/playground/index.ejs',
                 filename: 'editor.html',
-                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
+                title: `${APP_NAME} - ${MOTTO}`,
                 isEditor: true,
                 ...htmlWebpackPluginCommon
             }),
@@ -199,14 +198,14 @@ module.exports = [
                 chunks: ['player'],
                 template: 'src/playground/index.ejs',
                 filename: 'index.html',
-                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
+                title: `${APP_NAME} - ${MOTTO}`,
                 ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({
                 chunks: ['fullscreen'],
                 template: 'src/playground/index.ejs',
                 filename: 'fullscreen.html',
-                title: {surpriseMode ? `${APP_NAME} - ${SM_MOTTO}` : `${APP_NAME} - ${MOTTO}`},
+                title: `${APP_NAME} - ${MOTTO}`,
                 ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({

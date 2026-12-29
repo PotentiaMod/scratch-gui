@@ -51,7 +51,6 @@ import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 
 import customExtensionIcon from './custom/custom.svg';
 import customURLIcon from './custom/customURL.svg';
-import isSurpriseMode from '../../enableSurpriseMode.js';
 
 import {APP_NAME} from '../../brand';
 
@@ -65,6 +64,7 @@ if (window.cordova && window.cordova.platformId !== "browser") {
 const urlParams = new URLSearchParams(location.search);
 const IsLocal = String(window.location.href).startsWith(`http://localhost:`);
 const IsLiveTests = urlParams.has('livetest');
+const IsSurpriseMode = urlParams.has('allpowerscombined');
 const IsMysterious = urlParams.has('666');
 
 const menuItems = [
@@ -1674,7 +1674,7 @@ export const galleryStatusItems = {
 };
 
 
-if (isSurpriseMode) {
+if (IsSurpriseMode) {
 const hiddenSecrets = [
 	{
         name: 'Gaia\'s Extension Bonanza',

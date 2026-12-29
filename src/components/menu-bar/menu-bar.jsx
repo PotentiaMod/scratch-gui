@@ -149,11 +149,10 @@ import SeeInsideButton from './tw-see-inside.jsx';
 import {notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
 
-import isSurpriseMode from '../../lib/enableSurpriseMode.js';
-
 const urlParams = new URLSearchParams(location.search);
 const Local = String(window.location.href).startsWith(`http://localhost:`);
 const LiveTests = urlParams.has('livetest');
+const IsSurpriseMode = urlParams.has('allpowerscombined');
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -1139,7 +1138,7 @@ class MenuBar extends React.Component {
 								</MenuSection>
                             </MenuBarMenu>
                         </MenuLabel>
-                        {isSurpriseMode && (
+                        {IsSurpriseMode && (
                             <MenuLabel
                                 open={this.props.modeMenuOpen}
                                 onOpen={this.props.onClickMode}

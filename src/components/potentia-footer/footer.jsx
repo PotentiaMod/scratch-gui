@@ -7,11 +7,11 @@ import {APP_NAME, MOTTO, SLOGAN, SM_MOTTO, SM_SLOGAN} from '../../lib/brand.js';
 import {APP_VERSION} from '../../lib/version.js';
 import styles from './footer.css';
 import Swal from 'sweetalert2';
-import isSurpriseMode from '../../lib/enableSurpriseMode.js';
 
 const urlParams = new URLSearchParams(location.search);
 const Local = String(window.location.href).startsWith(`http://localhost:`);
 const LiveTests = urlParams.has('livetest');
+const IsSurpriseMode = urlParams.has('allpowerscombined');
 
 //Taken from LibreKitten.
 const hardRefresh = () => {
@@ -51,7 +51,7 @@ const Footer = () => (
                     alt="PotentiaMod"
                 />
                 <span className={styles.logomark}>{APP_NAME}</span>
-                    <p className={styles.slogan}>{isSurpriseMode ? `${SM_SLOGAN}` : `${SLOGAN}`}</p>
+                    <p className={styles.slogan}>{IsSurpriseMode ? `${SM_SLOGAN}` : `${SLOGAN}`}</p>
 					</center>
 					
 					<hr></hr>
