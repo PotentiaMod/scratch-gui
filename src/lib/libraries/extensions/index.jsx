@@ -1487,7 +1487,7 @@ const menuItems = [
         extensionId: 'special_electramodExtensionLibrary',
         iconURL: require('../extensions/gallery/electramod.svg'),
         description: 'See some user-submitted, ElectraMod External extensions. Opens in a new tab. Disabled due to the link not working.',
-        tags: ['em', 'library'],
+        tags: ['em', 'disabled', 'library'],
 		disabled: true,
         featured: true
     },
