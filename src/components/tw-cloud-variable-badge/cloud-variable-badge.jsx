@@ -8,8 +8,28 @@ import {APP_NAME} from '../../lib/brand';
 
 const hosts = [
     {
-        name: 'US East',
-        cloudHost: 'wss://clouddata.turbowarp.org'
+        name: 'CattyMod',
+        cloudHost: 'wss://cloud.cattymod.app',
+        provider: {
+            name: 'Noahscratch493',
+            href: 'https://me.cattymod.app'
+        }
+     },
+      {
+        name: 'TurboWarp',
+        cloudHost: 'wss://clouddata.turbowarp.org',
+        provider: {
+            name: 'TurboWarp',
+            href: 'https://turbowarp.org'
+        }
+    },
+	{
+        name: 'TurboWarp Mirror',
+        cloudHost: 'wss://clouddata.turbowarp.xyz',
+        provider: {
+            name: 'TurboWarp',
+            href: 'https://turbowarp.org'
+        }
     }
 ];
 
@@ -58,7 +78,7 @@ const CloudVariableBadge = props => {
             {selectedHost && hosts.length > 1 ? (
                 <div className={styles.servers}>
                     <FormattedMessage
-                        defaultMessage="Pick a server near you:"
+                        defaultMessage="Pick a server:"
                         description="Appears before a list of cloud variable servers in different countries"
                         id="tw.cloudServers"
                     />

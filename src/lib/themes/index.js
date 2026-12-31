@@ -59,7 +59,7 @@ import * as accentHoney from './accent/honey';
 import * as accentYellow from './accent/yellow';
 import * as accentGreenV2 from './accent/green(v2)';
 import * as accentDarkGreen from './accent/darkgreen';
-import * as accentCustom from './accent/customnb';
+import * as accentCustom from './accent/custom';
 
 import * as guiLight from './gui/light';
 import * as guiModernLight from './gui/modern-light';
@@ -734,32 +734,32 @@ class Theme {
         return BLOCKS_MAP[this.blocks].blocksMediaFolder;
     }
 
-     getGuiColors() {
-        return defaultsDeep(
-            {},
-            this.gui === "custom"
-                ? null
-                : Object.hasOwn(this.accent, 'primaryColor') ?
-                ACCENT_MAP[ACCENT_CUSTOM].getGuiColors(
-                    this.accent.primaryColor,
-                    this.accent.secondaryColor,
-                    this.accent.tertiaryColor,
-                    this.accent.gradient
-                )
-				: ACCENT_MAP[this.accent].guiColors,
-            GUI_MAP[this.gui].guiColors,
-            guiLight.guiColors,
-        );
-    }
+     getGuiColors () {
+    return defaultsDeep(
+        {},
+        Object.hasOwn(this.accent, 'primaryColor') ?
+            ACCENT_MAP[ACCENT_CUSTOM].getGuiColors(
+                this.accent.primaryColor,
+                this.accent.secondaryColor,
+                this.accent.tertiaryColor,
+                this.accent.gradient
+            ) :
+            ACCENT_MAP[this.accent].guiColors,
+        GUI_MAP[this.gui].guiColors,
+        guiLight.guiColors
+    );
+}
 
    getBlockColors () {
         let blockColors = defaultsDeep(
             {},
 			Object.hasOwn(this.accent, 'primaryColor') ?
-                ACCENT_MAP[ACCENT_CUSTOM].getBlockColors(
-                    this.accent.primaryColor,
-                    this.accent.secondaryColor
-                ) :
+            ACCENT_MAP[ACCENT_CUSTOM].getBlockColors(
+                this.accent.primaryColor,
+                this.accent.secondaryColor,
+                this.accent.tertiaryColor,
+                this.accent.gradient
+            ) :
             ACCENT_MAP[this.accent].blockColors,
             GUI_MAP[this.gui].blockColors,
             BLOCKS_MAP[this.blocks].colors

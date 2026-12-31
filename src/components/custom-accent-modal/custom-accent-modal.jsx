@@ -6,14 +6,16 @@ import Modal from '../../containers/modal.jsx';
 import styles from './custom-accent-modal.css';
 import Box from '../box/box.jsx';
 import FancyCheckbox from '../tw-fancy-checkbox/checkbox.jsx';
+import FancyColorPicker from '../nb-fancy-color-picker/color-picker.jsx';
 import FileInput from './file-input.jsx';
 import {gradientDataToCSS} from '../../lib/gradient-to-css.js';
+import arrowIcon from './icon--arrow.svg';
 
 const messages = defineMessages({
     title: {
         defaultMessage: 'Custom Accent Manager',
         description: 'Title of custom accent manager',
-        id: 'pot.customAccent.title'
+        id: 'tw.customAccent.title'
     }
 });
 
@@ -33,6 +35,7 @@ const CustomAccentModal = props => {
     return (
         <Modal
             className={styles.modalContent}
+            modernClassName={styles.modern}
             onRequestClose={props.onClose}
             contentLabel={props.intl.formatMessage(messages.title)}
             id="customAccentModal"
@@ -48,7 +51,7 @@ const CustomAccentModal = props => {
                         <FormattedMessage
                             defaultMessage="Create/Edit"
                             description="Button to choose to create or edit a custom accent."
-                            id="nb.customAccent.create"
+                            id="tw.customAccent.create"
                         />
                     </div>
                     <div
@@ -60,7 +63,7 @@ const CustomAccentModal = props => {
                         <FormattedMessage
                             defaultMessage="Manage"
                             description="Button to choose to manage custom accents."
-                            id="nb.customAccent.manage"
+                            id="tw.customAccent.manage"
                         />
                     </div>
                 </div>
@@ -80,17 +83,17 @@ const CustomAccentModal = props => {
                                 <FormattedMessage
                                     defaultMessage={'You\'re editing an existing accent called "{name}"'}
                                     description="Label for name input"
-                                    id="nb.customAccent.editingExisting"
+                                    id="tw.customAccent.editingExisting"
                                     values={{
-                                        name: props.name
+                                        name: props.name.trim()
                                     }}
                                 /> :
                                 <FormattedMessage
                                     defaultMessage={'A new accent will be created called "{name}"'}
                                     description="Label for name input"
-                                    id="nb.customAccent.editingNew"
+                                    id="tw.customAccent.editingNew"
                                     values={{
-                                        name: props.name
+                                        name: props.name.trim()
                                     }}
                                 />
                             }
@@ -103,21 +106,19 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="Primary"
                                         description="Title for color picker"
-                                        id="nb.customAccent.primaryTitle"
+                                        id="tw.customAccent.primaryTitle"
                                     />
                                 </div>
-                                <input
-                                    style={{backgroundColor: props.primaryColor}}
-                                    type="color"
+                                <FancyColorPicker
                                     value={props.primaryColor}
-                                    className={styles.colorPicker}
+                                    showIcon={false}
                                     onChange={props.onChangePrimaryColor}
                                 />
                                 <p>
                                     <FormattedMessage
                                         defaultMessage="For most UI components"
                                         description="Label for color picker"
-                                        id="nb.customAccent.primaryLabel"
+                                        id="tw.customAccent.primaryLabel"
                                     />
                                 </p>
                             </div>
@@ -128,21 +129,19 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="Secondary"
                                         description="Title for color picker"
-                                        id="nb.customAccent.secondaryTitle"
+                                        id="tw.customAccent.secondaryTitle"
                                     />
                                 </div>
-                                <input
-                                    style={{backgroundColor: props.secondaryColor}}
-                                    type="color"
+                                <FancyColorPicker
                                     value={props.secondaryColor}
-                                    className={styles.colorPicker}
+                                    showIcon={false}
                                     onChange={props.onChangeSecondaryColor}
                                 />
                                 <p>
                                     <FormattedMessage
                                         defaultMessage="For less important menus"
                                         description="Label for color picker"
-                                        id="nb.customAccent.secondaryLabel"
+                                        id="tw.customAccent.secondaryLabel"
                                     />
                                 </p>
                             </div>
@@ -153,21 +152,19 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="Tertiary"
                                         description="Title for color picker"
-                                        id="nb.customAccent.tertiaryTitle"
+                                        id="tw.customAccent.tertiaryTitle"
                                     />
                                 </div>
-                                <input
-                                    style={{backgroundColor: props.tertiaryColor}}
-                                    type="color"
+                                <FancyColorPicker
                                     value={props.tertiaryColor}
-                                    className={styles.colorPicker}
+                                    showIcon={false}
                                     onChange={props.onChangeTertiaryColor}
                                 />
                                 <p>
                                     <FormattedMessage
                                         defaultMessage="For menus being hovered over"
                                         description="Label for color picker"
-                                        id="nb.customAccent.tertiaryLabel"
+                                        id="tw.customAccent.tertiaryLabel"
                                     />
                                 </p>
                             </div>
@@ -183,7 +180,7 @@ const CustomAccentModal = props => {
                                 <FormattedMessage
                                     defaultMessage="Header gradient"
                                     description="Message that appears in custom accent prompt"
-                                    id="nb.customAccent.headerGradient"
+                                    id="tw.customAccent.headerGradient"
                                 />
                             </label>
                         </p>
@@ -192,14 +189,22 @@ const CustomAccentModal = props => {
                                 className={styles.cardBox}
                             >
                                 <Box
-                                    className={styles.card}
+                                    className={styles.preview}
                                     style={{
                                         height: '3.5rem',
                                         backgroundImage: gradientDataToCSS(props.gradientColors,
                                             props.gradientDirection),
                                         border: 'none'
                                     }}
-                                />
+                                >
+                                    <img
+                                        src={arrowIcon}
+                                        style={{
+                                            transform: `rotate(${props.gradientDirection - 90}deg)`,
+                                            height: '70%'
+                                        }}
+                                    />
+                                </Box>
                                 <label
                                     className={styles.setting}
                                 >
@@ -213,7 +218,7 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="degrees"
                                         description="Label for degrees"
-                                        id="nb.customAccent.headerGradientDegrees"
+                                        id="tw.customAccent.headerGradientDegrees"
                                     />
                                 </label>
                                 {props.gradientColors.map((value, index) => (
@@ -221,13 +226,11 @@ const CustomAccentModal = props => {
                                         className={styles.card}
                                         key={index}
                                     >
-                                        <input
-                                            style={{backgroundColor: value.color}}
-                                            type="color"
+                                        <FancyColorPicker
                                             value={value.color}
-                                            className={styles.colorPicker}
+                                            showIcon={false}
                                             // eslint-disable-next-line react/jsx-no-bind
-                                            onChange={e => props.onChangeGradientColorColor(e, index)}
+                                            onChange={color => props.onChangeGradientColorColor(color, index)}
                                         />
                                         <input
                                             type="number"
@@ -258,7 +261,7 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="Add color"
                                         description="Label for button to add a color"
-                                        id="nb.customAccent.headerGradientAddColor"
+                                        id="tw.customAccent.headerGradientAddColor"
                                     />
                                 </button>
                             </Box>
@@ -277,6 +280,7 @@ const CustomAccentModal = props => {
                             <button
                                 className={styles.okButton}
                                 onClick={props.onOk}
+                                disabled={!props.name || props.name === ""}
                             >
                                 <FormattedMessage
                                     defaultMessage="OK"
@@ -294,7 +298,7 @@ const CustomAccentModal = props => {
                             <FormattedMessage
                                 defaultMessage="No custom accents to show"
                                 description="Label to show no custom accents exist"
-                                id="nb.customAccent.noAccents"
+                                id="tw.customAccent.noAccents"
                             />
                         </p>}
                         {themes.sort((a, b) => a.name.toLowerCase() > b.name.toLowerCase()).map((value, index) => (
@@ -443,7 +447,7 @@ const CustomAccentModal = props => {
                                             <FormattedMessage
                                                 defaultMessage="Select None"
                                                 description="Label for button to select none"
-                                                id="nb.customAccent.selectNone"
+                                                id="tw.customAccent.selectNone"
                                             />
                                         </button> :
                                         <button
@@ -453,7 +457,7 @@ const CustomAccentModal = props => {
                                             <FormattedMessage
                                                 defaultMessage="Select All"
                                                 description="Label for button to select all"
-                                                id="nb.customAccent.selectAll"
+                                                id="tw.customAccent.selectAll"
                                             />
                                         </button>
                                     }
@@ -484,7 +488,7 @@ const CustomAccentModal = props => {
                                         <FormattedMessage
                                             defaultMessage="Delete"
                                             description="Label for button to delete"
-                                            id="nb.customAccent.deleteMultiple"
+                                            id="tw.customAccent.deleteMultiple"
                                         />
                                     </button>
                                     <button
@@ -516,7 +520,7 @@ const CustomAccentModal = props => {
                                         <FormattedMessage
                                             defaultMessage="Export"
                                             description="Label for button to export"
-                                            id="nb.customAccent.exportMultiple"
+                                            id="tw.customAccent.exportMultiple"
                                         />
                                     </button>
                                 </> :
@@ -527,7 +531,7 @@ const CustomAccentModal = props => {
                                     <FormattedMessage
                                         defaultMessage="Select Multiple"
                                         description="Label for button to select multiple accents"
-                                        id="nb.customAccent.selectMultiple"
+                                        id="tw.customAccent.selectMultiple"
                                     />
                                 </button>
                             )}

@@ -1,4 +1,4 @@
-import {ACCENT_INDIGO, Theme} from '../lib/themes/index.js';
+import {ACCENT_ORANGE, Theme} from '../lib/themes/index.js';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
@@ -73,9 +73,9 @@ class TWCustomAccentModal extends React.Component {
         });
     }
 
-    handleChangeGradientColorColor (e, i) {
+    handleChangeGradientColorColor (color, i) {
         const colors = [...this.state.gradientColors];
-        colors[i].color = e.target.value;
+        colors[i].color = color;
         this.setState({
             gradientColors: colors
         });
@@ -102,22 +102,22 @@ class TWCustomAccentModal extends React.Component {
             name: e.target.value
         });
     }
-    
-    handleChangePrimaryColor (e) {
+
+    handleChangePrimaryColor (primaryColor) {
         this.setState({
-            primaryColor: e.target.value
-        });
-    }
-    
-    handleChangeSecondaryColor (e) {
-        this.setState({
-            secondaryColor: e.target.value
+            primaryColor
         });
     }
 
-    handleChangeTertiaryColor (e) {
+    handleChangeSecondaryColor (secondaryColor) {
         this.setState({
-            tertiaryColor: e.target.value
+            secondaryColor
+        });
+    }
+
+    handleChangeTertiaryColor (tertiaryColor) {
+        this.setState({
+            tertiaryColor
         });
     }
 
@@ -127,7 +127,7 @@ class TWCustomAccentModal extends React.Component {
             gradientColors: this.state.gradientColors.filter((_, index) => i !== index)
         });
     }
-    
+
     handleOk () {
         if (this.state.name.trim().length === 0) return;
         const accent = {
@@ -136,23 +136,23 @@ class TWCustomAccentModal extends React.Component {
                 direction: this.state.gradientDirection
             } : null,
             isGradient: this.state.isGradient,
-            name: this.state.name,
+            name: this.state.name.trim(),
             primaryColor: this.state.primaryColor,
             secondaryColor: this.state.secondaryColor,
             tertiaryColor: this.state.tertiaryColor
         };
         const theme = this.props.theme.set('accent', accent);
-        let accentsJSON = JSON.parse(localStorage.getItem('pot:custom-accents'));
+        let accentsJSON = JSON.parse(localStorage.getItem('potentiamod:custom-accents'));
         accentsJSON = accentsJSON.filter(value => value.name !== this.state.name);
         accentsJSON.push(accent);
-        localStorage.setItem('pot:custom-accents', JSON.stringify(accentsJSON));
+        localStorage.setItem('potentiamod:custom-accents', JSON.stringify(accentsJSON));
         this.props.onOk(theme);
         this.props.onClose();
         persistTheme(theme);
     }
 
     handleSetThemeToDefault () {
-        const theme = this.props.theme.set('accent', ACCENT_INDIGO);
+        const theme = this.props.theme.set('accent', ACCENT_ORANGE);
         this.props.setTheme(theme);
         persistTheme(theme);
     }

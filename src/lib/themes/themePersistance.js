@@ -1,4 +1,4 @@
-import {BLOCKS_CUSTOM, Theme, ACCENT_DEFAULT, GUI_DEFAULT, BLOCKS_THREE, MENUBAR_ALIGN_DEFAULT} from '.';
+import {BLOCKS_CUSTOM, Theme, ACCENT_DEFAULT ,ACCENT_CUSTOM, GUI_DEFAULT, BLOCKS_THREE, MENUBAR_ALIGN_DEFAULT} from '.';
 
 const matchMedia = query => (window.matchMedia ? window.matchMedia(query) : null);
 const PREFERS_HIGH_CONTRAST_QUERY = matchMedia('(prefers-contrast: more)');
